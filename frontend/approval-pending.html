@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Approval Pending | AI Business OS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        .approval-card {
+            width: min(100% - 32px, 520px);
+            margin: 55px auto;
+            padding: 42px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+        }
+
+        .approval-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff7ed;
+            color: #c2410c;
+            font-size: 28px;
+        }
+
+        .approval-eyebrow {
+            margin-bottom: 12px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+
+        .approval-card h1 {
+            margin-bottom: 14px;
+            color: #0f172a;
+            font-size: 27px;
+        }
+
+        .approval-description {
+            margin-bottom: 24px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .approval-status {
+            margin: 24px 0;
+            padding: 16px;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            background: #fffaf5;
+            color: #9a3412;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .approval-button {
+            display: inline-flex;
+            width: 100%;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            border-radius: 7px;
+            background: #172554;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .approval-button:hover {
+            background: #1e3a8a;
+        }
+
+        .approval-footer {
+            margin-top: 24px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 520px) {
+            .approval-card {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="otp-page">
+
+    <main class="otp-layout">
+
+        <a href="/" class="otp-brand">
+            <span class="otp-brand-mark">B</span>
+            <span>AI Business OS</span>
+        </a>
+
+        <section class="approval-card">
+
+            <div class="approval-icon">
+                <span>⌛</span>
+            </div>
+
+            <p class="approval-eyebrow">REGISTRATION COMPLETED</p>
+
+            <h1>Waiting for approval</h1>
+
+            <p class="approval-description">
+                Your email address has been successfully verified.
+                Your company registration has been submitted for review
+                by the Super Admin.
+            </p>
+
+            <div class="approval-status">
+                <span>●</span>
+                Your account is awaiting administrator approval.
+            </div>
+
+            <p class="approval-description">
+                Once your registration is approved, you can sign in
+                using your registered business email and password.
+            </p>
+
+            <a href="login.html" class="approval-button">
+                Go to Login
+                <span aria-hidden="true">→</span>
+            </a>
+
+            <p class="approval-footer">
+                You cannot access the workspace until your account
+                has been approved.
+            </p>
+
+        </section>
+
+        <footer class="otp-footer">
+            <span>© 2026 AI Business OS</span>
+            <span>Secure business workspace</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Test results
+
+Updated: 2026-12-15.
+
+## Passed
+
+- `./.venv/bin/python -m unittest discover -s tests`: all 33 tests passed, including health, CSRF, classifier, mocked Gmail, migration-runner, mocked accounting, and employee-login tests.
+- `./.venv/bin/python -m py_compile backend/app.py backend/local_ai_engine.py tests/test_email_workflow.py`: passed.
+- `node --check frontend/js/dashboard.js`: passed.
+- Gmail workflow tests verify server-resolved sender identity/signatures, disconnected/expired/missing-scope status, structured drafts, saved draft state, safe provider failures, and duplicate-send rejection using mocked database/provider boundaries.
+- Source search confirms the specified generic Gmail OAuth warning is absent from the frontend.
+- Synthetic Qwen checks for employer hiring, applicant outreach, and customer follow-up completed without sending email.
+- Read-only PostgreSQL verification found migration versions `001` and `002`, all four Gmail/accounting migration tables, and 11 matching indexes.
+- Restarted Flask with the employee-login changes and confirmed `/healthz` reports the database as available.
+- Browser verification at a 471×780 viewport confirmed the mobile navigation opens, the Accounting page and profit-and-loss table load, and navigation closes after selection. The chart displayed eight account rows.
+- Duplicate account creation was rejected with HTTP 409; an unbalanced journal entry was rejected with HTTP 400. Neither check posted a transaction. No JavaScript page errors occurred.
+- Profit-and-loss CSV and PDF download endpoints returned HTTP 200; the PDF signature was valid.
+- Employee account tests verify an email-based login ID, password hashing, directory-only creation, duplicate-account conflict handling, and rejection of mismatched or short passwords before database access.
+- With the employee-list API mocked to return no records, browser checks confirmed the dialog starts at the top, its close X remains visible after scrolling, the X closes it, and password inputs become required only when login creation is enabled.
+- Standard-library HTML parsing found 255 unique IDs in `frontend/index.html`, with no duplicates.
+
+## Test type and scope
+
+- Health, classifier, migration-runner, and accounting checks are unit tests. Accounting and Gmail workflow tests mock PostgreSQL/provider boundaries.
+- Browser checks used the running local app and authenticated session. PostgreSQL verification queried schema metadata only; business rows were not inspected.
+- Employee account creation was tested against a mocked PostgreSQL boundary; no employee account or credential was created in the live database.
+- No account or journal entry was created during browser verification. Duplicate-account and unbalanced-entry checks exercised rejection paths only.
+- Gmail browser attempts used synthetic API responses. The fresh browser page loaded the dashboard HTML and JavaScript asset but did not run dashboard initialization, so the Gmail UI status/draft/reload/edit/send flow could not be verified in-browser. No real Gmail data was requested and no email was sent.
+
+## Not verified
+
+- The tests do not prove live accounting persistence or cover every authenticated workflow.
+- Gmail browser interaction and real OAuth configuration remain unverified; Gmail backend/API behavior is covered by mocked tests only.
+- No real email, Gmail/OAuth provider operation, social-provider action, or post publish was performed.
+- CRM, inventory, payroll, invoicing, payments, and other requested business domains remain incomplete.

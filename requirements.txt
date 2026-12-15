@@ -1,0 +1,11 @@
+Flask>=3.0
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+numpy>=1.26
+joblib>=1.4
+scikit-learn==1.9.1
+gunicorn>=22.0
+cryptography>=42.0
+reportlab>=4.0
+rembg[cpu,cli]>=2.0.92,<3
+Flask-SocketIO>=5.5

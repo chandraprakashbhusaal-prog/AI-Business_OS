@@ -1,0 +1,59 @@
+AI BUSINESS OS — LOCAL AI ENGINE INTEGRATION
+
+1) Copy the replacement module
+   Copy local_ai_engine.py into:
+   AI-Security Business OS/backend/local_ai_engine.py
+   Replace the old file.
+
+2) Add this import in backend/app.py with the other imports:
+   from local_ai_engine import handle_local_intent
+
+3) In /api/ai/generate-content, after validating `prompt`, read and validate extra_details:
+
+   extra_details = data.get("extra_details", "")
+   if not isinstance(extra_details, str):
+       return jsonify({"success": False, "message": "Invalid additional details."}), 400
+   extra_details = extra_details.strip()
+   if len(extra_details) > 5000:
+       return jsonify({"success": False, "message": "Additional details are too long."}), 400
+
+4) Keep the existing ML classification block. It should remain:
+
+   classifier_command = f"Create a {content_type}. {prompt}"
+   intent, confidence = classify_command(classifier_command)
+
+   if intent not in ("CREATE_CONTENT", "CREATE_JOB"):
+       ... existing 422 response ...
+
+5) Replace ONLY the current `# GENERATE A SEPARATE DRAFT FOR EACH PLATFORM` loop with:
+
+   business_name = user[7] or user[6] or ""
+   drafts = []
+
+   for platform in platforms:
+       generated = handle_local_intent(
+           intent,
+           prompt,
+           platform=platform,
+           business_name=business_name,
+           extra_details=extra_details,
+           content_type=content_type,
+       )
+
+       drafts.append({
+           "platform": platform,
+           "content": generated["caption"],
+           "draft": generated,
+       })
+
+6) Keep the existing successful JSON response and approval flags. The `content` property
+   remains a string for the frontend; `draft` additionally contains structured metadata.
+
+IMPORTANT
+- Do not remove classify_command() or the existing intent model loading from app.py.
+- Do not replace the trained model with the LSTM starter package. That package's CSV is
+  empty and there is no trained business_generator.pt checkpoint in the ZIP.
+- The replacement engine calls only the local Qwen endpoint at 127.0.0.1:9931.
+- If your Qwen server uses a different local URL/model, set LOCAL_LLM_URL and
+  LOCAL_LLM_MODEL in backend/.env before starting Flask.
+- This only creates drafts. It does not publish, send, or bypass approval.

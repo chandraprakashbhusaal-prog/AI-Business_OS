@@ -1,0 +1,34 @@
+# Environment and secrets
+.env
+backend/.env
+backend/.env.*
+*.env.backup*
+
+# Virtual environments
+.venv/
+backend/.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backups and database dumps
+backups/
+*.dump
+*.sql.bak
+*.backup*
+
+# Uploaded user media and logs
+backend/uploads/
+AI_ML_LAB/logs/
+*.log
+
+# Large archives / local binaries
+ngrok-v3-stable-linux-amd64.zip
+*.zip
+
+# IDE / OS
+.vscode/
+.DS_Store

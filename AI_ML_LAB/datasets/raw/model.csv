@@ -1,0 +1,201 @@
+text,intent
+Email the customer support response,SEND_EMAIL
+Prepare promotional text for our summer campaign,CREATE_CONTENT
+Post our latest update on Instagram,PUBLISH_CONTENT
+Analyze this activity report for security concerns,SECURITY_CHECK
+Summarize our company information,BUSINESS_QUERY
+Reply to the comment asking for more details,REPLY_COMMENT
+Find applicants who have accounting experience,SCREEN_CV
+Summarize customer inquiries by category,ANALYTICS
+Compare revenue across our product categories,ANALYTICS
+Write a job posting for a junior accountant,CREATE_JOB
+Identify the programming skills listed in these CVs,SCREEN_CV
+Explain how rainbows form,UNKNOWN
+Calculate the average order value,ANALYTICS
+Review this resume for the advertised position,SCREEN_CV
+Recommend a book about history,UNKNOWN
+Evaluate the performance of our advertisements,ANALYTICS
+Write a vacancy for a full stack developer,CREATE_JOB
+Look for unusual changes to account permissions,SECURITY_CHECK
+Send the meeting confirmation to the team,SEND_EMAIL
+Compare the candidates' work experience,SCREEN_CV
+How many orders did we receive this week,BUSINESS_QUERY
+Make a thumbnail for our product demonstration,CREATE_CONTENT
+Check whether this website link is suspicious,SECURITY_CHECK
+Forward the product details to the customer,SEND_EMAIL
+Organize the applications received for the manager vacancy,SCREEN_CV
+Review the CVs received for the Python developer role,SCREEN_CV
+Send an invoice email to the client,SEND_EMAIL
+Prepare a shortlist for the software engineer position,SCREEN_CV
+What services does our company provide,BUSINESS_QUERY
+What warranty do we provide,BUSINESS_QUERY
+Create a social media graphic for the launch,CREATE_CONTENT
+Create a marketing image for our online store,CREATE_CONTENT
+Create a hiring announcement for a store supervisor,CREATE_JOB
+Group the received resumes by relevant experience,SCREEN_CV
+Review recent account activity for anomalies,SECURITY_CHECK
+Respond to this positive review,REPLY_COMMENT
+How does our customer return process work,BUSINESS_QUERY
+What are the requirements for free delivery,BUSINESS_QUERY
+Summarize our Facebook page performance,ANALYTICS
+Identify missing information in this application,SCREEN_CV
+Create a skills summary from the submitted CVs,SCREEN_CV
+Suggest names for a pet cat,UNKNOWN
+Share this video with our followers,PUBLISH_CONTENT
+Publish the new product post on Facebook,PUBLISH_CONTENT
+What is our refund policy,BUSINESS_QUERY
+What is the meaning of photosynthesis,UNKNOWN
+Publish the approved advertisement now,PUBLISH_CONTENT
+Prepare content announcing our store opening,CREATE_CONTENT
+Analyze this message for malicious links,SECURITY_CHECK
+Send a follow up email to the customer,SEND_EMAIL
+Answer the question about store location,REPLY_COMMENT
+Prepare a report on incoming job applications,ANALYTICS
+Prepare a short promotional script for our store,CREATE_CONTENT
+Who are our current suppliers,BUSINESS_QUERY
+Answer the question about accepted payment methods,REPLY_COMMENT
+Check which candidates meet the stated criteria,SCREEN_CV
+Check whether this email looks like phishing,SECURITY_CHECK
+Send the monthly report to the director,SEND_EMAIL
+Measure the engagement rate of this campaign,ANALYTICS
+Send the event invitation to our partners,SEND_EMAIL
+Identify the best performing social media post,ANALYTICS
+Notify the applicant that their application was received,SEND_EMAIL
+Upload the product photo to Facebook,PUBLISH_CONTENT
+Design a digital flyer for our restaurant,CREATE_CONTENT
+Post the prepared content to Instagram,PUBLISH_CONTENT
+Respond to the comment on our promotional video,REPLY_COMMENT
+Prepare a job description for an office assistant,CREATE_JOB
+Who invented the telephone,UNKNOWN
+Send a thank you email after the meeting,SEND_EMAIL
+Which product is currently on promotion,BUSINESS_QUERY
+Create a job advertisement for a data analyst,CREATE_JOB
+What is the price of our newest product,BUSINESS_QUERY
+Compare this week's sales with last week,ANALYTICS
+Write a job vacancy for a Python developer,CREATE_JOB
+Reply to the inquiry about our services,REPLY_COMMENT
+Respond to the feedback on our announcement,REPLY_COMMENT
+Post this caption with the attached photo,PUBLISH_CONTENT
+What is our standard customer support process,BUSINESS_QUERY
+Reply to this customer's comment on Facebook,REPLY_COMMENT
+Answer the comment about our return policy,REPLY_COMMENT
+Write an Instagram caption for our new collection,CREATE_CONTENT
+Summarize the qualifications of each applicant,SCREEN_CV
+Prepare a recruitment post for a marketing officer,CREATE_JOB
+What causes an earthquake,UNKNOWN
+Give me a recipe for vegetable soup,UNKNOWN
+Email the applicant to confirm receipt of their CV,SEND_EMAIL
+Analyze engagement on our Instagram posts,ANALYTICS
+Publish the sale announcement tomorrow morning,PUBLISH_CONTENT
+Explain the water cycle,UNKNOWN
+Compare these applicants against the job requirements,SCREEN_CV
+Schedule this announcement for tomorrow,PUBLISH_CONTENT
+Review this login alert for suspicious activity,SECURITY_CHECK
+Respond to the question under our Instagram post,REPLY_COMMENT
+Publish the hiring announcement on LinkedIn,PUBLISH_CONTENT
+Draft a Facebook post promoting our discount,CREATE_CONTENT
+Tell me a story about a dragon,UNKNOWN
+Review this request before granting access,SECURITY_CHECK
+Design a poster for our upcoming event,CREATE_CONTENT
+Schedule the campaign post for Monday,PUBLISH_CONTENT
+What are our current business opening hours,BUSINESS_QUERY
+Create a product description for our website,CREATE_CONTENT
+Schedule this reel for this evening,PUBLISH_CONTENT
+Check for unusual access to our business account,SECURITY_CHECK
+Check whether this attachment may be dangerous,SECURITY_CHECK
+Reply to the message under our latest post,REPLY_COMMENT
+Look for suspicious activity in the account logs,SECURITY_CHECK
+Make a short video script for our product,CREATE_CONTENT
+Extract the experience details from this resume,SCREEN_CV
+Reply to this user's question on LinkedIn,REPLY_COMMENT
+Review the security alert from our social account,SECURITY_CHECK
+Analyze the results of our latest campaign,ANALYTICS
+Create a promotional video for our new laptop,CREATE_CONTENT
+How do magnets attract metal,UNKNOWN
+Assess whether this request is attempting data theft,SECURITY_CHECK
+Summarize the education history in this resume,SCREEN_CV
+Tell me the address of our main office,BUSINESS_QUERY
+Check whether this applicant meets the required skills,SCREEN_CV
+Create a vacancy notice for a graphic designer,CREATE_JOB
+Show which products sold the most,ANALYTICS
+Share this promotion on our social accounts,PUBLISH_CONTENT
+Create a LinkedIn vacancy post for a manager,CREATE_JOB
+Answer this question about product availability,REPLY_COMMENT
+Review this notification for security risks,SECURITY_CHECK
+Identify suspicious messages sent to our page,SECURITY_CHECK
+Upload this video to our company page,PUBLISH_CONTENT
+Share the approved graphic on LinkedIn,PUBLISH_CONTENT
+What is the distance to the moon,UNKNOWN
+Identify possible unauthorized login attempts,SECURITY_CHECK
+Email the customer with the requested information,SEND_EMAIL
+Schedule the new collection post,PUBLISH_CONTENT
+Compare website traffic over the last three months,ANALYTICS
+Create a vacancy announcement for a receptionist,CREATE_JOB
+Send the revised quotation by email,SEND_EMAIL
+Check the email sender for signs of spoofing,SECURITY_CHECK
+Draft a hiring announcement for a sales manager,CREATE_JOB
+Tell me about our latest service,BUSINESS_QUERY
+Make a banner announcing our weekend sale,CREATE_CONTENT
+Answer the question about our opening hours,REPLY_COMMENT
+Draft a vacancy announcement for an HR assistant,CREATE_JOB
+Who manages the marketing department,BUSINESS_QUERY
+Tell me a joke about computers,UNKNOWN
+Summarize completed and pending tasks,ANALYTICS
+Teach me the rules of chess,UNKNOWN
+Write a hiring post for a customer support agent,CREATE_JOB
+Send an email to the supplier about the delayed order,SEND_EMAIL
+Share this event poster on our page,PUBLISH_CONTENT
+Write a LinkedIn post introducing our company,CREATE_CONTENT
+Respond to the customer asking about warranty,REPLY_COMMENT
+Email the team about tomorrow's schedule,SEND_EMAIL
+Draft and send an email about our new offer,SEND_EMAIL
+Show the number of new followers this month,ANALYTICS
+What is the capital of France,UNKNOWN
+Email the interview details to the shortlisted candidate,SEND_EMAIL
+Generate a slogan for our new service,CREATE_CONTENT
+Write an email newsletter about our new products,CREATE_CONTENT
+Create a job advertisement for an internship position,CREATE_JOB
+Show our sales trends for this quarter,ANALYTICS
+When was our company founded,BUSINESS_QUERY
+Write a catchy headline for our new offer,CREATE_CONTENT
+Extract contact and experience information from the CV,SCREEN_CV
+Analyze customer feedback trends,ANALYTICS
+What are our business contact details,BUSINESS_QUERY
+Prepare a monthly business performance report,ANALYTICS
+Write a poem about the ocean,UNKNOWN
+Summarize this candidate's qualifications,SCREEN_CV
+Prepare a job post for a network administrator,CREATE_JOB
+Respond to the comment asking how to order,REPLY_COMMENT
+Prepare a vacancy for an experienced project manager,CREATE_JOB
+Explain how a bicycle works,UNKNOWN
+Draft a recruitment post for an operations executive,CREATE_JOB
+Draft a job description for a backend engineer,CREATE_JOB
+Send the project update to my manager,SEND_EMAIL
+Post this video to our Instagram account,PUBLISH_CONTENT
+Prepare a job description for a UI designer,CREATE_JOB
+Prepare a report of our sales this month,ANALYTICS
+What is the tallest mountain in the world,UNKNOWN
+What delivery options do we offer,BUSINESS_QUERY
+Upload the approved banner to our company page,PUBLISH_CONTENT
+Check whether our account credentials may be exposed,SECURITY_CHECK
+Help me understand basic algebra,UNKNOWN
+Design an advertisement for our latest product,CREATE_CONTENT
+Write a recruitment notice for a content writer,CREATE_JOB
+Inspect this message for a possible scam,SECURITY_CHECK
+Which payment methods do we accept,BUSINESS_QUERY
+Check if this file may contain malware,SECURITY_CHECK
+Reply to the customer asking about delivery,REPLY_COMMENT
+Email the vendor to request a price list,SEND_EMAIL
+Respond to this customer's delivery complaint,REPLY_COMMENT
+Notify the supplier by email about the new requirements,SEND_EMAIL
+Prepare a candidate comparison report,SCREEN_CV
+Which products do we currently offer,BUSINESS_QUERY
+What are the planets in our solar system,UNKNOWN
+Publish this image on Facebook,PUBLISH_CONTENT
+Translate this sentence into Spanish,UNKNOWN
+Review the applications for the marketing role,SCREEN_CV
+Reply to the complaint on our company page,REPLY_COMMENT
+Create an advertisement highlighting product features,CREATE_CONTENT
+Send the payment reminder to the client,SEND_EMAIL
+Create a report of our customer response times,ANALYTICS
+Answer the comment asking about product price,REPLY_COMMENT

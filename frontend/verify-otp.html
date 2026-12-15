@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | AI Business OS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="otp-page">
+
+    <main class="otp-layout">
+
+        <a href="/" class="otp-brand">
+            <span class="otp-brand-mark">B</span>
+            <span>AI Business OS</span>
+        </a>
+
+        <section class="otp-card">
+
+            <div class="otp-icon">
+                <span>✉</span>
+            </div>
+
+            <p class="otp-eyebrow">EMAIL VERIFICATION</p>
+
+            <h1>Verify your email</h1>
+
+            <p class="otp-description">
+                We've sent a six-digit verification code to your
+                business email address. Verify your email to submit
+                your company registration for approval.
+            </p>
+
+            <div class="otp-email">
+                <span class="otp-email-icon">✉</span>
+                <span id="verificationEmail">Your email address</span>
+            </div>
+
+            <form id="otpForm">
+
+                <label class="otp-label">Verification code</label>
+
+                <div class="otp-input-group">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" aria-label="Digit 2">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" aria-label="Digit 3">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" aria-label="Digit 4">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" aria-label="Digit 5">
+
+                    <input class="otp-digit" type="text" inputmode="numeric"
+                        maxlength="1" aria-label="Digit 6">
+
+                </div>
+
+                <input
+                    type="hidden"
+                    id="otpCode"
+                    name="otp"
+                >
+
+                <button type="submit" class="otp-verify-button">
+                    Verify email
+                    <span>→</span>
+                </button>
+
+                <p id="otpMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+            <div class="otp-divider"></div>
+
+            <div class="otp-resend">
+                <p>Didn't receive the email?</p>
+
+                <button type="button" id="resendOtp">
+                    Resend code
+                </button>
+            </div>
+
+            <p class="otp-expiry">
+                Your verification code expires in 5 minutes.
+            </p>
+
+        </section>
+
+        <footer class="otp-footer">
+            <span>© 2026 AI Business OS</span>
+            <span>Secure business workspace</span>
+        </footer>
+
+    </main>
+
+    <script src="js/csrf.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

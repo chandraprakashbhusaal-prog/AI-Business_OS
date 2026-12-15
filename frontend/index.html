@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="AI Business OS - Intelligent business and social media management platform.">
+
+    <title>AI Business OS | Business Workspace</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+        <aside class="sidebar" id="appSidebar">
+
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <div class="brand-text">
+                    <strong>Business OS</strong>
+                    <small>AI BUSINESS PLATFORM</small>
+                </div>
+            </div>
+
+            <div class="sidebar-workspace">
+                <span class="workspace-indicator"></span>
+                <div>
+                    <strong id="sidebarWorkspaceName">My Workspace</strong>
+                    <small id="sidebarWorkspaceType">Business workspace</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <!-- SUPER ADMIN -->
+
+                <div class="nav-section" data-role="super_admin" hidden>
+
+                    <p class="nav-label">PLATFORM</p>
+
+                    <a href="#" class="nav-link" data-page="admin-overview">
+                        <span class="nav-icon">◫</span>
+                        Platform Overview
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="tenant-approvals">
+                        <span class="nav-icon">✓</span>
+                        Tenant Approvals
+                        <span class="nav-count" id="pendingTenantCount" hidden>0</span>
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="tenant-management">
+                        <span class="nav-icon">▦</span>
+                        Tenant Management
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="user-management">
+                        <span class="nav-icon">♙</span>
+                        User &amp; Roles
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="platform-audit">
+                        <span class="nav-icon">≡</span>
+                        Platform Audit Logs
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="subscriptions">
+                        <span class="nav-icon">◇</span>
+                        Subscriptions
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="platform-settings">
+                        <span class="nav-icon">⚙</span>
+                        Platform Settings
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="database">
+                        <span class="nav-icon">▤</span>
+                        Platform Database
+                    </a>
+
+                </div>
+
+
+                <!-- CEO NAVIGATION -->
+
+                <div class="nav-section" data-role="tenant_admin" hidden>
+
+                    <p class="nav-label">BUSINESS</p>
+
+                    <a href="#" class="nav-link" data-page="overview">
+                        <span class="nav-icon">⌂</span>
+                        Overview
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="assistant">
+                        <span class="nav-icon">✦</span>
+                        AI Assistant
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="studio">
+                        <span class="nav-icon">✎</span>
+                        Content Studio
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="media-editor" data-media-mode="image">
+                        <span class="nav-icon">▧</span>
+                        Image Editor
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="media-editor" data-media-mode="video">
+                        <span class="nav-icon">▶</span>
+                        Video Editor
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="calendar">
+                        <span class="nav-icon">▦</span>
+                        Content Calendar
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="social">
+                        <span class="nav-icon">◎</span>
+                        Social Accounts
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="inbox">
+                        <span class="nav-icon">✉</span>
+                        Unified Inbox
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="office-chat">
+                        <span class="nav-icon">💬</span>
+                        Office Chat
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="leave">
+                        <span class="nav-icon">◷</span>
+                        Leave Requests
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="campaigns">
+                        <span class="nav-icon">◈</span>
+                        Campaigns
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="accounting">
+                        <span class="nav-icon">₿</span>
+                        Accounting
+                    </a>
+
+                    <p class="nav-label">BUSINESS INTELLIGENCE</p>
+
+                    <a href="#" class="nav-link" data-page="analytics">
+                        <span class="nav-icon">▥</span>
+                        Analytics
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="growth">
+                        <span class="nav-icon">↗</span>
+                        AI Growth Advisor
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="security">
+                        <span class="nav-icon">⬡</span>
+                        Security Center
+                    </a>
+
+                    <p class="nav-label">COMPANY MANAGEMENT</p>
+
+                    <a href="#" class="nav-link" data-page="employee-management">
+                        <span class="nav-icon">♙</span>
+                        Employees
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="team-tasks">
+                        <span class="nav-icon">✓</span>
+                        Team Tasks
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="company-audit">
+                        <span class="nav-icon">≡</span>
+                        Employee Activity
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="company-settings">
+                        <span class="nav-icon">⚙</span>
+                        Company Settings
+                    </a>
+
+                    <p class="nav-label">INTEGRATIONS</p>
+
+                    <a href="#" class="nav-link" data-page="integrations">
+                        <span class="nav-icon">⌘</span>
+                        Connected Apps
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="gmail" data-feature="gmail_compose">
+                        <span class="nav-icon">✉</span>
+                        Gmail
+                    </a>
+
+                </div>
+
+
+                <!-- EMPLOYEE NAVIGATION -->
+
+                <div class="nav-section" data-role="employee" hidden>
+
+                    <p class="nav-label">MY WORKSPACE</p>
+
+                    <a href="#" class="nav-link" data-page="overview">
+                        <span class="nav-icon">⌂</span>
+                        Overview
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="assistant">
+                        <span class="nav-icon">✦</span>
+                        AI Assistant
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="studio">
+                        <span class="nav-icon">✎</span>
+                        Content Studio
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="calendar">
+                        <span class="nav-icon">▦</span>
+                        Content Calendar
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="tasks">
+                        <span class="nav-icon">✓</span>
+                        My Tasks
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="inbox">
+                        <span class="nav-icon">✉</span>
+                        Assigned Inbox
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="gmail" data-feature="gmail_compose" hidden>
+                        <span class="nav-icon">✉</span>
+                        Company Email
+                    </a>
+
+                </div>
+
+
+                <!-- SHARED WORKSPACE NAVIGATION -->
+
+                <div class="nav-section" data-role="super_admin,tenant_admin,employee" hidden>
+
+                    <p class="nav-label">ACCOUNT</p>
+
+                    <a href="#" class="nav-link" data-page="settings">
+                        <span class="nav-icon">♙</span>
+                        My Account
+                    </a>
+
+                </div>
+
+            </nav>
+
+
+            <!-- SIDEBAR PROFILE -->
+
+            <div class="sidebar-bottom">
+
+                <a href="#" class="profile" id="userProfile" data-page="settings">
+
+                    <div class="profile-avatar" id="userAvatar">?</div>
+
+                    <div class="profile-details">
+                        <strong id="userName">Guest User</strong>
+                        <small id="userEmail">Not logged in</small>
+                        <small id="userRole">Guest</small>
+                    </div>
+
+                    <span class="profile-menu-icon">⋯</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="appSidebar">
+                        ☰
+                    </button>
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true">
+                        <span></span><span></span><span></span>
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Overview</h2>
+                        <p id="pageSubtitle">Your business command center</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span class="status-indicator" id="workspaceLabel">
+                        My Workspace
+                    </span>
+
+                    <button type="button" class="icon-btn" data-page="inbox" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <section class="dashboard-content">
+
+
+                <!-- =========================================
+                 SUPER ADMIN: PLATFORM OVERVIEW
+            ========================================== -->
+
+                <section class="page-view" id="page-admin-overview" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">PLATFORM CONTROL CENTER</span>
+                            <h1>Platform Overview</h1>
+                            <p>Monitor tenants, users, security and platform operations.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Total Tenants</p>
+                            <h2 id="adminTotalTenants">—</h2>
+                            <small>Registered companies</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Pending Approvals</p>
+                            <h2 id="adminPendingTenants">—</h2>
+                            <small>Awaiting review</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Active Tenants</p>
+                            <h2 id="adminActiveTenants">—</h2>
+                            <small>Active workspaces</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Total Users</p>
+                            <h2 id="adminTotalUsers">—</h2>
+                            <small>Platform accounts</small>
+                        </article>
+
+                    </div>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Quick Administration</h3>
+                                <p>Frequently used platform operations.</p>
+                            </div>
+                        </div>
+
+                        <div class="admin-quick-actions">
+
+                            <button class="primary-btn" data-page="tenant-approvals">
+                                Review Approvals
+                            </button>
+
+                            <button class="secondary-btn" data-page="tenant-management">
+                                Manage Tenants
+                            </button>
+
+                            <button class="secondary-btn" data-page="user-management">
+                                Manage Users
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="panel">
+                        <h3>Recent Platform Activity</h3>
+                        <div id="adminRecentActivity">
+                            Platform activity will appear here.
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: TENANT APPROVALS -->
+
+                <section class="page-view" id="page-tenant-approvals" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Tenant Approval Requests</h1>
+                            <p>Review business registration requests.</p>
+                        </div>
+
+                        <button class="secondary-btn" id="refreshTenantApprovals">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Pending Requests</p>
+                            <h2 id="approvalPendingCount">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Approved Requests</p>
+                            <h2 id="approvalApprovedCount">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Rejected Requests</p>
+                            <h2 id="approvalRejectedCount">—</h2>
+                        </article>
+
+                    </div>
+
+                    <section class="panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Requested By</th>
+                                        <th>Email</th>
+                                        <th>Request Type</th>
+                                        <th>Submitted</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tenantApprovalsTable">
+                                    <tr>
+                                        <td colspan="7">Requests will load here.</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="tenantApprovalMessage" class="form-feedback" aria-live="polite"></p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: TENANT MANAGEMENT -->
+
+                <section class="page-view" id="page-tenant-management" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Tenant Management</h1>
+                            <p>Manage registered company workspaces.</p>
+                        </div>
+
+                        <button class="secondary-btn" id="refreshTenants">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <section class="panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Tenant ID</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tenantManagementTable">
+                                    <tr>
+                                        <td colspan="5">Tenant records will load here.</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="tenantManagementMessage" class="form-feedback" aria-live="polite"></p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: USER MANAGEMENT -->
+
+                <section class="page-view" id="page-user-management" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>User &amp; Role Management</h1>
+                            <p>Review platform accounts. Approved registration controls a user’s role.</p>
+                        </div>
+
+                        <button class="secondary-btn" id="refreshPlatformUsers">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <section class="panel">
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Company</th>
+                                        <th>Role</th>
+                                        <th>Account Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="platformUsersTable">
+                                    <tr>
+                                        <td colspan="6">Platform users will load here.</td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="platformUsersMessage" class="form-feedback" aria-live="polite"></p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: AUDIT LOGS -->
+
+                <section class="page-view" id="page-platform-audit" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Platform Audit Logs</h1>
+                            <p>Monitor platform security and administrative activity.</p>
+                        </div>
+                    </div>
+
+                    <section class="panel">
+                        <h3>Platform Activity Records</h3>
+                        <div id="platformAuditLogs">
+                            Platform audit records will appear here.
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: SUBSCRIPTIONS -->
+
+                <section class="page-view" id="page-subscriptions" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Subscriptions</h1>
+                            <p>Review available plans and assigned tenant subscriptions.</p>
+                        </div>
+                    </div>
+
+                    <section class="panel">
+                        <h3>Subscription Overview</h3>
+                        <div id="subscriptionManagement">
+                            Subscription information will appear here.
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- SUPER ADMIN: PLATFORM SETTINGS -->
+
+                <section class="page-view" id="page-platform-settings" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Platform Settings</h1>
+                            <p>Review safe configuration metadata. Secret values are never displayed here.</p>
+                        </div>
+                    </div>
+
+                    <section class="panel">
+                        <h3>Global Configuration</h3>
+                        <div id="globalPlatformSettings">
+                            Platform configuration will appear here.
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CEO: BUSINESS OVERVIEW
+            ========================================== -->
+
+                <section class="page-view" id="page-overview" data-role="tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">BUSINESS COMMAND CENTER</span>
+                            <h1>Welcome, <span id="welcomeName">there</span></h1>
+                            <p>Manage your business operations and social presence with AI.</p>
+                        </div>
+
+                        <div class="heading-actions" data-role="tenant_admin" hidden>
+
+                            <button class="secondary-btn" data-page="studio">
+                                Create Content
+                            </button>
+
+                            <button class="primary-btn" data-page="social">
+                                + Connect Account
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CEO BUSINESS METRICS -->
+
+                    <div class="stats-grid" data-role="tenant_admin" hidden>
+
+                        <article class="stat-card">
+                            <p>Employees</p>
+                            <h2 id="companyEmployeeCount">—</h2>
+                            <small>Company members</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Published Posts</p>
+                            <h2 id="companyPublishedPosts">—</h2>
+                            <small>Publishing activity</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Connected Accounts</p>
+                            <h2 id="companyConnectedAccounts">—</h2>
+                            <small>Social and email integrations</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Company Status</p>
+                            <h2 id="companyStatus">—</h2>
+                            <small>Workspace status</small>
+                        </article>
+
+                    </div>
+
+
+                    <!-- EMPLOYEE OVERVIEW -->
+
+                    <div class="stats-grid" data-role="employee" hidden>
+
+                        <article class="stat-card">
+                            <p>My Tasks</p>
+                            <h2 id="employeeTaskCount">—</h2>
+                            <small>Assigned work</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>My Drafts</p>
+                            <h2 id="employeeDraftCount">—</h2>
+                            <small>Content awaiting review</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Approved Content</p>
+                            <h2 id="employeeApprovedCount">—</h2>
+                            <small>Approved work</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>My Activity</p>
+                            <h2 id="employeeActivityCount">—</h2>
+                            <small>Recent operations</small>
+                        </article>
+
+                    </div>
+
+
+                    <!-- SOCIAL ACCOUNT OVERVIEW -->
+
+                    <section class="panel social-section" data-role="tenant_admin" hidden>
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Social Media Accounts</h3>
+                                <p>Manage your connected business platforms.</p>
+                            </div>
+
+                            <button class="secondary-btn" data-page="social">
+                                Manage Accounts →
+                            </button>
+
+                        </div>
+
+                        <div class="social-grid">
+
+                            <article class="social-card" data-platform="facebook">
+
+                                <div class="social-card-top">
+                                    <div class="social-icon facebook-icon">f</div>
+                                    <span class="connection-status disconnected">Not connected</span>
+                                </div>
+
+                                <h4>Facebook</h4>
+                                <p>Connect Facebook Pages to your business workspace.</p>
+
+                                <button class="connect-btn" data-connect="facebook">
+                                    Connect Facebook
+                                </button>
+
+                            </article>
+
+
+                            <article class="social-card" data-platform="instagram">
+
+                                <div class="social-card-top">
+                                    <div class="social-icon instagram-icon">◎</div>
+                                    <span class="connection-status disconnected">Not connected</span>
+                                </div>
+
+                                <h4>Instagram</h4>
+                                <p>Manage professional posts and engagement.</p>
+
+                                <button class="connect-btn" data-connect="instagram">
+                                    Connect Instagram
+                                </button>
+
+                            </article>
+
+
+                            <article class="social-card" data-platform="tiktok">
+
+                                <div class="social-card-top">
+                                    <div class="social-icon tiktok-icon">♪</div>
+                                    <span class="connection-status disconnected">Not connected</span>
+                                </div>
+
+                                <h4>TikTok</h4>
+                                <p>Manage videos and audience engagement.</p>
+
+                                <button class="connect-btn" data-connect="tiktok">
+                                    Connect TikTok
+                                </button>
+
+                            </article>
+
+
+                            <article class="social-card" data-platform="linkedin">
+
+                                <div class="social-card-top">
+                                    <div class="social-icon linkedin-icon">in</div>
+                                    <span class="connection-status disconnected">Not connected</span>
+                                </div>
+
+                                <h4>LinkedIn</h4>
+                                <p>Manage company posts and professional content.</p>
+
+                                <button class="connect-btn" data-connect="linkedin">
+                                    Connect LinkedIn
+                                </button>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- EMPLOYEE WORKSPACE NOTICE -->
+
+                    <section class="panel" data-role="employee" hidden>
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Company Workspace</h3>
+                                <p>Work with your company's connected social accounts.</p>
+                            </div>
+                        </div>
+
+                        <p id="employeeWorkspaceMessage">
+                            Your assigned tasks and permitted workspace activities will appear here.
+                        </p>
+
+                        <button class="primary-btn" data-page="tasks">
+                            View My Tasks
+                        </button>
+
+                    </section>
+
+
+                    <!-- ANALYTICS EMPTY STATE -->
+
+                    <section class="panel analytics-empty" id="analyticsEmpty" data-role="tenant_admin" hidden>
+
+                        <div class="empty-state-content">
+
+                            <div class="empty-state-icon">↗</div>
+
+                            <h3>Live social insights need a platform connection</h3>
+
+                            <p>
+                                Draft and calendar counts are available under Analytics. Follower reach and engagement require connected platform APIs.
+                            </p>
+
+                            <button class="primary-btn" data-page="social">
+                                Connect Your First Account
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ANALYTICS DASHBOARD -->
+
+                    <section id="analyticsDashboard" data-role="tenant_admin" hidden>
+
+                        <div class="stats-grid">
+
+                            <article class="stat-card">
+                                <p>Total Followers</p>
+                                <h2 id="totalFollowers">—</h2>
+                                <small>Connected account data</small>
+                            </article>
+
+                            <article class="stat-card">
+                                <p>Total Reach</p>
+                                <h2 id="totalReach">—</h2>
+                                <small>Available platform data</small>
+                            </article>
+
+                            <article class="stat-card">
+                                <p>Engagement</p>
+                                <h2 id="engagementRate">—</h2>
+                                <small>Available platform data</small>
+                            </article>
+
+                            <article class="stat-card">
+                                <p>Published Posts</p>
+                                <h2 id="publishedPosts">—</h2>
+                                <small>Connected account data</small>
+                            </article>
+
+                        </div>
+
+                        <div class="dashboard-grid">
+
+                            <section class="panel">
+                                <h3>Social Performance</h3>
+                                <p>Performance across connected platforms.</p>
+                                <div id="performanceChart">
+                                    Performance data will appear here.
+                                </div>
+                            </section>
+
+                            <section class="panel">
+                                <h3>Platform Performance</h3>
+                                <p>Individual account breakdown.</p>
+                                <div id="platformBreakdown">
+                                    Platform data will appear here.
+                                </div>
+                            </section>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- AI QUICK ACTION -->
+
+                    <section class="panel ai-entry">
+
+                        <div>
+                            <span class="eyebrow">AI BUSINESS INTELLIGENCE</span>
+                            <h3>Your AI Business Assistant</h3>
+                            <p>
+                                Create content, plan campaigns, analyze business
+                                performance and get growth recommendations.
+                            </p>
+                        </div>
+
+                        <button class="primary-btn" data-page="assistant">
+                            Open AI Assistant →
+                        </button>
+
+                    </section>
+
+
+                    <!-- RECENT ACTIVITY -->
+
+                    <section class="panel activity-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Recent Activity</h3>
+                                <p>Your latest business and AI operations.</p>
+                            </div>
+                        </div>
+
+                        <div id="recentActivity" class="empty-activity">
+                            No activity yet.
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CEO: EMPLOYEE MANAGEMENT
+            ========================================== -->
+
+                <section class="page-view" id="page-employee-management" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">TEAM ADMINISTRATION</span>
+                            <h1>Employee Management</h1>
+                            <p>Create and manage employees in your company.</p>
+                        </div>
+
+                        <button class="primary-btn" id="openCreateEmployeeBtn">
+                            + Add Employee
+                        </button>
+
+                    </div>
+
+
+                    <!-- EMPLOYEE SUMMARY -->
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Total Employees</p>
+                            <h2 id="employeeTotalCount">—</h2>
+                            <small>Company team</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Active Employees</p>
+                            <h2 id="employeeActiveCount">—</h2>
+                            <small>Active accounts</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Inactive Employees</p>
+                            <h2 id="employeePendingCount">—</h2>
+                            <small>Awaiting activation</small>
+                        </article>
+
+                    </div>
+
+
+                    <!-- CREATE EMPLOYEE FORM -->
+
+                    <section class="panel employee-dialog" id="createEmployeePanel" role="dialog" aria-modal="true" aria-labelledby="employeeDialogTitle" aria-describedby="employeeDialogDescription" hidden>
+
+                        <div class="panel-header">
+                            <div>
+                                <h3 id="employeeDialogTitle">Add employee record</h3>
+                                <p id="employeeDialogDescription">Add a team member and optionally create their employee login.</p>
+                            </div>
+
+                            <button class="secondary-btn employee-close-button" type="button" id="closeCreateEmployeeBtn" aria-label="Close employee form" title="Close">
+                                <span class="employee-close-x" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+
+                        <form id="createEmployeeForm" class="app-form" autocomplete="off">
+
+                            <label for="employeeFullName">Employee full name</label>
+
+                            <input type="text" id="employeeFullName" name="full_name" placeholder="Enter employee name"
+                                required>
+
+                            <label for="employeeEmail">Employee email address</label>
+
+                            <input type="email" id="employeeEmail" name="email" placeholder="employee@example.com"
+                                autocomplete="off" required>
+
+                            <label for="employeePhone">Phone number</label>
+                            <input type="tel" id="employeePhone" name="phone" autocomplete="tel">
+
+                            <label for="employeePosition">Position</label>
+                            <select id="employeePosition" name="position" required>
+                                <option value="">Select position</option>
+                                <option>Manager</option><option>HR</option><option>Team Leader</option>
+                                <option>Developer</option><option>Designer</option><option>Marketing</option>
+                                <option>Sales</option><option>Accountant</option><option>Employee</option><option>Other</option>
+                            </select>
+
+                            <label for="employeeDepartment">Department</label>
+
+                            <select id="employeeDepartment" name="department">
+                                <option value="marketing">Marketing</option>
+                                <option value="content">Content Creation</option>
+                                <option value="sales">Sales</option>
+                                <option value="operations">Operations</option>
+                                <option value="human_resources">Human Resources</option>
+                                <option value="other">Other</option>
+                            </select>
+
+                            <label for="employeeType">Employment type</label>
+
+                            <select id="employeeType" name="employment_type">
+                                <option value="full_time">Full time</option>
+                                <option value="part_time">Part time</option>
+                                <option value="contract">Contract</option>
+                                <option value="intern">Intern</option>
+                            </select>
+
+                            <label for="employeeJoiningDate">Joining date</label>
+                            <input type="date" id="employeeJoiningDate" name="joining_date">
+
+                            <label for="employeeCode">Employee ID (automatic)</label>
+                            <input type="text" id="employeeCode" name="employee_code" maxlength="50" readonly placeholder="Generated automatically">
+
+                            <div class="employee-login-setup">
+                                <label class="employee-login-option" for="employeeCreateLogin">
+                                    <input type="checkbox" id="employeeCreateLogin" name="create_login_account" checked>
+                                    <span>Create an employee login</span>
+                                </label>
+                                <p class="section-description">The employee email is their login ID. Choose a password to share securely; only its hash is stored.</p>
+                                <div id="employeePasswordFields" class="employee-password-fields">
+                                    <label for="employeeInitialPassword">Initial password</label>
+                                    <input type="password" id="employeeInitialPassword" name="password" minlength="8"
+                                        autocomplete="new-password" required>
+                                    <label for="employeeConfirmPassword">Confirm initial password</label>
+                                    <input type="password" id="employeeConfirmPassword" name="confirm_password"
+                                        minlength="8" autocomplete="new-password" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="primary-btn" id="createEmployeeBtn">
+                                Create Employee &amp; Login
+                            </button>
+
+                            <p id="createEmployeeMessage" class="form-feedback" aria-live="polite"></p>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- EMPLOYEE DIRECTORY -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Company Team</h3>
+                                <p>View and manage your employee accounts.</p>
+                            </div>
+
+                            <button class="secondary-btn" id="refreshCompanyEmployees">
+                                Refresh
+                            </button>
+
+                        </div>
+
+                        <div class="employee-filters">
+                            <label for="employeeSearch">Search employees</label>
+                            <input type="search" id="employeeSearch" placeholder="Name or email">
+                            <label for="employeePositionFilter">Position</label>
+                            <select id="employeePositionFilter">
+                                <option value="">All positions</option>
+                                <option>Manager</option><option>HR</option><option>Team Leader</option>
+                                <option>Developer</option><option>Designer</option><option>Marketing</option>
+                                <option>Sales</option><option>Accountant</option><option>Employee</option><option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="admin-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Position</th>
+                                        <th>Status</th>
+                                        <th>Email send access</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="companyEmployeesTable">
+
+                                    <tr>
+                                        <td colspan="7">
+                                            Employee records will load here.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="employeeManagementMessage" class="form-feedback" aria-live="polite"></p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- CEO: EMPLOYEE ACTIVITY -->
+
+                <section class="page-view" id="page-team-tasks" data-role="tenant_admin" hidden>
+                    <div class="page-heading"><div><span class="eyebrow">TEAM OPERATIONS</span><h1>Team Tasks</h1>
+                        <p>Assign work to active employee accounts and track progress.</p></div></div>
+                    <section class="panel">
+                        <h3>Assign a task</h3>
+                        <form id="teamTaskForm" class="app-form">
+                            <label for="teamTaskTitle">Task title</label><input id="teamTaskTitle" maxlength="200" required>
+                            <label for="teamTaskDescription">Description</label><textarea id="teamTaskDescription" rows="3" maxlength="4000"></textarea>
+                            <label for="teamTaskAssignee">Assign to</label><select id="teamTaskAssignee" required><option value="">Select an active employee account</option></select>
+                            <label for="teamTaskDueDate">Due date</label><input id="teamTaskDueDate" type="date">
+                            <button class="primary-btn" type="submit">Assign Task</button>
+                            <p id="teamTaskMessage" class="form-feedback" aria-live="polite"></p>
+                        </form>
+                    </section>
+                    <div class="stats-grid">
+                        <article class="stat-card"><p>Total Tasks</p><h2 id="teamTaskTotal">—</h2></article>
+                        <article class="stat-card"><p>In Progress</p><h2 id="teamTaskProgress">—</h2></article>
+                        <article class="stat-card"><p>Completed</p><h2 id="teamTaskCompleted">—</h2></article>
+                    </div>
+                    <section class="panel"><h3>Assigned Work</h3><div id="teamTaskList">Loading tasks…</div></section>
+                </section>
+
+                <section class="page-view" id="page-company-audit" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Employee Activity</h1>
+                            <p>Monitor employee operations within your company.</p>
+                        </div>
+                    </div>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Company Audit Logs</h3>
+                                <p>Employee actions and important account events.</p>
+                            </div>
+                        </div>
+
+                        <div id="companyAuditLogs">
+                            Employee activity will appear here.
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- CEO: COMPANY SETTINGS -->
+
+                <section class="page-view" id="page-company-settings" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <h1>Company Settings</h1>
+                            <p>Manage your company's workspace information.</p>
+                        </div>
+                    </div>
+
+                    <div class="workspace-grid">
+
+                        <section class="panel">
+
+                            <h3>Company Information</h3>
+
+                            <form id="companySettingsForm" class="app-form">
+
+                                <label for="companyNameInput">Company name</label>
+
+                                <input type="text" id="companyNameInput" placeholder="Company name">
+
+                                <label for="companyDescriptionInput">Description</label>
+
+                                <textarea id="companyDescriptionInput" rows="4"
+                                    placeholder="Describe your business"></textarea>
+
+                                <label for="companyWebsiteInput">Website</label>
+
+                                <input type="url" id="companyWebsiteInput" placeholder="https://example.com">
+
+                                <button class="primary-btn" type="submit">
+                                    Save Company Settings
+                                </button>
+
+                                <p id="companySettingsMessage" class="form-feedback"></p>
+
+                            </form>
+
+                        </section>
+
+
+                        <section class="panel">
+
+                            <h3>Workspace Permissions</h3>
+
+                            <p class="section-description">
+                                The CEO controls company employees, integrations,
+                                publishing permissions and account connections.
+                            </p>
+
+                            <div id="companySettings">
+                                Company configuration information will appear here.
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                 AI ASSISTANT
+            ========================================== -->
+
+                <section class="page-view assistant-view" id="page-assistant"
+                    data-role="super_admin,tenant_admin,employee" hidden>
+
+                    <div class="assistant-layout">
+
+                        <aside class="chat-sidebar">
+
+                            <button class="new-chat-btn" id="newChatBtn">
+                                + New Chat
+                            </button>
+
+                            <p class="chat-history-label">RECENT CHATS</p>
+
+                            <div id="chatHistory" class="chat-history">
+                                <p class="chat-history-empty">
+                                    Your conversations will appear here.
+                                </p>
+                            </div>
+                            <button class="chat-delete-current" id="deleteCurrentChatBtn" type="button" hidden>Delete selected chat</button>
+
+                            <div class="chat-sidebar-note">
+                                AI Business Assistant
+                            </div>
+
+                        </aside>
+
+
+                        <div class="chat-main">
+
+                            <div class="chat-welcome" id="chatWelcome">
+
+                                <div class="assistant-mark">A</div>
+
+                                <span class="eyebrow">YOUR BUSINESS AI</span>
+
+                                <h1>How can I help your business?</h1>
+
+                                <p>
+                                    Ask me to create content, analyze business tasks
+                                    or plan your next move.
+                                </p>
+
+                                <div class="prompt-suggestions">
+
+                                    <button class="prompt-card"
+                                        data-prompt="Write a professional LinkedIn post for my business.">
+                                        Write a LinkedIn post
+                                    </button>
+
+                                    <button class="prompt-card"
+                                        data-prompt="Give me five social media content ideas for this week.">
+                                        Generate content ideas
+                                    </button>
+
+                                    <button class="prompt-card"
+                                        data-prompt="Help me create a weekly business growth plan.">
+                                        Plan business growth
+                                    </button>
+
+                                    <button class="prompt-card"
+                                        data-prompt="Explain how to improve my social media engagement.">
+                                        Improve engagement
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+
+                            <form class="chat-composer" id="chatForm">
+
+                                <textarea id="chatInput" rows="1" placeholder="Message your AI assistant..."
+                                    required></textarea>
+
+                                <div class="composer-bottom">
+
+                                    <span>
+                                        AI can make mistakes. Review important actions before publishing.
+                                    </span>
+
+                                    <button type="submit" id="sendChatBtn" aria-label="Send message">
+                                        ↑
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                 CONTENT STUDIO
+            ========================================== -->
+
+                <section class="page-view" id="page-studio" data-role="tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">AI CONTENT CREATION</span>
+                            <h1>Content Studio</h1>
+                            <p>Create, review and prepare content for your business platforms.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="studio-workspace">
+
+
+                        <!-- CONTENT REQUEST -->
+
+                        <section class="panel studio-request-panel">
+
+                            <div class="studio-step-heading">
+
+                                <span class="studio-step-number">1</span>
+
+                                <div>
+                                    <h3>Describe your content</h3>
+                                    <p>Tell the AI what you want to create.</p>
+                                </div>
+
+                            </div>
+
+
+                            <form id="contentForm" class="app-form">
+
+                                <label for="contentType">Content type</label>
+
+                                <select id="contentType">
+
+                                    <option value="Social media post">Social Media Post</option>
+                                    <option value="Job vacancy">Job Vacancy</option>
+                                    <option value="Business announcement">Business Announcement</option>
+                                    <option value="Product promotion">Product Promotion</option>
+                                    <option value="Event announcement">Event Announcement</option>
+                                    <option value="Caption">Caption</option>
+                                    <option value="Marketing campaign">Marketing Campaign</option>
+
+                                </select>
+
+
+                                <label for="contentPrompt">
+                                    What should the content be about?
+                                </label>
+
+                                <textarea id="contentPrompt" rows="6"
+                                    placeholder="Describe your business, product, announcement or campaign..."
+                                    required></textarea>
+
+                                <label for="contentScheduleAt">Schedule date and time (optional)</label>
+                                <input type="datetime-local" id="contentScheduleAt">
+                                <small class="media-help">Scheduled posts are saved to the calendar. Automatic social publishing requires a publishing integration enabled for that platform.</small>
+
+                                <label for="contentMedia">Add photos or videos from your device</label>
+                                <input id="contentMedia" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,video/mp4,video/quicktime,video/webm,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.mp4,.mov,.webm" multiple>
+                                <small class="media-help">Up to 8 files, 50 MB each. Uploads stay private to your company workspace.</small>
+                                <div id="contentMediaPreview" class="content-media-preview" aria-live="polite"></div>
+                                <label for="mediaDescription">What should the AI know about these visuals?</label>
+                                <textarea id="mediaDescription" rows="2" maxlength="1200" placeholder="Example: The photo shows our new blue ceramic mug on a wooden table."></textarea>
+                                <small class="media-help">The current text model uses your description; it does not visually inspect the image or video.</small>
+
+
+                                <div class="studio-platform-heading">
+
+                                    <label>Select publishing platforms</label>
+
+                                    <span>Choose one or more</span>
+
+                                </div>
+
+
+                                <div class="platform-selection">
+
+                                    <label class="platform-option">
+                                        <input type="checkbox" name="contentPlatforms" value="linkedin" checked>
+                                        <span class="platform-option-icon linkedin-icon">in</span>
+                                        <span class="platform-option-name">LinkedIn</span>
+                                    </label>
+
+                                    <label class="platform-option">
+                                        <input type="checkbox" name="contentPlatforms" value="facebook">
+                                        <span class="platform-option-icon facebook-icon">f</span>
+                                        <span class="platform-option-name">Facebook</span>
+                                    </label>
+
+                                    <label class="platform-option">
+                                        <input type="checkbox" name="contentPlatforms" value="instagram">
+                                        <span class="platform-option-icon instagram-icon">◎</span>
+                                        <span class="platform-option-name">Instagram</span>
+                                    </label>
+
+                                    <label class="platform-option">
+                                        <input type="checkbox" name="contentPlatforms" value="tiktok">
+                                        <span class="platform-option-icon tiktok-icon">♪</span>
+                                        <span class="platform-option-name">TikTok</span>
+                                    </label>
+
+                                </div>
+
+
+                                <p id="platformSelectionMessage" class="form-feedback"></p>
+
+
+                                <button class="primary-btn prepare-content-btn" type="submit" id="prepareContentBtn">
+                                    ✦ Prepare Content
+                                </button>
+
+                            </form>
+
+                        </section>
+
+
+                        <!-- CONTENT REVIEW -->
+
+                        <section class="panel studio-review-panel">
+
+                            <div class="studio-step-heading">
+
+                                <span class="studio-step-number">2</span>
+
+                                <div>
+                                    <h3>Content Review</h3>
+                                    <p>Review and edit your AI-generated drafts.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div id="studioEmptyState" class="studio-empty-state">
+
+                                <div class="studio-empty-icon">✦</div>
+
+                                <h3>Your content will appear here</h3>
+
+                                <p>
+                                    Describe your content, select platforms
+                                    and click Prepare Content.
+                                </p>
+
+                            </div>
+
+
+                            <div id="studioLoading" class="studio-loading" hidden>
+
+                                <div class="studio-loader"></div>
+
+                                <strong>Preparing your content...</strong>
+
+                                <p>Generating content with your local AI service.</p>
+
+                            </div>
+
+
+                            <div id="studioResults" hidden>
+
+                                <div class="studio-ai-message">
+
+                                    <div class="studio-ai-avatar">A</div>
+
+                                    <div>
+                                        <strong>AI Business Assistant</strong>
+                                        <p>
+                                            Your drafts are ready for review.
+                                            Check each platform version before publishing.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="studio-warning">
+
+                                    <strong>Review before publishing</strong>
+
+                                    <p>
+                                        Check business facts, job details,
+                                        contact information and spelling.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="studio-drafts-heading">
+
+                                    <h3>Platform Drafts</h3>
+
+                                    <span id="draftCount">0 drafts</span>
+
+                                </div>
+
+
+                                <div id="platformDrafts" class="platform-drafts"></div>
+
+
+                                <div class="studio-approval">
+                                    <p class="section-description">Review the generated caption, then publish or schedule it directly to the selected connected accounts.</p>
+                                    <button class="primary-btn publish-content-btn" id="publishContentBtn" type="button" disabled>
+                                        Publish / Schedule
+                                    </button>
+
+
+                                    <p id="publishStatus" class="form-feedback" aria-live="polite"></p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    </section>
+
+                </section>
+
+                <!-- =========================================
+                 MEDIA EDITOR
+            ========================================== -->
+                    <section class="page-view" id="page-media-editor" data-role="tenant_admin,employee" hidden>
+                    <section class="panel media-editor-panel" id="contentMediaEditor">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">MEDIA WORKSPACE</span>
+                                <h2>Image and Video Editor</h2>
+                                <p>Edit media privately, save projects to this workspace, and keep exported versions in the media library.</p>
+                            </div>
+                        </div>
+                        <div class="editor-project-toolbar">
+                            <label>Project name<input id="editorProjectTitle" maxlength="200" value="Untitled media project"></label>
+                            <button class="secondary-btn" id="refreshEditorProjects" type="button">Refresh projects</button>
+                            <select id="editorProjectSelect" aria-label="Saved media projects">
+                                <option value="">Saved projects</option>
+                            </select>
+                            <button class="secondary-btn" id="openEditorProject" type="button">Open project</button>
+                        </div>
+                        <p id="editorProjectStatus" class="form-feedback" aria-live="polite"></p>
+                        <div class="editor-mode-tabs" role="tablist" aria-label="Media editor">
+                            <button class="secondary-btn active" id="showImageEditor" type="button" role="tab" aria-selected="true">Image editor</button>
+                            <button class="secondary-btn" id="showVideoEditor" type="button" role="tab" aria-selected="false">Video trimmer</button>
+                        </div>
+                        <div id="imageEditorPanel" class="media-editor-workspace">
+                            <div class="media-editor-canvas-column">
+                                <label>Choose an image<input id="editorImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+                                <div class="media-editor-canvas-wrap">
+                                    <p id="editorImageEmpty" class="empty-message">Choose an image to start editing.</p>
+                                    <canvas id="editorImageCanvas" hidden aria-label="Edited image preview"></canvas>
+                                </div>
+                                <p id="editorImageStatus" class="form-feedback" aria-live="polite"></p>
+                            </div>
+                            <div class="media-editor-controls">
+                                <div class="editor-control-grid">
+                                    <label>Brightness <output id="editorBrightnessValue">100%</output><input id="editorBrightness" type="range" min="0" max="200" value="100"></label>
+                                    <label>Contrast <output id="editorContrastValue">100%</output><input id="editorContrast" type="range" min="0" max="200" value="100"></label>
+                                    <label>Saturation <output id="editorSaturationValue">100%</output><input id="editorSaturation" type="range" min="0" max="200" value="100"></label>
+                                </div>
+                                <div class="editor-control-actions">
+                                    <button class="secondary-btn" id="rotateEditorImage" type="button">Rotate 90°</button>
+                                    <button class="secondary-btn" id="flipEditorImage" type="button">Flip horizontal</button>
+                                    <button class="secondary-btn" id="undoEditorImage" type="button" disabled>Undo</button>
+                                    <button class="secondary-btn" id="redoEditorImage" type="button" disabled>Redo</button>
+                                    <button class="secondary-btn" id="resetEditorImage" type="button">Reset adjustments</button>
+                                </div>
+                                <details class="editor-crop-controls">
+                                    <summary>Crop image</summary>
+                                    <div class="editor-control-grid editor-crop-grid">
+                                        <label>Left (px)<input id="editorCropX" type="number" min="0" value="0"></label>
+                                        <label>Top (px)<input id="editorCropY" type="number" min="0" value="0"></label>
+                                        <label>Width (px)<input id="editorCropWidth" type="number" min="1"></label>
+                                        <label>Height (px)<input id="editorCropHeight" type="number" min="1"></label>
+                                    </div>
+                                    <button class="secondary-btn" id="applyEditorCrop" type="button">Apply crop</button>
+                                </details>
+                                <label>Overlay text<input id="editorOverlayText" maxlength="120" placeholder="Add a title or caption"></label>
+                                <div class="editor-control-grid editor-crop-grid">
+                                    <label>Text color<input id="editorOverlayColor" type="color" value="#ffffff"></label>
+                                    <label>Text position · left/right <output id="editorOverlayXValue">50%</output><input id="editorOverlayX" type="range" min="0" max="100" value="50"></label>
+                                    <label>Text position · top/bottom <output id="editorOverlayYValue">92%</output><input id="editorOverlayY" type="range" min="0" max="100" value="92"></label>
+                                    <label>Replace transparent background<input id="editorBackgroundColor" type="color" value="#ffffff" disabled></label>
+                                </div>
+                                <div class="editor-control-actions">
+                                    <button class="secondary-btn" id="removeEditorBackground" type="button" disabled>Remove background</button>
+                                    <button class="secondary-btn" id="useEditorBackground" type="button" disabled>Set background color</button>
+                                    <button class="secondary-btn" id="clearEditorBackground" type="button" disabled>Keep transparent background</button>
+                                </div>
+                                <div class="editor-control-actions">
+                                    <button class="secondary-btn" id="saveEditorProject" type="button" disabled>Save project</button>
+                                    <label class="editor-export-format">Export format
+                                        <select id="editorExportFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select>
+                                    </label>
+                                    <button class="primary-btn" id="exportEditorImage" type="button" disabled>Export image</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="videoEditorPanel" class="media-editor-workspace" hidden>
+                            <div class="media-editor-canvas-column">
+                                <label>Choose a video<input id="editorVideoFile" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
+                                <video id="editorVideoPreview" controls preload="metadata" hidden></video>
+                                <p id="editorVideoStatus" class="form-feedback" aria-live="polite">Upload a video to preview and trim it.</p>
+                            </div>
+                            <div class="media-editor-controls">
+                                <p>Trim a section and export it as MP4. FFmpeg processes the clip on the server; the source remains unchanged.</p>
+                                <div class="editor-control-grid editor-crop-grid">
+                                    <label>Start (seconds)<input id="editorVideoStart" type="number" min="0" step="0.1" value="0"></label>
+                                    <label>End (seconds)<input id="editorVideoEnd" type="number" min="0.1" step="0.1"></label>
+                                </div>
+                                <button class="primary-btn" id="trimEditorVideo" type="button" disabled>Trim and save MP4</button>
+                                <button class="secondary-btn" id="saveVideoProject" type="button" disabled>Save video project</button>
+                            </div>
+                        </div>
+                        <div class="editor-share-panel">
+                            <h3>Prepare social drafts</h3>
+                            <p>Choose platforms and publish or schedule the edited media to connected accounts. No CEO approval step is required.</p>
+                            <label>Post caption<textarea id="editorSocialCaption" rows="4" maxlength="20000" placeholder="Write the caption to attach to the edited media."></textarea></label>
+                            <div class="editor-platform-options" aria-label="Choose social platforms">
+                                <label><input type="checkbox" class="editorPlatform" value="facebook"> Facebook</label>
+                                <label><input type="checkbox" class="editorPlatform" value="instagram"> Instagram</label>
+                                <label><input type="checkbox" class="editorPlatform" value="linkedin"> LinkedIn</label>
+                                <label><input type="checkbox" class="editorPlatform" value="tiktok"> TikTok</label>
+                            </div>
+                            <button class="primary-btn" id="createEditorDrafts" type="button" disabled>Publish / Schedule</button>
+                            <p id="editorDraftStatus" class="form-feedback" aria-live="polite"></p>
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CONTENT CALENDAR
+            ========================================== -->
+
+                <section class="page-view" id="page-calendar" data-role="tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <h1>Content Calendar</h1>
+                            <p>Organize your upcoming content and publishing schedule.</p>
+                        </div>
+
+                        <button class="primary-btn" data-page="studio">
+                            + Create Content
+                        </button>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Publishing Schedule</h3>
+                                <p>Plan posts and upcoming campaigns.</p>
+                            </div>
+
+                        </div>
+
+
+                        <form id="calendarForm" class="calendar-form">
+                            <input id="calendarTitle" type="text" placeholder="Post title" required>
+                            <input id="calendarDate" type="date" required>
+                            <input id="calendarTime" type="time" value="09:00" required>
+                            <select id="calendarPlatform">
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="TikTok">TikTok</option>
+                            </select>
+                            <button class="primary-btn" type="submit">
+                                Add to Calendar
+                            </button>
+                        </form>
+
+
+                        <div class="calendar-filters">
+
+                            <button type="button" class="secondary-btn" id="calendarAllFilter">
+                                All Posts
+                            </button>
+
+                            <button type="button" class="secondary-btn" id="calendarScheduledFilter">
+                                Scheduled
+                            </button>
+
+                            <button type="button" class="secondary-btn" id="calendarDraftFilter">
+                                Drafts
+                            </button>
+
+                        </div>
+
+
+                        <div class="table-wrap calendar-table-wrap">
+                            <table class="admin-table calendar-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Platform</th>
+                                        <th>Scheduled</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="calendarList">
+                                    <tr><td colspan="5" class="empty-message">No scheduled content yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CEO: SOCIAL ACCOUNTS
+            ========================================== -->
+
+                <section class="page-view" id="page-social" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">BUSINESS INTEGRATIONS</span>
+                            <h1>Social Accounts</h1>
+                            <p>Connect and manage your company's social media accounts.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="integration-summary">
+
+                        <div class="integration-summary-item">
+                            <span>Connected Accounts</span>
+                            <strong id="accountCount">0 Connected</strong>
+                        </div>
+
+                        <div class="integration-summary-item">
+                            <span>Available Platforms</span>
+                            <strong>4 Social Platforms + Gmail</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="social-grid social-page-grid">
+
+
+                        <article class="social-card" data-platform="facebook">
+
+                            <div class="social-card-top">
+
+                                <div class="social-icon facebook-icon">f</div>
+
+                                <span class="connection-status disconnected">
+                                    Not Connected
+                                </span>
+
+                            </div>
+
+                            <h4>Facebook</h4>
+
+                            <p>Authorize access to Facebook Pages. Direct publishing is not yet available in this workflow.</p>
+
+                            <button class="connect-btn" data-connect="facebook">
+                                Connect Facebook
+                            </button>
+
+                        </article>
+
+
+                        <article class="social-card" data-platform="instagram">
+
+                            <div class="social-card-top">
+
+                                <div class="social-icon instagram-icon">◎</div>
+
+                                <span class="connection-status disconnected">
+                                    Not Connected
+                                </span>
+
+                            </div>
+
+                            <h4>Instagram</h4>
+
+                            <p>
+                                Connect an Instagram professional account directly with Instagram Login.
+                            </p>
+
+                            <button class="connect-btn" data-connect="instagram">
+                                Connect Instagram
+                            </button>
+
+                        </article>
+
+
+                        <article class="social-card" data-platform="tiktok">
+
+                            <div class="social-card-top">
+
+                                <div class="social-icon tiktok-icon">♪</div>
+
+                                <span class="connection-status disconnected">
+                                    Not Connected
+                                </span>
+
+                            </div>
+
+                            <h4>TikTok</h4>
+
+                            <p>
+                                Connect your TikTok account for video
+                                publishing and account management.
+                            </p>
+
+                            <button class="connect-btn" data-connect="tiktok">
+                                Connect TikTok
+                            </button>
+
+                        </article>
+
+
+                        <article class="social-card" data-platform="linkedin">
+
+                            <div class="social-card-top">
+
+                                <div class="social-icon linkedin-icon">in</div>
+
+                                <span class="connection-status disconnected">
+                                    Not Connected
+                                </span>
+
+                            </div>
+
+                            <h4>LinkedIn</h4>
+
+                            <p>
+                                Connect your LinkedIn organization
+                                for professional business publishing.
+                            </p>
+
+                            <button class="connect-btn" data-connect="linkedin">
+                                Connect LinkedIn
+                            </button>
+
+                        </article>
+
+                        <article class="social-card" data-platform="gmail">
+
+                            <div class="social-card-top">
+                                <div class="gmail-icon">
+                                    <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg"
+                                        aria-label="Gmail logo" role="img">
+                                        <path fill="#4285F4" d="M6 12.5V36c0 2.2 1.8 4 4 4h4V17L6 12.5z" />
+                                        <path fill="#34A853" d="M34 40h4c2.2 0 4-1.8 4-4V12.5L34 17v23z" />
+                                        <path fill="#EA4335"
+                                            d="M38 8H10c-2.2 0-4 1.8-4 4v.5L24 27l18-14.5V12c0-2.2-1.8-4-4-4z" />
+                                    </svg>
+                                </div>
+                                <span class="connection-status disconnected">Not connected</span>
+                            </div>
+
+                            <h4>Gmail</h4>
+                            <p>Manage business email, customer communication and approved email workflows.</p>
+
+                            <button class="connect-btn" data-connect="gmail">
+                                Connect Gmail
+                            </button>
+
+                        </article>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Connection Security</h3>
+                                <p>Manage authorization and connected account access.</p>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list">
+                            <li>OAuth-based account authorization</li>
+                            <li>Secure server-side token storage</li>
+                            <li>Company-level account ownership</li>
+                            <li>Connection status and reauthorization</li>
+                            <li>Disconnect and revoke access controls</li>
+                        </ul>
+
+                        <p class="integration-notice">
+                            Only the CEO can manage company social connections.
+                            Employees use company accounts according to their assigned permissions.
+                        </p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CEO: GMAIL INTEGRATION
+            ========================================== -->
+
+                <section class="page-view" id="page-gmail" data-role="tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">EMAIL INTEGRATION</span>
+                            <h1>Gmail Integration</h1>
+                            <p>Connect your company's Gmail account to business operations.</p>
+                        </div>
+
+                    </div>
+
+
+                    <section class="panel gmail-connect-panel" data-role="tenant_admin">
+
+                        <div class="gmail-brand">
+
+                            <div class="gmail-icon">
+                                <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg"
+                                    aria-label="Gmail logo" role="img">
+                                    <path fill="#4285F4" d="M6 12.5V36c0 2.2 1.8 4 4 4h4V17L6 12.5z" />
+                                    <path fill="#34A853" d="M34 40h4c2.2 0 4-1.8 4-4V12.5L34 17v23z" />
+                                    <path fill="#EA4335"
+                                        d="M38 8H10c-2.2 0-4 1.8-4 4v.5L24 27l18-14.5V12c0-2.2-1.8-4-4-4z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Google Gmail</h3>
+                                <p>Business email connection</p>
+                            </div>
+
+                            <span class="connection-status disconnected" id="gmailConnectionStatus">
+                                Not Connected
+                            </span>
+
+                        </div>
+
+
+                        <div class="gmail-description">
+
+                            <h3>Connect your business email</h3>
+
+                            <p>
+                                Use Gmail integration to support email workflows
+                                such as business replies, customer communication
+                                and approved email operations.
+                            </p>
+
+                            <button class="primary-btn" id="connectGmailBtn" data-connect="gmail" type="button">
+                                Connect Gmail
+                            </button>
+
+                            <button class="secondary-btn" id="disconnectGmailBtn" type="button" hidden>
+                                Disconnect Gmail
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <div class="stats-grid" data-role="tenant_admin">
+
+                        <article class="stat-card">
+                            <p>Connection Status</p>
+                            <h2 id="gmailStatus">Not Connected</h2>
+                            <small>Gmail authorization</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Connected Email</p>
+                            <h2 id="gmailConnectedEmail">—</h2>
+                            <small>Authorized account</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Email Permissions</p>
+                            <h2 id="gmailPermissions">—</h2>
+                            <small>Authorized scopes</small>
+                        </article>
+
+                    </div>
+
+
+                    <section class="panel" data-role="tenant_admin">
+
+                            <h3>Email connection status</h3>
+
+                        <div class="feature-grid">
+
+                            <article class="feature-card">
+                                <h4>AI Email Drafts</h4>
+                                <p>Prepare and review email text with the local AI assistant.</p>
+                            </article>
+
+                            <article class="feature-card">
+                                <h4>Gmail delivery</h4>
+                                <p>Review your email and send through your connected Gmail account.</p>
+                            </article>
+
+                            <article class="feature-card">
+                                <h4>Customer Communication</h4>
+                                <p>Organize business communication workflows.</p>
+                            </article>
+
+                            <article class="feature-card">
+                                <h4>Approval Control</h4>
+                                <p>Require approval before sending important emails.</p>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel gmail-compose-panel">
+                        <div class="panel-header"><div><h3>Compose with AI</h3><p>Describe the message, review the draft, then send it from the connected Gmail account.</p></div></div>
+                        <p id="gmailConnectionMessage" class="form-feedback" aria-live="polite">Checking Gmail authorization…</p>
+                        <form id="gmailComposeForm" class="gmail-compose-form">
+                            <label>To<input id="gmailTo" type="email" autocomplete="email" required placeholder="person@example.com"></label>
+                            <label>Recipient name (optional)<input id="gmailRecipientName" type="text" maxlength="150" autocomplete="name" placeholder="Use only when known"></label>
+                            <fieldset class="gmail-employee-recipient-picker" id="gmailEmployeeRecipientPicker" data-role="tenant_admin">
+                                <legend>Send to employees (BCC)</legend>
+                                <p>Select one or more active employees. Their email addresses will not be visible to one another.</p>
+                                <div class="gmail-recipient-picker-actions">
+                                    <label><input id="gmailSelectAllEmployees" type="checkbox"> Select all active employees</label>
+                                    <button class="secondary-btn" id="reloadGmailEmployeeRecipients" type="button">Refresh employee list</button>
+                                </div>
+                                <div id="gmailEmployeeRecipients" class="gmail-employee-recipient-list" aria-live="polite">Loading employee addresses…</div>
+                                <p id="gmailEmployeeRecipientCount" class="form-feedback gmail-employee-recipient-count" aria-live="polite"></p>
+                            </fieldset>
+                            <label>Subject<input id="gmailSubject" maxlength="250" required placeholder="A clear, professional subject"></label>
+                            <label>What should this email say?<textarea id="gmailPrompt" rows="4" maxlength="5000" required placeholder="Share the purpose, key details, tone, and any next steps…"></textarea></label>
+                            <button class="secondary-btn" id="generateGmailDraft" type="button">Generate email draft</button>
+                            <label>Email content<textarea id="gmailBody" rows="10" maxlength="20000" required placeholder="Your AI draft will appear here. Review and edit before sending."></textarea></label>
+                            <small class="media-help">The authenticated sender signature is included in AI drafts and applied before sending.</small>
+                            <p id="gmailComposeMessage" class="form-feedback" aria-live="polite"></p>
+                            <div class="gmail-compose-actions"><button class="secondary-btn" id="saveGmailDraft" type="button">Save draft</button>
+                            <button class="primary-btn" id="sendGmailMessage" type="submit" disabled>Review and send email</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header"><div><h3>Sending history</h3><p>Provider-confirmed outcomes are marked Sent. Failed or uncertain attempts remain visible.</p></div><button class="secondary-btn" id="refreshGmailHistory" type="button">Refresh history</button></div>
+                        <p id="gmailHistoryMessage" class="form-feedback" aria-live="polite"></p>
+                        <div id="gmailHistoryList" class="gmail-history-list"><p class="empty-message">No email history yet.</p></div>
+                    </section>
+
+                    <section class="panel gmail-inbox-panel" data-role="tenant_admin">
+                        <div class="panel-header"><div><h3>Inbox</h3><p>Recent messages from the connected Gmail account.</p></div><button class="secondary-btn" id="refreshGmailInbox" type="button">Refresh inbox</button></div>
+                        <p id="gmailInboxMessage" class="form-feedback" aria-live="polite"></p>
+                        <div id="gmailInboxList" class="gmail-inbox-list"><p class="empty-message">Connect or refresh Gmail to load messages.</p></div>
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 CEO: ALL INTEGRATIONS
+            ========================================== -->
+
+                <section class="page-view" id="page-integrations" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <h1>Connected Apps</h1>
+                            <p>Manage all third-party business integrations in one place.</p>
+                        </div>
+
+                    </div>
+
+                    <p id="integrationNotice" class="form-feedback" aria-live="polite"></p>
+
+                    <details class="panel meta-token-panel">
+                        <summary>Connect a Facebook Page with a Meta access token</summary>
+                        <p>Optional manual connection for Facebook Pages. Use a fresh user token for this same Meta app with pages_show_list and access to a Facebook Page. Instagram uses its separate Login flow below.</p>
+                        <form id="metaTokenForm" class="app-form">
+                            <label for="metaAccessToken">Meta user access token</label>
+                            <input id="metaAccessToken" type="password" name="access_token" autocomplete="off" spellcheck="false" required minlength="40" placeholder="Paste a fresh Meta token">
+                            <button id="connectMetaTokenBtn" class="primary-btn" type="submit">Validate and connect Pages</button>
+                            <small>Expired tokens are rejected. The token is validated with Meta and encrypted before storage. Generate a fresh one if needed, and never paste it into chat or a source file.</small>
+                        </form>
+                    </details>
+
+
+                    <div class="integration-grid">
+
+                        <article class="panel integration-card" data-platform="facebook">
+                            <div class="social-icon facebook-icon">f</div>
+                            <span class="connection-status disconnected">Not connected</span>
+                            <h3>Facebook</h3>
+                            <p>Business page integration.</p>
+                            <button class="secondary-btn" data-connect="facebook" type="button">
+                                Connect Facebook Pages
+                            </button>
+                        </article>
+
+                        <article class="panel integration-card" data-platform="instagram">
+                            <div class="social-icon instagram-icon">◎</div>
+                            <span class="connection-status disconnected">Not connected</span>
+                            <h3>Instagram</h3>
+                            <p>Instagram API with Instagram Login.</p>
+                            <button class="secondary-btn" data-connect="instagram" type="button">
+                                Connect Instagram
+                            </button>
+                        </article>
+
+                        <article class="panel integration-card" data-platform="tiktok">
+                            <div class="social-icon tiktok-icon">♪</div>
+                            <span class="connection-status disconnected">Not connected</span>
+                            <h3>TikTok</h3>
+                            <p>Video publishing integration.</p>
+                            <button class="secondary-btn" data-connect="tiktok" type="button">
+                                Connect TikTok
+                            </button>
+                        </article>
+
+                        <article class="panel integration-card" data-platform="linkedin">
+                            <div class="social-icon linkedin-icon">in</div>
+                            <span class="connection-status disconnected">Not connected</span>
+                            <h3>LinkedIn</h3>
+                            <p>Professional publishing integration.</p>
+                            <button class="secondary-btn" data-connect="linkedin" type="button">
+                                Connect LinkedIn
+                            </button>
+                        </article>
+
+                        <article class="panel integration-card" data-platform="gmail">
+                            <div class="gmail-icon">M</div>
+                            <span class="connection-status disconnected">Not connected</span>
+                            <h3>Gmail</h3>
+                            <p>Business email integration.</p>
+                            <button class="secondary-btn" data-connect="google" type="button">
+                                Connect Gmail
+                            </button>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                 UNIFIED INBOX
+            ========================================== -->
+
+                <section class="page-view" id="page-inbox" data-role="tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">CUSTOMER COMMUNICATION</span>
+                            <h1 id="inboxPageTitle">Unified Inbox</h1>
+                            <p>Manage customer conversations and business messages.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="inbox-layout">
+
+                        <section class="panel inbox-list-panel">
+
+                            <div class="panel-header">
+                                <h3>Conversations</h3>
+                            </div>
+
+                            <div class="inbox-filters">
+
+                                <button type="button" class="secondary-btn" data-inbox-filter="all">
+                                    All
+                                </button>
+
+                                <button type="button" class="secondary-btn" data-inbox-filter="unread">
+                                    Unread
+                                </button>
+
+                                <button type="button" class="secondary-btn" data-inbox-filter="assigned">
+                                    Assigned
+                                </button>
+
+                            </div>
+
+                            <div id="inboxConversationList">
+                                <div class="empty-state-content">
+                                    <h3>No conversations yet</h3>
+                                    <p>Messages from connected platforms will appear here when inbox APIs are
+                                        integrated.</p>
+                                </div>
+                            </div>
+
+                        </section>
+
+
+                        <section class="panel inbox-conversation-panel">
+
+                            <div id="inboxConversationHeader">
+                                <h3>Select a conversation</h3>
+                                <p>Choose a message to view its details.</p>
+                            </div>
+
+                            <div id="inboxMessages" aria-live="polite">
+                                <p class="empty-message">
+                                    No conversation selected.
+                                </p>
+                            </div>
+
+                            <form id="inboxReplyForm" class="inbox-reply-form">
+
+                                <textarea id="inboxReplyInput" rows="2" placeholder="Write a reply..."
+                                    disabled></textarea>
+
+                                <button type="submit" class="primary-btn" id="sendInboxReplyBtn" disabled>
+                                    Send Reply
+                                </button>
+
+                            </form>
+
+                        </section>
+
+                    </div>
+
+
+                    <p class="integration-notice">
+                        Messages and replies require the appropriate platform
+                        messaging permissions and connected account APIs.
+                    </p>
+
+                </section>
+
+
+                <!-- =========================================
+                 OFFICE CHAT
+            ========================================== -->
+                <section class="page-view" id="page-office-chat" data-role="tenant_admin,employee" hidden>
+                    <div class="page-heading">
+                        <div><span class="eyebrow">INTERNAL COMMUNICATION</span><h1>Office Chat</h1>
+                            <p>Message employees in your company tenant, privately or in groups.</p></div>
+                    </div>
+                    <div class="office-chat-layout">
+                        <section class="panel office-chat-sidebar">
+                            <input id="officeEmployeeSearch" type="search" maxlength="100" placeholder="Search employees or department">
+                            <label class="office-select-all"><input id="officeSelectAllEmployees" type="checkbox"> Select all employees</label>
+                            <div id="officeEmployeeDirectory" class="office-directory" aria-live="polite">Loading employees…</div>
+                        </section>
+                        <section class="panel office-chat-thread">
+                            <div class="office-chat-toolbar">
+                                <select id="officeConversationSelect" aria-label="Conversation"></select>
+                                <button class="secondary-btn" id="newOfficeGroup" type="button">New group</button>
+                                <button class="secondary-btn" id="officeVoiceCall" type="button" disabled>Voice call</button>
+                                <button class="secondary-btn" id="officeVideoCall" type="button" disabled>Video call</button>
+                            </div>
+                            <form id="officeGroupForm" class="office-group-form" hidden>
+                                <input id="officeGroupTitle" maxlength="160" placeholder="Group name" required>
+                                <textarea id="officeGroupMembers" rows="2" placeholder="Enter participant user IDs separated by commas" required></textarea>
+                                <button class="primary-btn" type="submit">Create group</button>
+                            </form>
+                            <div id="officeMessageList" class="office-message-list" aria-live="polite">Choose a conversation.</div>
+                            <p id="officeTypingStatus" class="form-feedback"></p>
+                            <form id="officeMessageForm" class="office-message-form">
+                                <textarea id="officeMessageBody" maxlength="10000" rows="3" placeholder="Write a message" required></textarea>
+                                <button class="primary-btn" type="submit">Send</button>
+                            </form>
+                            <p id="officeChatStatus" class="form-feedback"></p>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- =========================================
+                 LEAVE REQUESTS
+            ========================================== -->
+                <section class="page-view" id="page-leave" data-role="tenant_admin,employee" hidden>
+                    <div class="page-heading">
+                        <div><span class="eyebrow">EMPLOYEE SERVICES</span><h1>Leave Requests</h1>
+                            <p>Create and review holiday or leave requests.</p></div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <section class="panel" data-role="employee">
+                            <h3>Create leave request</h3>
+                            <form id="leaveRequestForm" class="app-form">
+                                <label for="leaveType">Leave type</label>
+                                <select id="leaveType" required>
+                                    <option value="annual">Annual</option>
+                                    <option value="sick">Sick</option>
+                                    <option value="personal">Personal</option>
+                                    <option value="unpaid">Unpaid</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <label for="leaveStartDate">Start date</label><input id="leaveStartDate" type="date" required>
+                                <label for="leaveEndDate">End date</label><input id="leaveEndDate" type="date" required>
+                                <label for="leaveReason">Reason</label><textarea id="leaveReason" rows="4" maxlength="2000" required></textarea>
+                                <button class="secondary-btn" id="generateLeaveDraft" type="button">Create AI leave message</button>
+                                <textarea id="leaveDraft" rows="7" maxlength="10000" readonly placeholder="The AI-assisted leave message will appear here."></textarea>
+                                <button class="primary-btn" type="submit">Submit leave request</button>
+                            </form>
+                            <p id="leaveRequestStatus" class="form-feedback"></p>
+                        </section>
+                        <section class="panel">
+                            <h3>Leave history</h3>
+                            <div id="leaveRequestList" aria-live="polite">Loading…</div>
+                        </section>
+                    </div>
+                </section>
+
+
+                <!-- =========================================
+                 CAMPAIGN MANAGEMENT
+            ========================================== -->
+
+                <section class="page-view" id="page-campaigns" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">MARKETING OPERATIONS</span>
+                            <h1>Campaign Management</h1>
+                            <p>Plan and organize your business marketing campaigns.</p>
+                        </div>
+
+                        <button class="primary-btn" id="createCampaignBtn">
+                            + New Campaign
+                        </button>
+
+                    </div>
+
+
+                    <section class="panel" id="createCampaignPanel" hidden>
+
+                        <div class="panel-header">
+                            <h3>Create Campaign</h3>
+                            <button class="secondary-btn" id="closeCampaignPanelBtn">
+                                Close
+                            </button>
+                        </div>
+
+                        <form id="campaignForm" class="app-form">
+
+                            <label for="campaignName">Campaign name</label>
+
+                            <input type="text" id="campaignName" placeholder="Campaign name" required>
+
+                            <label for="campaignGoal">Campaign objective</label>
+
+                            <textarea id="campaignGoal" rows="4" placeholder="Describe your campaign goal..."
+                                required></textarea>
+
+                            <label for="campaignStartDate">Start date</label>
+
+                            <input type="date" id="campaignStartDate" required>
+
+                            <label for="campaignEndDate">End date</label>
+
+                            <input type="date" id="campaignEndDate" required>
+
+                            <button class="primary-btn" type="submit">
+                                Create Campaign
+                            </button>
+
+                            <p id="campaignMessage" class="form-feedback" aria-live="polite"></p>
+
+                        </form>
+
+                    </section>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Total Campaigns</p>
+                            <h2 id="campaignTotalCount">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Active Campaigns</p>
+                            <h2 id="campaignActiveCount">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Completed Campaigns</p>
+                            <h2 id="campaignCompletedCount">—</h2>
+                        </article>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <h3>Your Campaigns</h3>
+
+                        <div id="campaignList">
+                            <p class="empty-message">
+                                No campaigns created yet.
+                            </p>
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 EMPLOYEE: MY TASKS
+            ========================================== -->
+
+                <section class="page-view" id="page-tasks" data-role="employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <h1>My Tasks</h1>
+                            <p>View and manage the work assigned to you.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Assigned Tasks</p>
+                            <h2 id="myTaskTotal">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>In Progress</p>
+                            <h2 id="myTaskProgress">—</h2>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Completed</p>
+                            <h2 id="myTaskCompleted">—</h2>
+                        </article>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Assigned Work</h3>
+                                <p>Tasks assigned by your company CEO.</p>
+                            </div>
+                        </div>
+
+                        <div id="myTaskList">
+                            <p class="empty-message">
+                                Loading assigned tasks…
+                            </p>
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 ANALYTICS
+            ========================================== -->
+
+                <section class="page-view" id="page-analytics" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">BUSINESS INTELLIGENCE</span>
+                            <h1>Analytics &amp; Reports</h1>
+                            <p>Understand your social media and business performance.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Content Drafts</p>
+                            <h2 id="analyticsFollowers">—</h2>
+                            <small>Stored in this workspace</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Scheduled Posts</p>
+                            <h2 id="analyticsReach">—</h2>
+                            <small>Saved to the content calendar</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Pending Approval</p>
+                            <h2 id="analyticsEngagement">—</h2>
+                            <small>Awaiting CEO review</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Published Posts</p>
+                            <h2 id="analyticsPublishedPosts">—</h2>
+                            <small>Publishing history</small>
+                        </article>
+
+                    </div>
+
+
+                    <div class="dashboard-grid">
+
+                        <section class="panel">
+
+                            <h3>Social Performance</h3>
+
+                            <p class="section-description">
+                                Stored publishing activity. Live reach and engagement require platform API access.
+                            </p>
+
+                            <div id="analyticsPerformanceChart">
+                                Connect accounts to display performance data.
+                            </div>
+
+                        </section>
+
+
+                        <section class="panel">
+
+                            <h3>Platform Comparison</h3>
+
+                            <p class="section-description">
+                                Compare saved and published post counts by platform.
+                            </p>
+
+                            <div id="analyticsPlatformBreakdown">
+                                Platform reports will appear here.
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <h3>Reports</h3>
+
+                        <div id="analyticsReports">
+                            Detailed business reports will appear here.
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Published Post Performance</h3>
+                                <p>Facebook posts show live likes, comments and shares when the Page API permits metric access.</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-table analytics-post-table">
+                                <thead>
+                                    <tr>
+                                        <th>Post</th>
+                                        <th>Platform</th>
+                                        <th>Published</th>
+                                        <th>Likes</th>
+                                        <th>Comments</th>
+                                        <th>Shares</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsPostTable">
+                                    <tr><td colspan="7">Loading post performance…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 ACCOUNTING
+            ========================================== -->
+
+                <section class="page-view" id="page-accounting" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">FINANCE</span>
+                            <h1>Accounting</h1>
+                            <p>Record balanced journal entries and review profit and loss from your ledger.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel">
+                            <h3>Chart of Accounts</h3>
+                            <p class="section-description">A starter chart is created for this workspace. Add accounts to match your bookkeeping needs.</p>
+                            <form id="accountingAccountForm" class="app-form">
+                                <label for="accountingAccountCode">Account code</label>
+                                <input id="accountingAccountCode" maxlength="20" required>
+                                <label for="accountingAccountName">Account name</label>
+                                <input id="accountingAccountName" maxlength="120" required>
+                                <label for="accountingAccountType">Account type</label>
+                                <select id="accountingAccountType" required>
+                                    <option value="asset">Asset</option>
+                                    <option value="liability">Liability</option>
+                                    <option value="equity">Equity</option>
+                                    <option value="revenue">Revenue</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                                <button class="primary-btn" type="submit">Add account</button>
+                            </form>
+                            <p id="accountingAccountMessage" class="form-feedback" aria-live="polite"></p>
+                            <div class="table-wrap">
+                                <table class="admin-table">
+                                    <thead><tr><th>Code</th><th>Account</th><th>Type</th><th>Status</th></tr></thead>
+                                    <tbody id="accountingAccountsTable"><tr><td colspan="4">Loading accounts…</td></tr></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <h3>Record Journal Entry</h3>
+                            <p class="section-description">Every entry must balance. Posted entries are retained in the ledger.</p>
+                            <form id="accountingEntryForm" class="app-form">
+                                <label for="accountingEntryDate">Entry date</label>
+                                <input id="accountingEntryDate" type="date" required>
+                                <label for="accountingEntryDescription">Description</label>
+                                <input id="accountingEntryDescription" maxlength="500" required>
+                                <div id="accountingEntryLines"></div>
+                                <button id="accountingAddLine" class="secondary-btn" type="button">Add line</button>
+                                <button class="primary-btn" type="submit">Save journal entry</button>
+                            </form>
+                            <p id="accountingEntryMessage" class="form-feedback" aria-live="polite"></p>
+                        </section>
+                    </div>
+
+                    <section class="panel">
+                        <h3>Profit and Loss</h3>
+                        <form id="accountingReportForm" class="employee-filters">
+                            <label for="accountingReportPreset">Period
+                                <select id="accountingReportPreset">
+                                    <option value="custom">Custom dates</option>
+                                    <option value="today">Today</option>
+                                    <option value="month">This month</option>
+                                    <option value="year">This year</option>
+                                </select>
+                            </label>
+                            <label for="accountingReportFrom">From</label>
+                            <input id="accountingReportFrom" type="date" required>
+                            <label for="accountingReportTo">To</label>
+                            <input id="accountingReportTo" type="date" required>
+                            <button class="primary-btn" type="submit">Run report</button>
+                            <a id="accountingCsvDownload" class="secondary-btn" href="#">Download CSV</a>
+                            <a id="accountingPdfDownload" class="secondary-btn" href="#">Download PDF</a>
+                            <button class="secondary-btn" id="sendAccountingDailySummary" type="button">Email today's summary to CEO</button>
+                        </form>
+                        <p id="accountingReportMessage" class="form-feedback" aria-live="polite"></p>
+                        <div id="accountingProfitAndLoss"></div>
+                        <canvas id="accountingProfitChart" width="720" height="260" aria-label="Profit and loss chart"></canvas>
+                        <div class="accounting-ai-panel">
+                            <div>
+                                <span class="eyebrow">ACCOUNTING AI</span>
+                                <h3>Daily, monthly or yearly financial analysis</h3>
+                                <p>Use the ledger data to explain profit, expenses and trends. AI suggestions are not an audit or tax opinion.</p>
+                            </div>
+                            <div class="accounting-ai-controls">
+                                <label for="accountingAiPeriod">Period
+                                    <select id="accountingAiPeriod">
+                                        <option value="today">Today</option>
+                                        <option value="month">This month</option>
+                                        <option value="year">This year</option>
+                                    </select>
+                                </label>
+                                <button class="primary-btn" id="runAccountingAi" type="button">Analyze with AI</button>
+                            </div>
+                            <div id="accountingAiResult" class="accounting-ai-result" aria-live="polite">Choose a period and run the analysis.</div>
+                        </div>
+                        <p class="section-description">Amounts are shown in the ledger's entered currency. Select the appropriate currency consistently when entering transactions.</p>
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 AI GROWTH ADVISOR
+            ========================================== -->
+
+                <section class="page-view" id="page-growth" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">BUSINESS STRATEGY</span>
+                            <h1>AI Growth Advisor</h1>
+                            <p>Prepare practical strategies to improve your business.</p>
+                        </div>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <h3>Business Growth Assessment</h3>
+
+                        <p class="section-description">
+                            Describe your business goal and ask the AI assistant for a growth plan.
+                        </p>
+
+                        <form id="growthForm" class="app-form">
+
+                            <label for="growthGoal">
+                                Your current business goal
+                            </label>
+
+                            <textarea id="growthGoal" rows="5"
+                                placeholder="Example: Increase qualified leads through LinkedIn..." required></textarea>
+
+                            <button class="primary-btn" type="submit">
+                                Generate Growth Plan
+                            </button>
+
+                        </form>
+
+
+                        <div id="growthResult" class="content-preview">
+                            Your growth plan will appear here.
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 SECURITY CENTER
+            ========================================== -->
+
+                <section class="page-view" id="page-security" data-role="tenant_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <span class="eyebrow">BUSINESS PROTECTION</span>
+                            <h1>Security Center</h1>
+                            <p>Monitor the security of your company workspace.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <p>Account Status</p>
+                            <h2 id="securityAccountStatus">Unknown</h2>
+                            <small>Security monitoring</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Security Alerts</p>
+                            <h2 id="securityAlertCount">—</h2>
+                            <small>Recent alerts</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Login Activity</p>
+                            <h2 id="securityLoginCount">—</h2>
+                            <small>Recent login records</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <p>Connected Apps</p>
+                            <h2 id="securityConnectedApps">0</h2>
+                            <small>External integrations</small>
+                        </article>
+
+                    </div>
+
+
+                    <div class="dashboard-grid">
+
+                        <section class="panel">
+                            <h3>Security Monitoring</h3>
+                            <div id="securityMonitoring">
+                                Loading workspace security activity…
+                            </div>
+                        </section>
+
+                        <section class="panel">
+                            <h3>Recent Security Alerts</h3>
+                            <div id="securityAlerts">
+                                No security alerts available.
+                            </div>
+                        </section>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <h3>Account Protection</h3>
+
+                        <p class="section-description">
+                            Monitor account permissions, login history,
+                            connected applications and suspicious activity.
+                        </p>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =========================================
+                 MY ACCOUNT
+            ========================================== -->
+
+                <section class="page-view" id="page-settings" data-role="super_admin,tenant_admin,employee" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <h1>My Account</h1>
+                            <p>Manage your personal account information.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="workspace-grid">
+
+
+                        <section class="panel">
+
+                            <h3>Account Information</h3>
+
+                            <div class="settings-profile">
+
+                                <div class="profile-avatar settings-avatar" id="settingsAvatar">?</div>
+
+                                <div>
+                                    <strong id="settingsName">Guest User</strong>
+                                    <p id="settingsEmail">Not logged in</p>
+                                    <small id="settingsRole">Guest</small>
+                                </div>
+
+                            </div>
+
+
+                            <form id="settingsForm" class="app-form">
+
+                                <label for="settingsFullName">Full Name</label>
+
+                                <input id="settingsFullName" type="text" placeholder="Your full name">
+
+                                <label for="settingsEmailInput">Email Address</label>
+
+                                <input id="settingsEmailInput" type="email" readonly>
+
+                                <button class="primary-btn" type="submit">
+                                    Save Changes
+                                </button>
+
+                                <p id="settingsMessage" class="form-feedback" aria-live="polite"></p>
+
+                            </form>
+
+                        </section>
+
+
+                        <section class="panel">
+
+                            <h3>Account Session</h3>
+
+                            <p class="section-description">
+                                Sign out securely from your AI Business OS account.
+                            </p>
+
+                            <button class="secondary-btn" id="logoutBtn" type="button">
+                                Log Out
+                            </button>
+
+                        </section>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                 DATABASE
+            ========================================== -->
+
+                <section class="page-view" id="page-database" data-role="super_admin" hidden>
+
+                    <div class="page-heading">
+
+                        <div>
+                            <h1>Platform Database</h1>
+                            <p>Database administration overview.</p>
+                        </div>
+
+                    </div>
+
+
+                    <section class="panel">
+
+                        <h3>Database Connection</h3>
+
+                        <div class="database-row">
+                            <span>Database</span>
+                            <strong>PostgreSQL</strong>
+                        </div>
+
+                        <div class="database-row">
+                            <span>Connection Status</span>
+                            <strong id="databaseConnectionStatus">
+                                Not checked
+                            </strong>
+                        </div>
+
+                        <div class="database-row">
+                            <span>Access</span>
+                            <strong>Protected Backend Only</strong>
+                        </div>
+
+                        <p class="integration-notice">
+                            Database credentials and direct database queries
+                            must never be exposed in frontend JavaScript.
+                        </p>
+
+                    </section>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="officeCallOverlay" class="office-call-overlay" hidden>
+        <div class="office-call-modal" role="dialog" aria-modal="true" aria-labelledby="officeCallTitle">
+            <div class="office-call-avatar" id="officeCallAvatar">BC</div>
+            <h2 id="officeCallTitle">Incoming call</h2>
+            <p id="officeCallStatus">Waiting for answer…</p>
+            <div class="office-call-videos">
+                <video id="officeLocalVideo" autoplay muted playsinline hidden></video>
+                <video id="officeRemoteVideo" autoplay playsinline hidden></video>
+            </div>
+            <div class="office-call-actions">
+                <button class="office-call-decline" id="officeCallDecline" type="button">Decline</button>
+                <button class="office-call-answer" id="officeCallAnswer" type="button">Answer</button>
+                <button class="office-call-end" id="officeCallEnd" type="button" hidden>End call</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="js/csrf.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,2001 @@
+text,intent
+Send an email to the supplier about the revised quotation.,SEND_EMAIL
+Send an email to our client about tomorrow's meeting.,SEND_EMAIL
+Send an email to the project manager about the payment confirmation.,SEND_EMAIL
+Send an email to the finance team about the delivery schedule.,SEND_EMAIL
+Send an email to the customer about the project deadline.,SEND_EMAIL
+Send an email to the HR manager about the updated proposal.,SEND_EMAIL
+Send an email to the sales team about the interview details.,SEND_EMAIL
+Send an email to the event organizer about the monthly invoice.,SEND_EMAIL
+Send an email to the new applicant about the service agreement.,SEND_EMAIL
+Send an email to our business partner about the account update.,SEND_EMAIL
+Draft an email for our client explaining the payment confirmation.,SEND_EMAIL
+Draft an email for the project manager explaining the delivery schedule.,SEND_EMAIL
+Draft an email for the finance team explaining the project deadline.,SEND_EMAIL
+Draft an email for the customer explaining the updated proposal.,SEND_EMAIL
+Draft an email for the HR manager explaining the interview details.,SEND_EMAIL
+Draft an email for the sales team explaining the monthly invoice.,SEND_EMAIL
+Draft an email for the event organizer explaining the service agreement.,SEND_EMAIL
+Draft an email for the new applicant explaining the account update.,SEND_EMAIL
+Draft an email for our business partner explaining the revised quotation.,SEND_EMAIL
+Draft an email for the supplier explaining tomorrow's meeting.,SEND_EMAIL
+Email the project manager and ask about the project deadline.,SEND_EMAIL
+Email the finance team and ask about the updated proposal.,SEND_EMAIL
+Email the customer and ask about the interview details.,SEND_EMAIL
+Email the HR manager and ask about the monthly invoice.,SEND_EMAIL
+Email the sales team and ask about the service agreement.,SEND_EMAIL
+Email the event organizer and ask about the account update.,SEND_EMAIL
+Email the new applicant and ask about the revised quotation.,SEND_EMAIL
+Email our business partner and ask about tomorrow's meeting.,SEND_EMAIL
+Email the supplier and ask about the payment confirmation.,SEND_EMAIL
+Email our client and ask about the delivery schedule.,SEND_EMAIL
+Write a professional email to the finance team regarding the interview details.,SEND_EMAIL
+Write a professional email to the customer regarding the monthly invoice.,SEND_EMAIL
+Write a professional email to the HR manager regarding the service agreement.,SEND_EMAIL
+Write a professional email to the sales team regarding the account update.,SEND_EMAIL
+Write a professional email to the event organizer regarding the revised quotation.,SEND_EMAIL
+Write a professional email to the new applicant regarding tomorrow's meeting.,SEND_EMAIL
+Write a professional email to our business partner regarding the payment confirmation.,SEND_EMAIL
+Write a professional email to the supplier regarding the delivery schedule.,SEND_EMAIL
+Write a professional email to our client regarding the project deadline.,SEND_EMAIL
+Write a professional email to the project manager regarding the updated proposal.,SEND_EMAIL
+Prepare an email to the customer with details about the service agreement.,SEND_EMAIL
+Prepare an email to the HR manager with details about the account update.,SEND_EMAIL
+Prepare an email to the sales team with details about the revised quotation.,SEND_EMAIL
+Prepare an email to the event organizer with details about tomorrow's meeting.,SEND_EMAIL
+Prepare an email to the new applicant with details about the payment confirmation.,SEND_EMAIL
+Prepare an email to our business partner with details about the delivery schedule.,SEND_EMAIL
+Prepare an email to the supplier with details about the project deadline.,SEND_EMAIL
+Prepare an email to our client with details about the updated proposal.,SEND_EMAIL
+Prepare an email to the project manager with details about the interview details.,SEND_EMAIL
+Prepare an email to the finance team with details about the monthly invoice.,SEND_EMAIL
+Send the HR manager a message by email concerning the revised quotation.,SEND_EMAIL
+Send the sales team a message by email concerning tomorrow's meeting.,SEND_EMAIL
+Send the event organizer a message by email concerning the payment confirmation.,SEND_EMAIL
+Send the new applicant a message by email concerning the delivery schedule.,SEND_EMAIL
+Send our business partner a message by email concerning the project deadline.,SEND_EMAIL
+Send the supplier a message by email concerning the updated proposal.,SEND_EMAIL
+Send our client a message by email concerning the interview details.,SEND_EMAIL
+Send the project manager a message by email concerning the monthly invoice.,SEND_EMAIL
+Send the finance team a message by email concerning the service agreement.,SEND_EMAIL
+Send the customer a message by email concerning the account update.,SEND_EMAIL
+Compose an email for the sales team to confirm the payment confirmation.,SEND_EMAIL
+Compose an email for the event organizer to confirm the delivery schedule.,SEND_EMAIL
+Compose an email for the new applicant to confirm the project deadline.,SEND_EMAIL
+Compose an email for our business partner to confirm the updated proposal.,SEND_EMAIL
+Compose an email for the supplier to confirm the interview details.,SEND_EMAIL
+Compose an email for our client to confirm the monthly invoice.,SEND_EMAIL
+Compose an email for the project manager to confirm the service agreement.,SEND_EMAIL
+Compose an email for the finance team to confirm the account update.,SEND_EMAIL
+Compose an email for the customer to confirm the revised quotation.,SEND_EMAIL
+Compose an email for the HR manager to confirm tomorrow's meeting.,SEND_EMAIL
+Create an email addressed to the event organizer about the project deadline.,SEND_EMAIL
+Create an email addressed to the new applicant about the updated proposal.,SEND_EMAIL
+Create an email addressed to our business partner about the interview details.,SEND_EMAIL
+Create an email addressed to the supplier about the monthly invoice.,SEND_EMAIL
+Create an email addressed to our client about the service agreement.,SEND_EMAIL
+Create an email addressed to the project manager about the account update.,SEND_EMAIL
+Create an email addressed to the finance team about the revised quotation.,SEND_EMAIL
+Create an email addressed to the customer about tomorrow's meeting.,SEND_EMAIL
+Create an email addressed to the HR manager about the payment confirmation.,SEND_EMAIL
+Create an email addressed to the sales team about the delivery schedule.,SEND_EMAIL
+Please email the new applicant and provide an update on the interview details.,SEND_EMAIL
+Please email our business partner and provide an update on the monthly invoice.,SEND_EMAIL
+Please email the supplier and provide an update on the service agreement.,SEND_EMAIL
+Please email our client and provide an update on the account update.,SEND_EMAIL
+Please email the project manager and provide an update on the revised quotation.,SEND_EMAIL
+Please email the finance team and provide an update on tomorrow's meeting.,SEND_EMAIL
+Please email the customer and provide an update on the payment confirmation.,SEND_EMAIL
+Please email the HR manager and provide an update on the delivery schedule.,SEND_EMAIL
+Please email the sales team and provide an update on the project deadline.,SEND_EMAIL
+Please email the event organizer and provide an update on the updated proposal.,SEND_EMAIL
+Write to our business partner by email and discuss the service agreement.,SEND_EMAIL
+Write to the supplier by email and discuss the account update.,SEND_EMAIL
+Write to our client by email and discuss the revised quotation.,SEND_EMAIL
+Write to the project manager by email and discuss tomorrow's meeting.,SEND_EMAIL
+Write to the finance team by email and discuss the payment confirmation.,SEND_EMAIL
+Write to the customer by email and discuss the delivery schedule.,SEND_EMAIL
+Write to the HR manager by email and discuss the project deadline.,SEND_EMAIL
+Write to the sales team by email and discuss the updated proposal.,SEND_EMAIL
+Write to the event organizer by email and discuss the interview details.,SEND_EMAIL
+Write to the new applicant by email and discuss the monthly invoice.,SEND_EMAIL
+Prepare a follow-up email for the supplier about the revised quotation.,SEND_EMAIL
+Prepare a follow-up email for our client about tomorrow's meeting.,SEND_EMAIL
+Prepare a follow-up email for the project manager about the payment confirmation.,SEND_EMAIL
+Prepare a follow-up email for the finance team about the delivery schedule.,SEND_EMAIL
+Prepare a follow-up email for the customer about the project deadline.,SEND_EMAIL
+Prepare a follow-up email for the HR manager about the updated proposal.,SEND_EMAIL
+Prepare a follow-up email for the sales team about the interview details.,SEND_EMAIL
+Prepare a follow-up email for the event organizer about the monthly invoice.,SEND_EMAIL
+Prepare a follow-up email for the new applicant about the service agreement.,SEND_EMAIL
+Prepare a follow-up email for our business partner about the account update.,SEND_EMAIL
+Send an email to our client requesting information on the payment confirmation.,SEND_EMAIL
+Send an email to the project manager requesting information on the delivery schedule.,SEND_EMAIL
+Send an email to the finance team requesting information on the project deadline.,SEND_EMAIL
+Send an email to the customer requesting information on the updated proposal.,SEND_EMAIL
+Send an email to the HR manager requesting information on the interview details.,SEND_EMAIL
+Send an email to the sales team requesting information on the monthly invoice.,SEND_EMAIL
+Send an email to the event organizer requesting information on the service agreement.,SEND_EMAIL
+Send an email to the new applicant requesting information on the account update.,SEND_EMAIL
+Send an email to our business partner requesting information on the revised quotation.,SEND_EMAIL
+Send an email to the supplier requesting information on tomorrow's meeting.,SEND_EMAIL
+Draft a reply email to the project manager about the project deadline.,SEND_EMAIL
+Draft a reply email to the finance team about the updated proposal.,SEND_EMAIL
+Draft a reply email to the customer about the interview details.,SEND_EMAIL
+Draft a reply email to the HR manager about the monthly invoice.,SEND_EMAIL
+Draft a reply email to the sales team about the service agreement.,SEND_EMAIL
+Draft a reply email to the event organizer about the account update.,SEND_EMAIL
+Draft a reply email to the new applicant about the revised quotation.,SEND_EMAIL
+Draft a reply email to our business partner about tomorrow's meeting.,SEND_EMAIL
+Draft a reply email to the supplier about the payment confirmation.,SEND_EMAIL
+Draft a reply email to our client about the delivery schedule.,SEND_EMAIL
+Create a formal email to the finance team concerning the interview details.,SEND_EMAIL
+Create a formal email to the customer concerning the monthly invoice.,SEND_EMAIL
+Create a formal email to the HR manager concerning the service agreement.,SEND_EMAIL
+Create a formal email to the sales team concerning the account update.,SEND_EMAIL
+Create a formal email to the event organizer concerning the revised quotation.,SEND_EMAIL
+Create a formal email to the new applicant concerning tomorrow's meeting.,SEND_EMAIL
+Create a formal email to our business partner concerning the payment confirmation.,SEND_EMAIL
+Create a formal email to the supplier concerning the delivery schedule.,SEND_EMAIL
+Create a formal email to our client concerning the project deadline.,SEND_EMAIL
+Create a formal email to the project manager concerning the updated proposal.,SEND_EMAIL
+Email the customer to share the latest information about the service agreement.,SEND_EMAIL
+Email the HR manager to share the latest information about the account update.,SEND_EMAIL
+Email the sales team to share the latest information about the revised quotation.,SEND_EMAIL
+Email the event organizer to share the latest information about tomorrow's meeting.,SEND_EMAIL
+Email the new applicant to share the latest information about the payment confirmation.,SEND_EMAIL
+Email our business partner to share the latest information about the delivery schedule.,SEND_EMAIL
+Email the supplier to share the latest information about the project deadline.,SEND_EMAIL
+Email our client to share the latest information about the updated proposal.,SEND_EMAIL
+Email the project manager to share the latest information about the interview details.,SEND_EMAIL
+Email the finance team to share the latest information about the monthly invoice.,SEND_EMAIL
+Send the HR manager an email asking them to review the revised quotation.,SEND_EMAIL
+Send the sales team an email asking them to review tomorrow's meeting.,SEND_EMAIL
+Send the event organizer an email asking them to review the payment confirmation.,SEND_EMAIL
+Send the new applicant an email asking them to review the delivery schedule.,SEND_EMAIL
+Send our business partner an email asking them to review the project deadline.,SEND_EMAIL
+Send the supplier an email asking them to review the updated proposal.,SEND_EMAIL
+Send our client an email asking them to review the interview details.,SEND_EMAIL
+Send the project manager an email asking them to review the monthly invoice.,SEND_EMAIL
+Send the finance team an email asking them to review the service agreement.,SEND_EMAIL
+Send the customer an email asking them to review the account update.,SEND_EMAIL
+Write an email to the sales team to thank them for the payment confirmation.,SEND_EMAIL
+Write an email to the event organizer to thank them for the delivery schedule.,SEND_EMAIL
+Write an email to the new applicant to thank them for the project deadline.,SEND_EMAIL
+Write an email to our business partner to thank them for the updated proposal.,SEND_EMAIL
+Write an email to the supplier to thank them for the interview details.,SEND_EMAIL
+Write an email to our client to thank them for the monthly invoice.,SEND_EMAIL
+Write an email to the project manager to thank them for the service agreement.,SEND_EMAIL
+Write an email to the finance team to thank them for the account update.,SEND_EMAIL
+Write an email to the customer to thank them for the revised quotation.,SEND_EMAIL
+Write an email to the HR manager to thank them for tomorrow's meeting.,SEND_EMAIL
+Prepare an email for the event organizer confirming the details of the project deadline.,SEND_EMAIL
+Prepare an email for the new applicant confirming the details of the updated proposal.,SEND_EMAIL
+Prepare an email for our business partner confirming the details of the interview details.,SEND_EMAIL
+Prepare an email for the supplier confirming the details of the monthly invoice.,SEND_EMAIL
+Prepare an email for our client confirming the details of the service agreement.,SEND_EMAIL
+Prepare an email for the project manager confirming the details of the account update.,SEND_EMAIL
+Prepare an email for the finance team confirming the details of the revised quotation.,SEND_EMAIL
+Prepare an email for the customer confirming the details of tomorrow's meeting.,SEND_EMAIL
+Prepare an email for the HR manager confirming the details of the payment confirmation.,SEND_EMAIL
+Prepare an email for the sales team confirming the details of the delivery schedule.,SEND_EMAIL
+Please send an email to the new applicant with an update regarding the interview details.,SEND_EMAIL
+Please send an email to our business partner with an update regarding the monthly invoice.,SEND_EMAIL
+Please send an email to the supplier with an update regarding the service agreement.,SEND_EMAIL
+Please send an email to our client with an update regarding the account update.,SEND_EMAIL
+Please send an email to the project manager with an update regarding the revised quotation.,SEND_EMAIL
+Please send an email to the finance team with an update regarding tomorrow's meeting.,SEND_EMAIL
+Please send an email to the customer with an update regarding the payment confirmation.,SEND_EMAIL
+Please send an email to the HR manager with an update regarding the delivery schedule.,SEND_EMAIL
+Please send an email to the sales team with an update regarding the project deadline.,SEND_EMAIL
+Please send an email to the event organizer with an update regarding the updated proposal.,SEND_EMAIL
+Generate an email draft for our business partner about the service agreement.,SEND_EMAIL
+Generate an email draft for the supplier about the account update.,SEND_EMAIL
+Generate an email draft for our client about the revised quotation.,SEND_EMAIL
+Generate an email draft for the project manager about tomorrow's meeting.,SEND_EMAIL
+Generate an email draft for the finance team about the payment confirmation.,SEND_EMAIL
+Generate an email draft for the customer about the delivery schedule.,SEND_EMAIL
+Generate an email draft for the HR manager about the project deadline.,SEND_EMAIL
+Generate an email draft for the sales team about the updated proposal.,SEND_EMAIL
+Generate an email draft for the event organizer about the interview details.,SEND_EMAIL
+Generate an email draft for the new applicant about the monthly invoice.,SEND_EMAIL
+Create a social media post about our new product.,CREATE_CONTENT
+Create a social media post about a seasonal discount.,CREATE_CONTENT
+Create a social media post about customer success stories.,CREATE_CONTENT
+Create a social media post about our company values.,CREATE_CONTENT
+Create a social media post about a product launch.,CREATE_CONTENT
+Create a social media post about a new service.,CREATE_CONTENT
+Create a social media post about a limited-time offer.,CREATE_CONTENT
+Create a social media post about an upcoming event.,CREATE_CONTENT
+Create a social media post about a customer testimonial.,CREATE_CONTENT
+Create a social media post about our latest promotion.,CREATE_CONTENT
+Write a caption for a post promoting a seasonal discount.,CREATE_CONTENT
+Write a caption for a post promoting customer success stories.,CREATE_CONTENT
+Write a caption for a post promoting our company values.,CREATE_CONTENT
+Write a caption for a post promoting a product launch.,CREATE_CONTENT
+Write a caption for a post promoting a new service.,CREATE_CONTENT
+Write a caption for a post promoting a limited-time offer.,CREATE_CONTENT
+Write a caption for a post promoting an upcoming event.,CREATE_CONTENT
+Write a caption for a post promoting a customer testimonial.,CREATE_CONTENT
+Write a caption for a post promoting our latest promotion.,CREATE_CONTENT
+Write a caption for a post promoting our new product.,CREATE_CONTENT
+Generate promotional content for customer success stories.,CREATE_CONTENT
+Generate promotional content for our company values.,CREATE_CONTENT
+Generate promotional content for a product launch.,CREATE_CONTENT
+Generate promotional content for a new service.,CREATE_CONTENT
+Generate promotional content for a limited-time offer.,CREATE_CONTENT
+Generate promotional content for an upcoming event.,CREATE_CONTENT
+Generate promotional content for a customer testimonial.,CREATE_CONTENT
+Generate promotional content for our latest promotion.,CREATE_CONTENT
+Generate promotional content for our new product.,CREATE_CONTENT
+Generate promotional content for a seasonal discount.,CREATE_CONTENT
+Create an engaging Instagram post about our company values.,CREATE_CONTENT
+Create an engaging Instagram post about a product launch.,CREATE_CONTENT
+Create an engaging Instagram post about a new service.,CREATE_CONTENT
+Create an engaging Instagram post about a limited-time offer.,CREATE_CONTENT
+Create an engaging Instagram post about an upcoming event.,CREATE_CONTENT
+Create an engaging Instagram post about a customer testimonial.,CREATE_CONTENT
+Create an engaging Instagram post about our latest promotion.,CREATE_CONTENT
+Create an engaging Instagram post about our new product.,CREATE_CONTENT
+Create an engaging Instagram post about a seasonal discount.,CREATE_CONTENT
+Create an engaging Instagram post about customer success stories.,CREATE_CONTENT
+Write a Facebook post introducing a product launch.,CREATE_CONTENT
+Write a Facebook post introducing a new service.,CREATE_CONTENT
+Write a Facebook post introducing a limited-time offer.,CREATE_CONTENT
+Write a Facebook post introducing an upcoming event.,CREATE_CONTENT
+Write a Facebook post introducing a customer testimonial.,CREATE_CONTENT
+Write a Facebook post introducing our latest promotion.,CREATE_CONTENT
+Write a Facebook post introducing our new product.,CREATE_CONTENT
+Write a Facebook post introducing a seasonal discount.,CREATE_CONTENT
+Write a Facebook post introducing customer success stories.,CREATE_CONTENT
+Write a Facebook post introducing our company values.,CREATE_CONTENT
+Prepare LinkedIn content about a new service.,CREATE_CONTENT
+Prepare LinkedIn content about a limited-time offer.,CREATE_CONTENT
+Prepare LinkedIn content about an upcoming event.,CREATE_CONTENT
+Prepare LinkedIn content about a customer testimonial.,CREATE_CONTENT
+Prepare LinkedIn content about our latest promotion.,CREATE_CONTENT
+Prepare LinkedIn content about our new product.,CREATE_CONTENT
+Prepare LinkedIn content about a seasonal discount.,CREATE_CONTENT
+Prepare LinkedIn content about customer success stories.,CREATE_CONTENT
+Prepare LinkedIn content about our company values.,CREATE_CONTENT
+Prepare LinkedIn content about a product launch.,CREATE_CONTENT
+Give me a creative post idea for a limited-time offer.,CREATE_CONTENT
+Give me a creative post idea for an upcoming event.,CREATE_CONTENT
+Give me a creative post idea for a customer testimonial.,CREATE_CONTENT
+Give me a creative post idea for our latest promotion.,CREATE_CONTENT
+Give me a creative post idea for our new product.,CREATE_CONTENT
+Give me a creative post idea for a seasonal discount.,CREATE_CONTENT
+Give me a creative post idea for customer success stories.,CREATE_CONTENT
+Give me a creative post idea for our company values.,CREATE_CONTENT
+Give me a creative post idea for a product launch.,CREATE_CONTENT
+Give me a creative post idea for a new service.,CREATE_CONTENT
+Draft a marketing caption for an upcoming event.,CREATE_CONTENT
+Draft a marketing caption for a customer testimonial.,CREATE_CONTENT
+Draft a marketing caption for our latest promotion.,CREATE_CONTENT
+Draft a marketing caption for our new product.,CREATE_CONTENT
+Draft a marketing caption for a seasonal discount.,CREATE_CONTENT
+Draft a marketing caption for customer success stories.,CREATE_CONTENT
+Draft a marketing caption for our company values.,CREATE_CONTENT
+Draft a marketing caption for a product launch.,CREATE_CONTENT
+Draft a marketing caption for a new service.,CREATE_CONTENT
+Draft a marketing caption for a limited-time offer.,CREATE_CONTENT
+Write a short promotional description of a customer testimonial.,CREATE_CONTENT
+Write a short promotional description of our latest promotion.,CREATE_CONTENT
+Write a short promotional description of our new product.,CREATE_CONTENT
+Write a short promotional description of a seasonal discount.,CREATE_CONTENT
+Write a short promotional description of customer success stories.,CREATE_CONTENT
+Write a short promotional description of our company values.,CREATE_CONTENT
+Write a short promotional description of a product launch.,CREATE_CONTENT
+Write a short promotional description of a new service.,CREATE_CONTENT
+Write a short promotional description of a limited-time offer.,CREATE_CONTENT
+Write a short promotional description of an upcoming event.,CREATE_CONTENT
+Create an informative post explaining our latest promotion.,CREATE_CONTENT
+Create an informative post explaining our new product.,CREATE_CONTENT
+Create an informative post explaining a seasonal discount.,CREATE_CONTENT
+Create an informative post explaining customer success stories.,CREATE_CONTENT
+Create an informative post explaining our company values.,CREATE_CONTENT
+Create an informative post explaining a product launch.,CREATE_CONTENT
+Create an informative post explaining a new service.,CREATE_CONTENT
+Create an informative post explaining a limited-time offer.,CREATE_CONTENT
+Create an informative post explaining an upcoming event.,CREATE_CONTENT
+Create an informative post explaining a customer testimonial.,CREATE_CONTENT
+Prepare social media content to highlight our new product.,CREATE_CONTENT
+Prepare social media content to highlight a seasonal discount.,CREATE_CONTENT
+Prepare social media content to highlight customer success stories.,CREATE_CONTENT
+Prepare social media content to highlight our company values.,CREATE_CONTENT
+Prepare social media content to highlight a product launch.,CREATE_CONTENT
+Prepare social media content to highlight a new service.,CREATE_CONTENT
+Prepare social media content to highlight a limited-time offer.,CREATE_CONTENT
+Prepare social media content to highlight an upcoming event.,CREATE_CONTENT
+Prepare social media content to highlight a customer testimonial.,CREATE_CONTENT
+Prepare social media content to highlight our latest promotion.,CREATE_CONTENT
+Generate a catchy caption featuring a seasonal discount.,CREATE_CONTENT
+Generate a catchy caption featuring customer success stories.,CREATE_CONTENT
+Generate a catchy caption featuring our company values.,CREATE_CONTENT
+Generate a catchy caption featuring a product launch.,CREATE_CONTENT
+Generate a catchy caption featuring a new service.,CREATE_CONTENT
+Generate a catchy caption featuring a limited-time offer.,CREATE_CONTENT
+Generate a catchy caption featuring an upcoming event.,CREATE_CONTENT
+Generate a catchy caption featuring a customer testimonial.,CREATE_CONTENT
+Generate a catchy caption featuring our latest promotion.,CREATE_CONTENT
+Generate a catchy caption featuring our new product.,CREATE_CONTENT
+Write a post that attracts customers interested in customer success stories.,CREATE_CONTENT
+Write a post that attracts customers interested in our company values.,CREATE_CONTENT
+Write a post that attracts customers interested in a product launch.,CREATE_CONTENT
+Write a post that attracts customers interested in a new service.,CREATE_CONTENT
+Write a post that attracts customers interested in a limited-time offer.,CREATE_CONTENT
+Write a post that attracts customers interested in an upcoming event.,CREATE_CONTENT
+Write a post that attracts customers interested in a customer testimonial.,CREATE_CONTENT
+Write a post that attracts customers interested in our latest promotion.,CREATE_CONTENT
+Write a post that attracts customers interested in our new product.,CREATE_CONTENT
+Write a post that attracts customers interested in a seasonal discount.,CREATE_CONTENT
+Create a professional brand post about our company values.,CREATE_CONTENT
+Create a professional brand post about a product launch.,CREATE_CONTENT
+Create a professional brand post about a new service.,CREATE_CONTENT
+Create a professional brand post about a limited-time offer.,CREATE_CONTENT
+Create a professional brand post about an upcoming event.,CREATE_CONTENT
+Create a professional brand post about a customer testimonial.,CREATE_CONTENT
+Create a professional brand post about our latest promotion.,CREATE_CONTENT
+Create a professional brand post about our new product.,CREATE_CONTENT
+Create a professional brand post about a seasonal discount.,CREATE_CONTENT
+Create a professional brand post about customer success stories.,CREATE_CONTENT
+Draft content announcing a product launch.,CREATE_CONTENT
+Draft content announcing a new service.,CREATE_CONTENT
+Draft content announcing a limited-time offer.,CREATE_CONTENT
+Draft content announcing an upcoming event.,CREATE_CONTENT
+Draft content announcing a customer testimonial.,CREATE_CONTENT
+Draft content announcing our latest promotion.,CREATE_CONTENT
+Draft content announcing our new product.,CREATE_CONTENT
+Draft content announcing a seasonal discount.,CREATE_CONTENT
+Draft content announcing customer success stories.,CREATE_CONTENT
+Draft content announcing our company values.,CREATE_CONTENT
+Make an engaging social post featuring a new service.,CREATE_CONTENT
+Make an engaging social post featuring a limited-time offer.,CREATE_CONTENT
+Make an engaging social post featuring an upcoming event.,CREATE_CONTENT
+Make an engaging social post featuring a customer testimonial.,CREATE_CONTENT
+Make an engaging social post featuring our latest promotion.,CREATE_CONTENT
+Make an engaging social post featuring our new product.,CREATE_CONTENT
+Make an engaging social post featuring a seasonal discount.,CREATE_CONTENT
+Make an engaging social post featuring customer success stories.,CREATE_CONTENT
+Make an engaging social post featuring our company values.,CREATE_CONTENT
+Make an engaging social post featuring a product launch.,CREATE_CONTENT
+Write promotional copy for our a limited-time offer.,CREATE_CONTENT
+Write promotional copy for our an upcoming event.,CREATE_CONTENT
+Write promotional copy for our a customer testimonial.,CREATE_CONTENT
+Write promotional copy for our our latest promotion.,CREATE_CONTENT
+Write promotional copy for our our new product.,CREATE_CONTENT
+Write promotional copy for our a seasonal discount.,CREATE_CONTENT
+Write promotional copy for our customer success stories.,CREATE_CONTENT
+Write promotional copy for our our company values.,CREATE_CONTENT
+Write promotional copy for our a product launch.,CREATE_CONTENT
+Write promotional copy for our a new service.,CREATE_CONTENT
+Create a post description that explains the benefits of an upcoming event.,CREATE_CONTENT
+Create a post description that explains the benefits of a customer testimonial.,CREATE_CONTENT
+Create a post description that explains the benefits of our latest promotion.,CREATE_CONTENT
+Create a post description that explains the benefits of our new product.,CREATE_CONTENT
+Create a post description that explains the benefits of a seasonal discount.,CREATE_CONTENT
+Create a post description that explains the benefits of customer success stories.,CREATE_CONTENT
+Create a post description that explains the benefits of our company values.,CREATE_CONTENT
+Create a post description that explains the benefits of a product launch.,CREATE_CONTENT
+Create a post description that explains the benefits of a new service.,CREATE_CONTENT
+Create a post description that explains the benefits of a limited-time offer.,CREATE_CONTENT
+Prepare content for our next campaign about a customer testimonial.,CREATE_CONTENT
+Prepare content for our next campaign about our latest promotion.,CREATE_CONTENT
+Prepare content for our next campaign about our new product.,CREATE_CONTENT
+Prepare content for our next campaign about a seasonal discount.,CREATE_CONTENT
+Prepare content for our next campaign about customer success stories.,CREATE_CONTENT
+Prepare content for our next campaign about our company values.,CREATE_CONTENT
+Prepare content for our next campaign about a product launch.,CREATE_CONTENT
+Prepare content for our next campaign about a new service.,CREATE_CONTENT
+Prepare content for our next campaign about a limited-time offer.,CREATE_CONTENT
+Prepare content for our next campaign about an upcoming event.,CREATE_CONTENT
+Generate a platform-friendly post about our latest promotion.,CREATE_CONTENT
+Generate a platform-friendly post about our new product.,CREATE_CONTENT
+Generate a platform-friendly post about a seasonal discount.,CREATE_CONTENT
+Generate a platform-friendly post about customer success stories.,CREATE_CONTENT
+Generate a platform-friendly post about our company values.,CREATE_CONTENT
+Generate a platform-friendly post about a product launch.,CREATE_CONTENT
+Generate a platform-friendly post about a new service.,CREATE_CONTENT
+Generate a platform-friendly post about a limited-time offer.,CREATE_CONTENT
+Generate a platform-friendly post about an upcoming event.,CREATE_CONTENT
+Generate a platform-friendly post about a customer testimonial.,CREATE_CONTENT
+Publish the approved post about the product launch.,PUBLISH_CONTENT
+Publish the approved post about the weekend offer.,PUBLISH_CONTENT
+Publish the approved post about the event announcement.,PUBLISH_CONTENT
+Publish the approved post about the new service.,PUBLISH_CONTENT
+Publish the approved post about the hiring update.,PUBLISH_CONTENT
+Publish the approved post about the customer story.,PUBLISH_CONTENT
+Publish the approved post about the holiday campaign.,PUBLISH_CONTENT
+Publish the approved post about the latest promotion.,PUBLISH_CONTENT
+Publish the approved post about the company news.,PUBLISH_CONTENT
+Publish the approved post about the sale announcement.,PUBLISH_CONTENT
+Post the prepared content about the weekend offer on LinkedIn.,PUBLISH_CONTENT
+Post the prepared content about the event announcement on our business page.,PUBLISH_CONTENT
+Post the prepared content about the new service on the company account.,PUBLISH_CONTENT
+Post the prepared content about the hiring update on Facebook.,PUBLISH_CONTENT
+Post the prepared content about the customer story on Instagram.,PUBLISH_CONTENT
+Post the prepared content about the holiday campaign on LinkedIn.,PUBLISH_CONTENT
+Post the prepared content about the latest promotion on our business page.,PUBLISH_CONTENT
+Post the prepared content about the company news on the company account.,PUBLISH_CONTENT
+Post the prepared content about the sale announcement on Facebook.,PUBLISH_CONTENT
+Post the prepared content about the product launch on Instagram.,PUBLISH_CONTENT
+Schedule the approved the event announcement post for this afternoon.,PUBLISH_CONTENT
+Schedule the approved the new service post for Friday at 10 AM.,PUBLISH_CONTENT
+Schedule the approved the hiring update post for next Monday.,PUBLISH_CONTENT
+Schedule the approved the customer story post for tonight.,PUBLISH_CONTENT
+Schedule the approved the holiday campaign post for tomorrow morning.,PUBLISH_CONTENT
+Schedule the approved the latest promotion post for this afternoon.,PUBLISH_CONTENT
+Schedule the approved the company news post for Friday at 10 AM.,PUBLISH_CONTENT
+Schedule the approved the sale announcement post for next Monday.,PUBLISH_CONTENT
+Schedule the approved the product launch post for tonight.,PUBLISH_CONTENT
+Schedule the approved the weekend offer post for tomorrow morning.,PUBLISH_CONTENT
+Share the existing the new service update on Instagram.,PUBLISH_CONTENT
+Share the existing the hiring update update on LinkedIn.,PUBLISH_CONTENT
+Share the existing the customer story update on our business page.,PUBLISH_CONTENT
+Share the existing the holiday campaign update on the company account.,PUBLISH_CONTENT
+Share the existing the latest promotion update on Facebook.,PUBLISH_CONTENT
+Share the existing the company news update on Instagram.,PUBLISH_CONTENT
+Share the existing the sale announcement update on LinkedIn.,PUBLISH_CONTENT
+Share the existing the product launch update on our business page.,PUBLISH_CONTENT
+Share the existing the weekend offer update on the company account.,PUBLISH_CONTENT
+Share the existing the event announcement update on Facebook.,PUBLISH_CONTENT
+Publish this draft about the hiring update to our business page.,PUBLISH_CONTENT
+Publish this draft about the customer story to the company account.,PUBLISH_CONTENT
+Publish this draft about the holiday campaign to Facebook.,PUBLISH_CONTENT
+Publish this draft about the latest promotion to Instagram.,PUBLISH_CONTENT
+Publish this draft about the company news to LinkedIn.,PUBLISH_CONTENT
+Publish this draft about the sale announcement to our business page.,PUBLISH_CONTENT
+Publish this draft about the product launch to the company account.,PUBLISH_CONTENT
+Publish this draft about the weekend offer to Facebook.,PUBLISH_CONTENT
+Publish this draft about the event announcement to Instagram.,PUBLISH_CONTENT
+Publish this draft about the new service to LinkedIn.,PUBLISH_CONTENT
+Post our ready-made the customer story announcement.,PUBLISH_CONTENT
+Post our ready-made the holiday campaign announcement.,PUBLISH_CONTENT
+Post our ready-made the latest promotion announcement.,PUBLISH_CONTENT
+Post our ready-made the company news announcement.,PUBLISH_CONTENT
+Post our ready-made the sale announcement announcement.,PUBLISH_CONTENT
+Post our ready-made the product launch announcement.,PUBLISH_CONTENT
+Post our ready-made the weekend offer announcement.,PUBLISH_CONTENT
+Post our ready-made the event announcement announcement.,PUBLISH_CONTENT
+Post our ready-made the new service announcement.,PUBLISH_CONTENT
+Post our ready-made the hiring update announcement.,PUBLISH_CONTENT
+Schedule the prepared post about the holiday campaign for next Monday.,PUBLISH_CONTENT
+Schedule the prepared post about the latest promotion for tonight.,PUBLISH_CONTENT
+Schedule the prepared post about the company news for tomorrow morning.,PUBLISH_CONTENT
+Schedule the prepared post about the sale announcement for this afternoon.,PUBLISH_CONTENT
+Schedule the prepared post about the product launch for Friday at 10 AM.,PUBLISH_CONTENT
+Schedule the prepared post about the weekend offer for next Monday.,PUBLISH_CONTENT
+Schedule the prepared post about the event announcement for tonight.,PUBLISH_CONTENT
+Schedule the prepared post about the new service for tomorrow morning.,PUBLISH_CONTENT
+Schedule the prepared post about the hiring update for this afternoon.,PUBLISH_CONTENT
+Schedule the prepared post about the customer story for Friday at 10 AM.,PUBLISH_CONTENT
+Put the approved the latest promotion content live on the company account.,PUBLISH_CONTENT
+Put the approved the company news content live on Facebook.,PUBLISH_CONTENT
+Put the approved the sale announcement content live on Instagram.,PUBLISH_CONTENT
+Put the approved the product launch content live on LinkedIn.,PUBLISH_CONTENT
+Put the approved the weekend offer content live on our business page.,PUBLISH_CONTENT
+Put the approved the event announcement content live on the company account.,PUBLISH_CONTENT
+Put the approved the new service content live on Facebook.,PUBLISH_CONTENT
+Put the approved the hiring update content live on Instagram.,PUBLISH_CONTENT
+Put the approved the customer story content live on LinkedIn.,PUBLISH_CONTENT
+Put the approved the holiday campaign content live on our business page.,PUBLISH_CONTENT
+Share the finalized the company news caption with our audience.,PUBLISH_CONTENT
+Share the finalized the sale announcement caption with our audience.,PUBLISH_CONTENT
+Share the finalized the product launch caption with our audience.,PUBLISH_CONTENT
+Share the finalized the weekend offer caption with our audience.,PUBLISH_CONTENT
+Share the finalized the event announcement caption with our audience.,PUBLISH_CONTENT
+Share the finalized the new service caption with our audience.,PUBLISH_CONTENT
+Share the finalized the hiring update caption with our audience.,PUBLISH_CONTENT
+Share the finalized the customer story caption with our audience.,PUBLISH_CONTENT
+Share the finalized the holiday campaign caption with our audience.,PUBLISH_CONTENT
+Share the finalized the latest promotion caption with our audience.,PUBLISH_CONTENT
+Publish the saved the sale announcement campaign post.,PUBLISH_CONTENT
+Publish the saved the product launch campaign post.,PUBLISH_CONTENT
+Publish the saved the weekend offer campaign post.,PUBLISH_CONTENT
+Publish the saved the event announcement campaign post.,PUBLISH_CONTENT
+Publish the saved the new service campaign post.,PUBLISH_CONTENT
+Publish the saved the hiring update campaign post.,PUBLISH_CONTENT
+Publish the saved the customer story campaign post.,PUBLISH_CONTENT
+Publish the saved the holiday campaign campaign post.,PUBLISH_CONTENT
+Publish the saved the latest promotion campaign post.,PUBLISH_CONTENT
+Publish the saved the company news campaign post.,PUBLISH_CONTENT
+Upload and publish the approved the product launch post on Facebook.,PUBLISH_CONTENT
+Upload and publish the approved the weekend offer post on Instagram.,PUBLISH_CONTENT
+Upload and publish the approved the event announcement post on LinkedIn.,PUBLISH_CONTENT
+Upload and publish the approved the new service post on our business page.,PUBLISH_CONTENT
+Upload and publish the approved the hiring update post on the company account.,PUBLISH_CONTENT
+Upload and publish the approved the customer story post on Facebook.,PUBLISH_CONTENT
+Upload and publish the approved the holiday campaign post on Instagram.,PUBLISH_CONTENT
+Upload and publish the approved the latest promotion post on LinkedIn.,PUBLISH_CONTENT
+Upload and publish the approved the company news post on our business page.,PUBLISH_CONTENT
+Upload and publish the approved the sale announcement post on the company account.,PUBLISH_CONTENT
+Send the prepared the weekend offer post to our LinkedIn page.,PUBLISH_CONTENT
+Send the prepared the event announcement post to our our business page page.,PUBLISH_CONTENT
+Send the prepared the new service post to our the company account page.,PUBLISH_CONTENT
+Send the prepared the hiring update post to our Facebook page.,PUBLISH_CONTENT
+Send the prepared the customer story post to our Instagram page.,PUBLISH_CONTENT
+Send the prepared the holiday campaign post to our LinkedIn page.,PUBLISH_CONTENT
+Send the prepared the latest promotion post to our our business page page.,PUBLISH_CONTENT
+Send the prepared the company news post to our the company account page.,PUBLISH_CONTENT
+Send the prepared the sale announcement post to our Facebook page.,PUBLISH_CONTENT
+Send the prepared the product launch post to our Instagram page.,PUBLISH_CONTENT
+Make the approved the event announcement post public at this afternoon.,PUBLISH_CONTENT
+Make the approved the new service post public at Friday at 10 AM.,PUBLISH_CONTENT
+Make the approved the hiring update post public at next Monday.,PUBLISH_CONTENT
+Make the approved the customer story post public at tonight.,PUBLISH_CONTENT
+Make the approved the holiday campaign post public at tomorrow morning.,PUBLISH_CONTENT
+Make the approved the latest promotion post public at this afternoon.,PUBLISH_CONTENT
+Make the approved the company news post public at Friday at 10 AM.,PUBLISH_CONTENT
+Make the approved the sale announcement post public at next Monday.,PUBLISH_CONTENT
+Make the approved the product launch post public at tonight.,PUBLISH_CONTENT
+Make the approved the weekend offer post public at tomorrow morning.,PUBLISH_CONTENT
+Publish the content that is already prepared about the new service.,PUBLISH_CONTENT
+Publish the content that is already prepared about the hiring update.,PUBLISH_CONTENT
+Publish the content that is already prepared about the customer story.,PUBLISH_CONTENT
+Publish the content that is already prepared about the holiday campaign.,PUBLISH_CONTENT
+Publish the content that is already prepared about the latest promotion.,PUBLISH_CONTENT
+Publish the content that is already prepared about the company news.,PUBLISH_CONTENT
+Publish the content that is already prepared about the sale announcement.,PUBLISH_CONTENT
+Publish the content that is already prepared about the product launch.,PUBLISH_CONTENT
+Publish the content that is already prepared about the weekend offer.,PUBLISH_CONTENT
+Publish the content that is already prepared about the event announcement.,PUBLISH_CONTENT
+Schedule our finalized the hiring update announcement on our business page.,PUBLISH_CONTENT
+Schedule our finalized the customer story announcement on the company account.,PUBLISH_CONTENT
+Schedule our finalized the holiday campaign announcement on Facebook.,PUBLISH_CONTENT
+Schedule our finalized the latest promotion announcement on Instagram.,PUBLISH_CONTENT
+Schedule our finalized the company news announcement on LinkedIn.,PUBLISH_CONTENT
+Schedule our finalized the sale announcement announcement on our business page.,PUBLISH_CONTENT
+Schedule our finalized the product launch announcement on the company account.,PUBLISH_CONTENT
+Schedule our finalized the weekend offer announcement on Facebook.,PUBLISH_CONTENT
+Schedule our finalized the event announcement announcement on Instagram.,PUBLISH_CONTENT
+Schedule our finalized the new service announcement on LinkedIn.,PUBLISH_CONTENT
+Post the approved campaign update about the customer story.,PUBLISH_CONTENT
+Post the approved campaign update about the holiday campaign.,PUBLISH_CONTENT
+Post the approved campaign update about the latest promotion.,PUBLISH_CONTENT
+Post the approved campaign update about the company news.,PUBLISH_CONTENT
+Post the approved campaign update about the sale announcement.,PUBLISH_CONTENT
+Post the approved campaign update about the product launch.,PUBLISH_CONTENT
+Post the approved campaign update about the weekend offer.,PUBLISH_CONTENT
+Post the approved campaign update about the event announcement.,PUBLISH_CONTENT
+Post the approved campaign update about the new service.,PUBLISH_CONTENT
+Post the approved campaign update about the hiring update.,PUBLISH_CONTENT
+Release the saved the holiday campaign post on LinkedIn.,PUBLISH_CONTENT
+Release the saved the latest promotion post on our business page.,PUBLISH_CONTENT
+Release the saved the company news post on the company account.,PUBLISH_CONTENT
+Release the saved the sale announcement post on Facebook.,PUBLISH_CONTENT
+Release the saved the product launch post on Instagram.,PUBLISH_CONTENT
+Release the saved the weekend offer post on LinkedIn.,PUBLISH_CONTENT
+Release the saved the event announcement post on our business page.,PUBLISH_CONTENT
+Release the saved the new service post on the company account.,PUBLISH_CONTENT
+Release the saved the hiring update post on Facebook.,PUBLISH_CONTENT
+Release the saved the customer story post on Instagram.,PUBLISH_CONTENT
+Publish the selected draft about the latest promotion now.,PUBLISH_CONTENT
+Publish the selected draft about the company news now.,PUBLISH_CONTENT
+Publish the selected draft about the sale announcement now.,PUBLISH_CONTENT
+Publish the selected draft about the product launch now.,PUBLISH_CONTENT
+Publish the selected draft about the weekend offer now.,PUBLISH_CONTENT
+Publish the selected draft about the event announcement now.,PUBLISH_CONTENT
+Publish the selected draft about the new service now.,PUBLISH_CONTENT
+Publish the selected draft about the hiring update now.,PUBLISH_CONTENT
+Publish the selected draft about the customer story now.,PUBLISH_CONTENT
+Publish the selected draft about the holiday campaign now.,PUBLISH_CONTENT
+Share the final the company news post with our followers.,PUBLISH_CONTENT
+Share the final the sale announcement post with our followers.,PUBLISH_CONTENT
+Share the final the product launch post with our followers.,PUBLISH_CONTENT
+Share the final the weekend offer post with our followers.,PUBLISH_CONTENT
+Share the final the event announcement post with our followers.,PUBLISH_CONTENT
+Share the final the new service post with our followers.,PUBLISH_CONTENT
+Share the final the hiring update post with our followers.,PUBLISH_CONTENT
+Share the final the customer story post with our followers.,PUBLISH_CONTENT
+Share the final the holiday campaign post with our followers.,PUBLISH_CONTENT
+Share the final the latest promotion post with our followers.,PUBLISH_CONTENT
+Queue the approved the sale announcement content for Friday at 10 AM.,PUBLISH_CONTENT
+Queue the approved the product launch content for next Monday.,PUBLISH_CONTENT
+Queue the approved the weekend offer content for tonight.,PUBLISH_CONTENT
+Queue the approved the event announcement content for tomorrow morning.,PUBLISH_CONTENT
+Queue the approved the new service content for this afternoon.,PUBLISH_CONTENT
+Queue the approved the hiring update content for Friday at 10 AM.,PUBLISH_CONTENT
+Queue the approved the customer story content for next Monday.,PUBLISH_CONTENT
+Queue the approved the holiday campaign content for tonight.,PUBLISH_CONTENT
+Queue the approved the latest promotion content for tomorrow morning.,PUBLISH_CONTENT
+Queue the approved the company news content for this afternoon.,PUBLISH_CONTENT
+Run a security check on the company website.,SECURITY_CHECK
+Run a security check on our business server.,SECURITY_CHECK
+Run a security check on the employee accounts.,SECURITY_CHECK
+Run a security check on the login system.,SECURITY_CHECK
+Run a security check on the office network.,SECURITY_CHECK
+Run a security check on the customer database.,SECURITY_CHECK
+Run a security check on the admin dashboard.,SECURITY_CHECK
+Run a security check on the API endpoint.,SECURITY_CHECK
+Run a security check on the email system.,SECURITY_CHECK
+Run a security check on the cloud storage.,SECURITY_CHECK
+Scan our business server for security weaknesses.,SECURITY_CHECK
+Scan the employee accounts for security weaknesses.,SECURITY_CHECK
+Scan the login system for security weaknesses.,SECURITY_CHECK
+Scan the office network for security weaknesses.,SECURITY_CHECK
+Scan the customer database for security weaknesses.,SECURITY_CHECK
+Scan the admin dashboard for security weaknesses.,SECURITY_CHECK
+Scan the API endpoint for security weaknesses.,SECURITY_CHECK
+Scan the email system for security weaknesses.,SECURITY_CHECK
+Scan the cloud storage for security weaknesses.,SECURITY_CHECK
+Scan the company website for security weaknesses.,SECURITY_CHECK
+Check whether the employee accounts has any vulnerabilities.,SECURITY_CHECK
+Check whether the login system has any vulnerabilities.,SECURITY_CHECK
+Check whether the office network has any vulnerabilities.,SECURITY_CHECK
+Check whether the customer database has any vulnerabilities.,SECURITY_CHECK
+Check whether the admin dashboard has any vulnerabilities.,SECURITY_CHECK
+Check whether the API endpoint has any vulnerabilities.,SECURITY_CHECK
+Check whether the email system has any vulnerabilities.,SECURITY_CHECK
+Check whether the cloud storage has any vulnerabilities.,SECURITY_CHECK
+Check whether the company website has any vulnerabilities.,SECURITY_CHECK
+Check whether our business server has any vulnerabilities.,SECURITY_CHECK
+Audit the security of the login system.,SECURITY_CHECK
+Audit the security of the office network.,SECURITY_CHECK
+Audit the security of the customer database.,SECURITY_CHECK
+Audit the security of the admin dashboard.,SECURITY_CHECK
+Audit the security of the API endpoint.,SECURITY_CHECK
+Audit the security of the email system.,SECURITY_CHECK
+Audit the security of the cloud storage.,SECURITY_CHECK
+Audit the security of the company website.,SECURITY_CHECK
+Audit the security of our business server.,SECURITY_CHECK
+Audit the security of the employee accounts.,SECURITY_CHECK
+Inspect the office network for suspicious activity.,SECURITY_CHECK
+Inspect the customer database for suspicious activity.,SECURITY_CHECK
+Inspect the admin dashboard for suspicious activity.,SECURITY_CHECK
+Inspect the API endpoint for suspicious activity.,SECURITY_CHECK
+Inspect the email system for suspicious activity.,SECURITY_CHECK
+Inspect the cloud storage for suspicious activity.,SECURITY_CHECK
+Inspect the company website for suspicious activity.,SECURITY_CHECK
+Inspect our business server for suspicious activity.,SECURITY_CHECK
+Inspect the employee accounts for suspicious activity.,SECURITY_CHECK
+Inspect the login system for suspicious activity.,SECURITY_CHECK
+Check the customer database for unauthorized access.,SECURITY_CHECK
+Check the admin dashboard for unauthorized access.,SECURITY_CHECK
+Check the API endpoint for unauthorized access.,SECURITY_CHECK
+Check the email system for unauthorized access.,SECURITY_CHECK
+Check the cloud storage for unauthorized access.,SECURITY_CHECK
+Check the company website for unauthorized access.,SECURITY_CHECK
+Check our business server for unauthorized access.,SECURITY_CHECK
+Check the employee accounts for unauthorized access.,SECURITY_CHECK
+Check the login system for unauthorized access.,SECURITY_CHECK
+Check the office network for unauthorized access.,SECURITY_CHECK
+Review the security settings of the admin dashboard.,SECURITY_CHECK
+Review the security settings of the API endpoint.,SECURITY_CHECK
+Review the security settings of the email system.,SECURITY_CHECK
+Review the security settings of the cloud storage.,SECURITY_CHECK
+Review the security settings of the company website.,SECURITY_CHECK
+Review the security settings of our business server.,SECURITY_CHECK
+Review the security settings of the employee accounts.,SECURITY_CHECK
+Review the security settings of the login system.,SECURITY_CHECK
+Review the security settings of the office network.,SECURITY_CHECK
+Review the security settings of the customer database.,SECURITY_CHECK
+Look for potential threats affecting the API endpoint.,SECURITY_CHECK
+Look for potential threats affecting the email system.,SECURITY_CHECK
+Look for potential threats affecting the cloud storage.,SECURITY_CHECK
+Look for potential threats affecting the company website.,SECURITY_CHECK
+Look for potential threats affecting our business server.,SECURITY_CHECK
+Look for potential threats affecting the employee accounts.,SECURITY_CHECK
+Look for potential threats affecting the login system.,SECURITY_CHECK
+Look for potential threats affecting the office network.,SECURITY_CHECK
+Look for potential threats affecting the customer database.,SECURITY_CHECK
+Look for potential threats affecting the admin dashboard.,SECURITY_CHECK
+Perform a security assessment of the email system.,SECURITY_CHECK
+Perform a security assessment of the cloud storage.,SECURITY_CHECK
+Perform a security assessment of the company website.,SECURITY_CHECK
+Perform a security assessment of our business server.,SECURITY_CHECK
+Perform a security assessment of the employee accounts.,SECURITY_CHECK
+Perform a security assessment of the login system.,SECURITY_CHECK
+Perform a security assessment of the office network.,SECURITY_CHECK
+Perform a security assessment of the customer database.,SECURITY_CHECK
+Perform a security assessment of the admin dashboard.,SECURITY_CHECK
+Perform a security assessment of the API endpoint.,SECURITY_CHECK
+Check the logs of the cloud storage for unusual behavior.,SECURITY_CHECK
+Check the logs of the company website for unusual behavior.,SECURITY_CHECK
+Check the logs of our business server for unusual behavior.,SECURITY_CHECK
+Check the logs of the employee accounts for unusual behavior.,SECURITY_CHECK
+Check the logs of the login system for unusual behavior.,SECURITY_CHECK
+Check the logs of the office network for unusual behavior.,SECURITY_CHECK
+Check the logs of the customer database for unusual behavior.,SECURITY_CHECK
+Check the logs of the admin dashboard for unusual behavior.,SECURITY_CHECK
+Check the logs of the API endpoint for unusual behavior.,SECURITY_CHECK
+Check the logs of the email system for unusual behavior.,SECURITY_CHECK
+Find possible security risks in the company website.,SECURITY_CHECK
+Find possible security risks in our business server.,SECURITY_CHECK
+Find possible security risks in the employee accounts.,SECURITY_CHECK
+Find possible security risks in the login system.,SECURITY_CHECK
+Find possible security risks in the office network.,SECURITY_CHECK
+Find possible security risks in the customer database.,SECURITY_CHECK
+Find possible security risks in the admin dashboard.,SECURITY_CHECK
+Find possible security risks in the API endpoint.,SECURITY_CHECK
+Find possible security risks in the email system.,SECURITY_CHECK
+Find possible security risks in the cloud storage.,SECURITY_CHECK
+Verify that our business server is properly protected.,SECURITY_CHECK
+Verify that the employee accounts is properly protected.,SECURITY_CHECK
+Verify that the login system is properly protected.,SECURITY_CHECK
+Verify that the office network is properly protected.,SECURITY_CHECK
+Verify that the customer database is properly protected.,SECURITY_CHECK
+Verify that the admin dashboard is properly protected.,SECURITY_CHECK
+Verify that the API endpoint is properly protected.,SECURITY_CHECK
+Verify that the email system is properly protected.,SECURITY_CHECK
+Verify that the cloud storage is properly protected.,SECURITY_CHECK
+Verify that the company website is properly protected.,SECURITY_CHECK
+Investigate suspicious login activity on the employee accounts.,SECURITY_CHECK
+Investigate suspicious login activity on the login system.,SECURITY_CHECK
+Investigate suspicious login activity on the office network.,SECURITY_CHECK
+Investigate suspicious login activity on the customer database.,SECURITY_CHECK
+Investigate suspicious login activity on the admin dashboard.,SECURITY_CHECK
+Investigate suspicious login activity on the API endpoint.,SECURITY_CHECK
+Investigate suspicious login activity on the email system.,SECURITY_CHECK
+Investigate suspicious login activity on the cloud storage.,SECURITY_CHECK
+Investigate suspicious login activity on the company website.,SECURITY_CHECK
+Investigate suspicious login activity on our business server.,SECURITY_CHECK
+Run a basic vulnerability review for the login system.,SECURITY_CHECK
+Run a basic vulnerability review for the office network.,SECURITY_CHECK
+Run a basic vulnerability review for the customer database.,SECURITY_CHECK
+Run a basic vulnerability review for the admin dashboard.,SECURITY_CHECK
+Run a basic vulnerability review for the API endpoint.,SECURITY_CHECK
+Run a basic vulnerability review for the email system.,SECURITY_CHECK
+Run a basic vulnerability review for the cloud storage.,SECURITY_CHECK
+Run a basic vulnerability review for the company website.,SECURITY_CHECK
+Run a basic vulnerability review for our business server.,SECURITY_CHECK
+Run a basic vulnerability review for the employee accounts.,SECURITY_CHECK
+Check the office network for weak security configurations.,SECURITY_CHECK
+Check the customer database for weak security configurations.,SECURITY_CHECK
+Check the admin dashboard for weak security configurations.,SECURITY_CHECK
+Check the API endpoint for weak security configurations.,SECURITY_CHECK
+Check the email system for weak security configurations.,SECURITY_CHECK
+Check the cloud storage for weak security configurations.,SECURITY_CHECK
+Check the company website for weak security configurations.,SECURITY_CHECK
+Check our business server for weak security configurations.,SECURITY_CHECK
+Check the employee accounts for weak security configurations.,SECURITY_CHECK
+Check the login system for weak security configurations.,SECURITY_CHECK
+Review access permissions for the customer database.,SECURITY_CHECK
+Review access permissions for the admin dashboard.,SECURITY_CHECK
+Review access permissions for the API endpoint.,SECURITY_CHECK
+Review access permissions for the email system.,SECURITY_CHECK
+Review access permissions for the cloud storage.,SECURITY_CHECK
+Review access permissions for the company website.,SECURITY_CHECK
+Review access permissions for our business server.,SECURITY_CHECK
+Review access permissions for the employee accounts.,SECURITY_CHECK
+Review access permissions for the login system.,SECURITY_CHECK
+Review access permissions for the office network.,SECURITY_CHECK
+Look for malware indicators on the admin dashboard.,SECURITY_CHECK
+Look for malware indicators on the API endpoint.,SECURITY_CHECK
+Look for malware indicators on the email system.,SECURITY_CHECK
+Look for malware indicators on the cloud storage.,SECURITY_CHECK
+Look for malware indicators on the company website.,SECURITY_CHECK
+Look for malware indicators on our business server.,SECURITY_CHECK
+Look for malware indicators on the employee accounts.,SECURITY_CHECK
+Look for malware indicators on the login system.,SECURITY_CHECK
+Look for malware indicators on the office network.,SECURITY_CHECK
+Look for malware indicators on the customer database.,SECURITY_CHECK
+Inspect the API endpoint for signs of a security incident.,SECURITY_CHECK
+Inspect the email system for signs of a security incident.,SECURITY_CHECK
+Inspect the cloud storage for signs of a security incident.,SECURITY_CHECK
+Inspect the company website for signs of a security incident.,SECURITY_CHECK
+Inspect our business server for signs of a security incident.,SECURITY_CHECK
+Inspect the employee accounts for signs of a security incident.,SECURITY_CHECK
+Inspect the login system for signs of a security incident.,SECURITY_CHECK
+Inspect the office network for signs of a security incident.,SECURITY_CHECK
+Inspect the customer database for signs of a security incident.,SECURITY_CHECK
+Inspect the admin dashboard for signs of a security incident.,SECURITY_CHECK
+Evaluate the protection of the email system.,SECURITY_CHECK
+Evaluate the protection of the cloud storage.,SECURITY_CHECK
+Evaluate the protection of the company website.,SECURITY_CHECK
+Evaluate the protection of our business server.,SECURITY_CHECK
+Evaluate the protection of the employee accounts.,SECURITY_CHECK
+Evaluate the protection of the login system.,SECURITY_CHECK
+Evaluate the protection of the office network.,SECURITY_CHECK
+Evaluate the protection of the customer database.,SECURITY_CHECK
+Evaluate the protection of the admin dashboard.,SECURITY_CHECK
+Evaluate the protection of the API endpoint.,SECURITY_CHECK
+Check whether the cloud storage has exposed security issues.,SECURITY_CHECK
+Check whether the company website has exposed security issues.,SECURITY_CHECK
+Check whether our business server has exposed security issues.,SECURITY_CHECK
+Check whether the employee accounts has exposed security issues.,SECURITY_CHECK
+Check whether the login system has exposed security issues.,SECURITY_CHECK
+Check whether the office network has exposed security issues.,SECURITY_CHECK
+Check whether the customer database has exposed security issues.,SECURITY_CHECK
+Check whether the admin dashboard has exposed security issues.,SECURITY_CHECK
+Check whether the API endpoint has exposed security issues.,SECURITY_CHECK
+Check whether the email system has exposed security issues.,SECURITY_CHECK
+What is the current status of our current inventory?,BUSINESS_QUERY
+What is the current status of the latest customer orders?,BUSINESS_QUERY
+What is the current status of pending invoices?,BUSINESS_QUERY
+What is the current status of this month's sales?,BUSINESS_QUERY
+What is the current status of active projects?,BUSINESS_QUERY
+What is the current status of the employee directory?,BUSINESS_QUERY
+What is the current status of open support tickets?,BUSINESS_QUERY
+What is the current status of our product catalogue?,BUSINESS_QUERY
+What is the current status of recent expenses?,BUSINESS_QUERY
+What is the current status of the supplier records?,BUSINESS_QUERY
+Show me the business information about the latest customer orders.,BUSINESS_QUERY
+Show me the business information about pending invoices.,BUSINESS_QUERY
+Show me the business information about this month's sales.,BUSINESS_QUERY
+Show me the business information about active projects.,BUSINESS_QUERY
+Show me the business information about the employee directory.,BUSINESS_QUERY
+Show me the business information about open support tickets.,BUSINESS_QUERY
+Show me the business information about our product catalogue.,BUSINESS_QUERY
+Show me the business information about recent expenses.,BUSINESS_QUERY
+Show me the business information about the supplier records.,BUSINESS_QUERY
+Show me the business information about our current inventory.,BUSINESS_QUERY
+Find the details recorded for pending invoices.,BUSINESS_QUERY
+Find the details recorded for this month's sales.,BUSINESS_QUERY
+Find the details recorded for active projects.,BUSINESS_QUERY
+Find the details recorded for the employee directory.,BUSINESS_QUERY
+Find the details recorded for open support tickets.,BUSINESS_QUERY
+Find the details recorded for our product catalogue.,BUSINESS_QUERY
+Find the details recorded for recent expenses.,BUSINESS_QUERY
+Find the details recorded for the supplier records.,BUSINESS_QUERY
+Find the details recorded for our current inventory.,BUSINESS_QUERY
+Find the details recorded for the latest customer orders.,BUSINESS_QUERY
+How many this month's sales do we currently have?,BUSINESS_QUERY
+How many active projects do we currently have?,BUSINESS_QUERY
+How many the employee directory do we currently have?,BUSINESS_QUERY
+How many open support tickets do we currently have?,BUSINESS_QUERY
+How many our product catalogue do we currently have?,BUSINESS_QUERY
+How many recent expenses do we currently have?,BUSINESS_QUERY
+How many the supplier records do we currently have?,BUSINESS_QUERY
+How many our current inventory do we currently have?,BUSINESS_QUERY
+How many the latest customer orders do we currently have?,BUSINESS_QUERY
+How many pending invoices do we currently have?,BUSINESS_QUERY
+Give me an update about active projects.,BUSINESS_QUERY
+Give me an update about the employee directory.,BUSINESS_QUERY
+Give me an update about open support tickets.,BUSINESS_QUERY
+Give me an update about our product catalogue.,BUSINESS_QUERY
+Give me an update about recent expenses.,BUSINESS_QUERY
+Give me an update about the supplier records.,BUSINESS_QUERY
+Give me an update about our current inventory.,BUSINESS_QUERY
+Give me an update about the latest customer orders.,BUSINESS_QUERY
+Give me an update about pending invoices.,BUSINESS_QUERY
+Give me an update about this month's sales.,BUSINESS_QUERY
+Look up the information for the employee directory.,BUSINESS_QUERY
+Look up the information for open support tickets.,BUSINESS_QUERY
+Look up the information for our product catalogue.,BUSINESS_QUERY
+Look up the information for recent expenses.,BUSINESS_QUERY
+Look up the information for the supplier records.,BUSINESS_QUERY
+Look up the information for our current inventory.,BUSINESS_QUERY
+Look up the information for the latest customer orders.,BUSINESS_QUERY
+Look up the information for pending invoices.,BUSINESS_QUERY
+Look up the information for this month's sales.,BUSINESS_QUERY
+Look up the information for active projects.,BUSINESS_QUERY
+Can you tell me the latest details about open support tickets?,BUSINESS_QUERY
+Can you tell me the latest details about our product catalogue?,BUSINESS_QUERY
+Can you tell me the latest details about recent expenses?,BUSINESS_QUERY
+Can you tell me the latest details about the supplier records?,BUSINESS_QUERY
+Can you tell me the latest details about our current inventory?,BUSINESS_QUERY
+Can you tell me the latest details about the latest customer orders?,BUSINESS_QUERY
+Can you tell me the latest details about pending invoices?,BUSINESS_QUERY
+Can you tell me the latest details about this month's sales?,BUSINESS_QUERY
+Can you tell me the latest details about active projects?,BUSINESS_QUERY
+Can you tell me the latest details about the employee directory?,BUSINESS_QUERY
+Retrieve our records related to our product catalogue.,BUSINESS_QUERY
+Retrieve our records related to recent expenses.,BUSINESS_QUERY
+Retrieve our records related to the supplier records.,BUSINESS_QUERY
+Retrieve our records related to our current inventory.,BUSINESS_QUERY
+Retrieve our records related to the latest customer orders.,BUSINESS_QUERY
+Retrieve our records related to pending invoices.,BUSINESS_QUERY
+Retrieve our records related to this month's sales.,BUSINESS_QUERY
+Retrieve our records related to active projects.,BUSINESS_QUERY
+Retrieve our records related to the employee directory.,BUSINESS_QUERY
+Retrieve our records related to open support tickets.,BUSINESS_QUERY
+What do our business records say about recent expenses?,BUSINESS_QUERY
+What do our business records say about the supplier records?,BUSINESS_QUERY
+What do our business records say about our current inventory?,BUSINESS_QUERY
+What do our business records say about the latest customer orders?,BUSINESS_QUERY
+What do our business records say about pending invoices?,BUSINESS_QUERY
+What do our business records say about this month's sales?,BUSINESS_QUERY
+What do our business records say about active projects?,BUSINESS_QUERY
+What do our business records say about the employee directory?,BUSINESS_QUERY
+What do our business records say about open support tickets?,BUSINESS_QUERY
+What do our business records say about our product catalogue?,BUSINESS_QUERY
+Show the current information for the supplier records.,BUSINESS_QUERY
+Show the current information for our current inventory.,BUSINESS_QUERY
+Show the current information for the latest customer orders.,BUSINESS_QUERY
+Show the current information for pending invoices.,BUSINESS_QUERY
+Show the current information for this month's sales.,BUSINESS_QUERY
+Show the current information for active projects.,BUSINESS_QUERY
+Show the current information for the employee directory.,BUSINESS_QUERY
+Show the current information for open support tickets.,BUSINESS_QUERY
+Show the current information for our product catalogue.,BUSINESS_QUERY
+Show the current information for recent expenses.,BUSINESS_QUERY
+Find out the status of our current inventory in our business.,BUSINESS_QUERY
+Find out the status of the latest customer orders in our business.,BUSINESS_QUERY
+Find out the status of pending invoices in our business.,BUSINESS_QUERY
+Find out the status of this month's sales in our business.,BUSINESS_QUERY
+Find out the status of active projects in our business.,BUSINESS_QUERY
+Find out the status of the employee directory in our business.,BUSINESS_QUERY
+Find out the status of open support tickets in our business.,BUSINESS_QUERY
+Find out the status of our product catalogue in our business.,BUSINESS_QUERY
+Find out the status of recent expenses in our business.,BUSINESS_QUERY
+Find out the status of the supplier records in our business.,BUSINESS_QUERY
+Give me a summary of the latest customer orders from our records.,BUSINESS_QUERY
+Give me a summary of pending invoices from our records.,BUSINESS_QUERY
+Give me a summary of this month's sales from our records.,BUSINESS_QUERY
+Give me a summary of active projects from our records.,BUSINESS_QUERY
+Give me a summary of the employee directory from our records.,BUSINESS_QUERY
+Give me a summary of open support tickets from our records.,BUSINESS_QUERY
+Give me a summary of our product catalogue from our records.,BUSINESS_QUERY
+Give me a summary of recent expenses from our records.,BUSINESS_QUERY
+Give me a summary of the supplier records from our records.,BUSINESS_QUERY
+Give me a summary of our current inventory from our records.,BUSINESS_QUERY
+Check our database for pending invoices.,BUSINESS_QUERY
+Check our database for this month's sales.,BUSINESS_QUERY
+Check our database for active projects.,BUSINESS_QUERY
+Check our database for the employee directory.,BUSINESS_QUERY
+Check our database for open support tickets.,BUSINESS_QUERY
+Check our database for our product catalogue.,BUSINESS_QUERY
+Check our database for recent expenses.,BUSINESS_QUERY
+Check our database for the supplier records.,BUSINESS_QUERY
+Check our database for our current inventory.,BUSINESS_QUERY
+Check our database for the latest customer orders.,BUSINESS_QUERY
+How is this month's sales doing at the moment?,BUSINESS_QUERY
+How is active projects doing at the moment?,BUSINESS_QUERY
+How is the employee directory doing at the moment?,BUSINESS_QUERY
+How is open support tickets doing at the moment?,BUSINESS_QUERY
+How is our product catalogue doing at the moment?,BUSINESS_QUERY
+How is recent expenses doing at the moment?,BUSINESS_QUERY
+How is the supplier records doing at the moment?,BUSINESS_QUERY
+How is our current inventory doing at the moment?,BUSINESS_QUERY
+How is the latest customer orders doing at the moment?,BUSINESS_QUERY
+How is pending invoices doing at the moment?,BUSINESS_QUERY
+Tell me what we know about active projects.,BUSINESS_QUERY
+Tell me what we know about the employee directory.,BUSINESS_QUERY
+Tell me what we know about open support tickets.,BUSINESS_QUERY
+Tell me what we know about our product catalogue.,BUSINESS_QUERY
+Tell me what we know about recent expenses.,BUSINESS_QUERY
+Tell me what we know about the supplier records.,BUSINESS_QUERY
+Tell me what we know about our current inventory.,BUSINESS_QUERY
+Tell me what we know about the latest customer orders.,BUSINESS_QUERY
+Tell me what we know about pending invoices.,BUSINESS_QUERY
+Tell me what we know about this month's sales.,BUSINESS_QUERY
+Retrieve the latest business data for the employee directory.,BUSINESS_QUERY
+Retrieve the latest business data for open support tickets.,BUSINESS_QUERY
+Retrieve the latest business data for our product catalogue.,BUSINESS_QUERY
+Retrieve the latest business data for recent expenses.,BUSINESS_QUERY
+Retrieve the latest business data for the supplier records.,BUSINESS_QUERY
+Retrieve the latest business data for our current inventory.,BUSINESS_QUERY
+Retrieve the latest business data for the latest customer orders.,BUSINESS_QUERY
+Retrieve the latest business data for pending invoices.,BUSINESS_QUERY
+Retrieve the latest business data for this month's sales.,BUSINESS_QUERY
+Retrieve the latest business data for active projects.,BUSINESS_QUERY
+Can you check the records concerning open support tickets?,BUSINESS_QUERY
+Can you check the records concerning our product catalogue?,BUSINESS_QUERY
+Can you check the records concerning recent expenses?,BUSINESS_QUERY
+Can you check the records concerning the supplier records?,BUSINESS_QUERY
+Can you check the records concerning our current inventory?,BUSINESS_QUERY
+Can you check the records concerning the latest customer orders?,BUSINESS_QUERY
+Can you check the records concerning pending invoices?,BUSINESS_QUERY
+Can you check the records concerning this month's sales?,BUSINESS_QUERY
+Can you check the records concerning active projects?,BUSINESS_QUERY
+Can you check the records concerning the employee directory?,BUSINESS_QUERY
+Display the details of our product catalogue from the system.,BUSINESS_QUERY
+Display the details of recent expenses from the system.,BUSINESS_QUERY
+Display the details of the supplier records from the system.,BUSINESS_QUERY
+Display the details of our current inventory from the system.,BUSINESS_QUERY
+Display the details of the latest customer orders from the system.,BUSINESS_QUERY
+Display the details of pending invoices from the system.,BUSINESS_QUERY
+Display the details of this month's sales from the system.,BUSINESS_QUERY
+Display the details of active projects from the system.,BUSINESS_QUERY
+Display the details of the employee directory from the system.,BUSINESS_QUERY
+Display the details of open support tickets from the system.,BUSINESS_QUERY
+What information is available about recent expenses?,BUSINESS_QUERY
+What information is available about the supplier records?,BUSINESS_QUERY
+What information is available about our current inventory?,BUSINESS_QUERY
+What information is available about the latest customer orders?,BUSINESS_QUERY
+What information is available about pending invoices?,BUSINESS_QUERY
+What information is available about this month's sales?,BUSINESS_QUERY
+What information is available about active projects?,BUSINESS_QUERY
+What information is available about the employee directory?,BUSINESS_QUERY
+What information is available about open support tickets?,BUSINESS_QUERY
+What information is available about our product catalogue?,BUSINESS_QUERY
+Please look up the supplier records in our business data.,BUSINESS_QUERY
+Please look up our current inventory in our business data.,BUSINESS_QUERY
+Please look up the latest customer orders in our business data.,BUSINESS_QUERY
+Please look up pending invoices in our business data.,BUSINESS_QUERY
+Please look up this month's sales in our business data.,BUSINESS_QUERY
+Please look up active projects in our business data.,BUSINESS_QUERY
+Please look up the employee directory in our business data.,BUSINESS_QUERY
+Please look up open support tickets in our business data.,BUSINESS_QUERY
+Please look up our product catalogue in our business data.,BUSINESS_QUERY
+Please look up recent expenses in our business data.,BUSINESS_QUERY
+Reply to this customer comment about product pricing.,REPLY_COMMENT
+Reply to this customer comment about delivery times.,REPLY_COMMENT
+Reply to this customer comment about available sizes.,REPLY_COMMENT
+Reply to this customer comment about the return policy.,REPLY_COMMENT
+Reply to this customer comment about service availability.,REPLY_COMMENT
+Reply to this customer comment about opening hours.,REPLY_COMMENT
+Reply to this customer comment about a recent order.,REPLY_COMMENT
+Reply to this customer comment about product quality.,REPLY_COMMENT
+Reply to this customer comment about the new promotion.,REPLY_COMMENT
+Reply to this customer comment about booking options.,REPLY_COMMENT
+Respond to the comment asking about delivery times.,REPLY_COMMENT
+Respond to the comment asking about available sizes.,REPLY_COMMENT
+Respond to the comment asking about the return policy.,REPLY_COMMENT
+Respond to the comment asking about service availability.,REPLY_COMMENT
+Respond to the comment asking about opening hours.,REPLY_COMMENT
+Respond to the comment asking about a recent order.,REPLY_COMMENT
+Respond to the comment asking about product quality.,REPLY_COMMENT
+Respond to the comment asking about the new promotion.,REPLY_COMMENT
+Respond to the comment asking about booking options.,REPLY_COMMENT
+Respond to the comment asking about product pricing.,REPLY_COMMENT
+Draft a response to the customer who mentioned available sizes.,REPLY_COMMENT
+Draft a response to the customer who mentioned the return policy.,REPLY_COMMENT
+Draft a response to the customer who mentioned service availability.,REPLY_COMMENT
+Draft a response to the customer who mentioned opening hours.,REPLY_COMMENT
+Draft a response to the customer who mentioned a recent order.,REPLY_COMMENT
+Draft a response to the customer who mentioned product quality.,REPLY_COMMENT
+Draft a response to the customer who mentioned the new promotion.,REPLY_COMMENT
+Draft a response to the customer who mentioned booking options.,REPLY_COMMENT
+Draft a response to the customer who mentioned product pricing.,REPLY_COMMENT
+Draft a response to the customer who mentioned delivery times.,REPLY_COMMENT
+Answer this social media comment about the return policy.,REPLY_COMMENT
+Answer this social media comment about service availability.,REPLY_COMMENT
+Answer this social media comment about opening hours.,REPLY_COMMENT
+Answer this social media comment about a recent order.,REPLY_COMMENT
+Answer this social media comment about product quality.,REPLY_COMMENT
+Answer this social media comment about the new promotion.,REPLY_COMMENT
+Answer this social media comment about booking options.,REPLY_COMMENT
+Answer this social media comment about product pricing.,REPLY_COMMENT
+Answer this social media comment about delivery times.,REPLY_COMMENT
+Answer this social media comment about available sizes.,REPLY_COMMENT
+Write a polite reply to the comment on service availability.,REPLY_COMMENT
+Write a polite reply to the comment on opening hours.,REPLY_COMMENT
+Write a polite reply to the comment on a recent order.,REPLY_COMMENT
+Write a polite reply to the comment on product quality.,REPLY_COMMENT
+Write a polite reply to the comment on the new promotion.,REPLY_COMMENT
+Write a polite reply to the comment on booking options.,REPLY_COMMENT
+Write a polite reply to the comment on product pricing.,REPLY_COMMENT
+Write a polite reply to the comment on delivery times.,REPLY_COMMENT
+Write a polite reply to the comment on available sizes.,REPLY_COMMENT
+Write a polite reply to the comment on the return policy.,REPLY_COMMENT
+Respond to the follower's question about opening hours.,REPLY_COMMENT
+Respond to the follower's question about a recent order.,REPLY_COMMENT
+Respond to the follower's question about product quality.,REPLY_COMMENT
+Respond to the follower's question about the new promotion.,REPLY_COMMENT
+Respond to the follower's question about booking options.,REPLY_COMMENT
+Respond to the follower's question about product pricing.,REPLY_COMMENT
+Respond to the follower's question about delivery times.,REPLY_COMMENT
+Respond to the follower's question about available sizes.,REPLY_COMMENT
+Respond to the follower's question about the return policy.,REPLY_COMMENT
+Respond to the follower's question about service availability.,REPLY_COMMENT
+Prepare a customer comment response concerning a recent order.,REPLY_COMMENT
+Prepare a customer comment response concerning product quality.,REPLY_COMMENT
+Prepare a customer comment response concerning the new promotion.,REPLY_COMMENT
+Prepare a customer comment response concerning booking options.,REPLY_COMMENT
+Prepare a customer comment response concerning product pricing.,REPLY_COMMENT
+Prepare a customer comment response concerning delivery times.,REPLY_COMMENT
+Prepare a customer comment response concerning available sizes.,REPLY_COMMENT
+Prepare a customer comment response concerning the return policy.,REPLY_COMMENT
+Prepare a customer comment response concerning service availability.,REPLY_COMMENT
+Prepare a customer comment response concerning opening hours.,REPLY_COMMENT
+Reply to the message left under our product quality post.,REPLY_COMMENT
+Reply to the message left under our the new promotion post.,REPLY_COMMENT
+Reply to the message left under our booking options post.,REPLY_COMMENT
+Reply to the message left under our product pricing post.,REPLY_COMMENT
+Reply to the message left under our delivery times post.,REPLY_COMMENT
+Reply to the message left under our available sizes post.,REPLY_COMMENT
+Reply to the message left under our the return policy post.,REPLY_COMMENT
+Reply to the message left under our service availability post.,REPLY_COMMENT
+Reply to the message left under our opening hours post.,REPLY_COMMENT
+Reply to the message left under our a recent order post.,REPLY_COMMENT
+Answer the public comment about the new promotion.,REPLY_COMMENT
+Answer the public comment about booking options.,REPLY_COMMENT
+Answer the public comment about product pricing.,REPLY_COMMENT
+Answer the public comment about delivery times.,REPLY_COMMENT
+Answer the public comment about available sizes.,REPLY_COMMENT
+Answer the public comment about the return policy.,REPLY_COMMENT
+Answer the public comment about service availability.,REPLY_COMMENT
+Answer the public comment about opening hours.,REPLY_COMMENT
+Answer the public comment about a recent order.,REPLY_COMMENT
+Answer the public comment about product quality.,REPLY_COMMENT
+Draft a helpful response to this booking options comment.,REPLY_COMMENT
+Draft a helpful response to this product pricing comment.,REPLY_COMMENT
+Draft a helpful response to this delivery times comment.,REPLY_COMMENT
+Draft a helpful response to this available sizes comment.,REPLY_COMMENT
+Draft a helpful response to this the return policy comment.,REPLY_COMMENT
+Draft a helpful response to this service availability comment.,REPLY_COMMENT
+Draft a helpful response to this opening hours comment.,REPLY_COMMENT
+Draft a helpful response to this a recent order comment.,REPLY_COMMENT
+Draft a helpful response to this product quality comment.,REPLY_COMMENT
+Draft a helpful response to this the new promotion comment.,REPLY_COMMENT
+Respond to the user who commented about product pricing.,REPLY_COMMENT
+Respond to the user who commented about delivery times.,REPLY_COMMENT
+Respond to the user who commented about available sizes.,REPLY_COMMENT
+Respond to the user who commented about the return policy.,REPLY_COMMENT
+Respond to the user who commented about service availability.,REPLY_COMMENT
+Respond to the user who commented about opening hours.,REPLY_COMMENT
+Respond to the user who commented about a recent order.,REPLY_COMMENT
+Respond to the user who commented about product quality.,REPLY_COMMENT
+Respond to the user who commented about the new promotion.,REPLY_COMMENT
+Respond to the user who commented about booking options.,REPLY_COMMENT
+Write a short reply to the feedback on delivery times.,REPLY_COMMENT
+Write a short reply to the feedback on available sizes.,REPLY_COMMENT
+Write a short reply to the feedback on the return policy.,REPLY_COMMENT
+Write a short reply to the feedback on service availability.,REPLY_COMMENT
+Write a short reply to the feedback on opening hours.,REPLY_COMMENT
+Write a short reply to the feedback on a recent order.,REPLY_COMMENT
+Write a short reply to the feedback on product quality.,REPLY_COMMENT
+Write a short reply to the feedback on the new promotion.,REPLY_COMMENT
+Write a short reply to the feedback on booking options.,REPLY_COMMENT
+Write a short reply to the feedback on product pricing.,REPLY_COMMENT
+Handle this comment asking for details about available sizes.,REPLY_COMMENT
+Handle this comment asking for details about the return policy.,REPLY_COMMENT
+Handle this comment asking for details about service availability.,REPLY_COMMENT
+Handle this comment asking for details about opening hours.,REPLY_COMMENT
+Handle this comment asking for details about a recent order.,REPLY_COMMENT
+Handle this comment asking for details about product quality.,REPLY_COMMENT
+Handle this comment asking for details about the new promotion.,REPLY_COMMENT
+Handle this comment asking for details about booking options.,REPLY_COMMENT
+Handle this comment asking for details about product pricing.,REPLY_COMMENT
+Handle this comment asking for details about delivery times.,REPLY_COMMENT
+Prepare a friendly response to the the return policy comment.,REPLY_COMMENT
+Prepare a friendly response to the service availability comment.,REPLY_COMMENT
+Prepare a friendly response to the opening hours comment.,REPLY_COMMENT
+Prepare a friendly response to the a recent order comment.,REPLY_COMMENT
+Prepare a friendly response to the product quality comment.,REPLY_COMMENT
+Prepare a friendly response to the the new promotion comment.,REPLY_COMMENT
+Prepare a friendly response to the booking options comment.,REPLY_COMMENT
+Prepare a friendly response to the product pricing comment.,REPLY_COMMENT
+Prepare a friendly response to the delivery times comment.,REPLY_COMMENT
+Prepare a friendly response to the available sizes comment.,REPLY_COMMENT
+Reply directly to the customer's question about service availability.,REPLY_COMMENT
+Reply directly to the customer's question about opening hours.,REPLY_COMMENT
+Reply directly to the customer's question about a recent order.,REPLY_COMMENT
+Reply directly to the customer's question about product quality.,REPLY_COMMENT
+Reply directly to the customer's question about the new promotion.,REPLY_COMMENT
+Reply directly to the customer's question about booking options.,REPLY_COMMENT
+Reply directly to the customer's question about product pricing.,REPLY_COMMENT
+Reply directly to the customer's question about delivery times.,REPLY_COMMENT
+Reply directly to the customer's question about available sizes.,REPLY_COMMENT
+Reply directly to the customer's question about the return policy.,REPLY_COMMENT
+Create a response for the comment under our opening hours update.,REPLY_COMMENT
+Create a response for the comment under our a recent order update.,REPLY_COMMENT
+Create a response for the comment under our product quality update.,REPLY_COMMENT
+Create a response for the comment under our the new promotion update.,REPLY_COMMENT
+Create a response for the comment under our booking options update.,REPLY_COMMENT
+Create a response for the comment under our product pricing update.,REPLY_COMMENT
+Create a response for the comment under our delivery times update.,REPLY_COMMENT
+Create a response for the comment under our available sizes update.,REPLY_COMMENT
+Create a response for the comment under our the return policy update.,REPLY_COMMENT
+Create a response for the comment under our service availability update.,REPLY_COMMENT
+Answer this follower's comment regarding a recent order.,REPLY_COMMENT
+Answer this follower's comment regarding product quality.,REPLY_COMMENT
+Answer this follower's comment regarding the new promotion.,REPLY_COMMENT
+Answer this follower's comment regarding booking options.,REPLY_COMMENT
+Answer this follower's comment regarding product pricing.,REPLY_COMMENT
+Answer this follower's comment regarding delivery times.,REPLY_COMMENT
+Answer this follower's comment regarding available sizes.,REPLY_COMMENT
+Answer this follower's comment regarding the return policy.,REPLY_COMMENT
+Answer this follower's comment regarding service availability.,REPLY_COMMENT
+Answer this follower's comment regarding opening hours.,REPLY_COMMENT
+Write a professional response to feedback about product quality.,REPLY_COMMENT
+Write a professional response to feedback about the new promotion.,REPLY_COMMENT
+Write a professional response to feedback about booking options.,REPLY_COMMENT
+Write a professional response to feedback about product pricing.,REPLY_COMMENT
+Write a professional response to feedback about delivery times.,REPLY_COMMENT
+Write a professional response to feedback about available sizes.,REPLY_COMMENT
+Write a professional response to feedback about the return policy.,REPLY_COMMENT
+Write a professional response to feedback about service availability.,REPLY_COMMENT
+Write a professional response to feedback about opening hours.,REPLY_COMMENT
+Write a professional response to feedback about a recent order.,REPLY_COMMENT
+Respond to the comment thread discussing the new promotion.,REPLY_COMMENT
+Respond to the comment thread discussing booking options.,REPLY_COMMENT
+Respond to the comment thread discussing product pricing.,REPLY_COMMENT
+Respond to the comment thread discussing delivery times.,REPLY_COMMENT
+Respond to the comment thread discussing available sizes.,REPLY_COMMENT
+Respond to the comment thread discussing the return policy.,REPLY_COMMENT
+Respond to the comment thread discussing service availability.,REPLY_COMMENT
+Respond to the comment thread discussing opening hours.,REPLY_COMMENT
+Respond to the comment thread discussing a recent order.,REPLY_COMMENT
+Respond to the comment thread discussing product quality.,REPLY_COMMENT
+Draft a suitable public reply about booking options.,REPLY_COMMENT
+Draft a suitable public reply about product pricing.,REPLY_COMMENT
+Draft a suitable public reply about delivery times.,REPLY_COMMENT
+Draft a suitable public reply about available sizes.,REPLY_COMMENT
+Draft a suitable public reply about the return policy.,REPLY_COMMENT
+Draft a suitable public reply about service availability.,REPLY_COMMENT
+Draft a suitable public reply about opening hours.,REPLY_COMMENT
+Draft a suitable public reply about a recent order.,REPLY_COMMENT
+Draft a suitable public reply about product quality.,REPLY_COMMENT
+Draft a suitable public reply about the new promotion.,REPLY_COMMENT
+Screen the CV for the Python developer position.,SCREEN_CV
+Screen the CV for the marketing executive position.,SCREEN_CV
+Screen the CV for the cybersecurity analyst position.,SCREEN_CV
+Screen the CV for the sales associate position.,SCREEN_CV
+Screen the CV for the UI designer position.,SCREEN_CV
+Screen the CV for the data analyst position.,SCREEN_CV
+Screen the CV for the HR assistant position.,SCREEN_CV
+Screen the CV for the customer support officer position.,SCREEN_CV
+Screen the CV for the network technician position.,SCREEN_CV
+Screen the CV for the content creator position.,SCREEN_CV
+Review this applicant's resume for marketing executive.,SCREEN_CV
+Review this applicant's resume for cybersecurity analyst.,SCREEN_CV
+Review this applicant's resume for sales associate.,SCREEN_CV
+Review this applicant's resume for UI designer.,SCREEN_CV
+Review this applicant's resume for data analyst.,SCREEN_CV
+Review this applicant's resume for HR assistant.,SCREEN_CV
+Review this applicant's resume for customer support officer.,SCREEN_CV
+Review this applicant's resume for network technician.,SCREEN_CV
+Review this applicant's resume for content creator.,SCREEN_CV
+Review this applicant's resume for Python developer.,SCREEN_CV
+Evaluate the candidate's CV against the cybersecurity analyst requirements.,SCREEN_CV
+Evaluate the candidate's CV against the sales associate requirements.,SCREEN_CV
+Evaluate the candidate's CV against the UI designer requirements.,SCREEN_CV
+Evaluate the candidate's CV against the data analyst requirements.,SCREEN_CV
+Evaluate the candidate's CV against the HR assistant requirements.,SCREEN_CV
+Evaluate the candidate's CV against the customer support officer requirements.,SCREEN_CV
+Evaluate the candidate's CV against the network technician requirements.,SCREEN_CV
+Evaluate the candidate's CV against the content creator requirements.,SCREEN_CV
+Evaluate the candidate's CV against the Python developer requirements.,SCREEN_CV
+Evaluate the candidate's CV against the marketing executive requirements.,SCREEN_CV
+Check whether this resume matches our sales associate vacancy.,SCREEN_CV
+Check whether this resume matches our UI designer vacancy.,SCREEN_CV
+Check whether this resume matches our data analyst vacancy.,SCREEN_CV
+Check whether this resume matches our HR assistant vacancy.,SCREEN_CV
+Check whether this resume matches our customer support officer vacancy.,SCREEN_CV
+Check whether this resume matches our network technician vacancy.,SCREEN_CV
+Check whether this resume matches our content creator vacancy.,SCREEN_CV
+Check whether this resume matches our Python developer vacancy.,SCREEN_CV
+Check whether this resume matches our marketing executive vacancy.,SCREEN_CV
+Check whether this resume matches our cybersecurity analyst vacancy.,SCREEN_CV
+Shortlist suitable applicants for the UI designer role.,SCREEN_CV
+Shortlist suitable applicants for the data analyst role.,SCREEN_CV
+Shortlist suitable applicants for the HR assistant role.,SCREEN_CV
+Shortlist suitable applicants for the customer support officer role.,SCREEN_CV
+Shortlist suitable applicants for the network technician role.,SCREEN_CV
+Shortlist suitable applicants for the content creator role.,SCREEN_CV
+Shortlist suitable applicants for the Python developer role.,SCREEN_CV
+Shortlist suitable applicants for the marketing executive role.,SCREEN_CV
+Shortlist suitable applicants for the cybersecurity analyst role.,SCREEN_CV
+Shortlist suitable applicants for the sales associate role.,SCREEN_CV
+Assess this candidate's qualifications for data analyst.,SCREEN_CV
+Assess this candidate's qualifications for HR assistant.,SCREEN_CV
+Assess this candidate's qualifications for customer support officer.,SCREEN_CV
+Assess this candidate's qualifications for network technician.,SCREEN_CV
+Assess this candidate's qualifications for content creator.,SCREEN_CV
+Assess this candidate's qualifications for Python developer.,SCREEN_CV
+Assess this candidate's qualifications for marketing executive.,SCREEN_CV
+Assess this candidate's qualifications for cybersecurity analyst.,SCREEN_CV
+Assess this candidate's qualifications for sales associate.,SCREEN_CV
+Assess this candidate's qualifications for UI designer.,SCREEN_CV
+Compare the submitted CV with the HR assistant job description.,SCREEN_CV
+Compare the submitted CV with the customer support officer job description.,SCREEN_CV
+Compare the submitted CV with the network technician job description.,SCREEN_CV
+Compare the submitted CV with the content creator job description.,SCREEN_CV
+Compare the submitted CV with the Python developer job description.,SCREEN_CV
+Compare the submitted CV with the marketing executive job description.,SCREEN_CV
+Compare the submitted CV with the cybersecurity analyst job description.,SCREEN_CV
+Compare the submitted CV with the sales associate job description.,SCREEN_CV
+Compare the submitted CV with the UI designer job description.,SCREEN_CV
+Compare the submitted CV with the data analyst job description.,SCREEN_CV
+Review applications received for the customer support officer position.,SCREEN_CV
+Review applications received for the network technician position.,SCREEN_CV
+Review applications received for the content creator position.,SCREEN_CV
+Review applications received for the Python developer position.,SCREEN_CV
+Review applications received for the marketing executive position.,SCREEN_CV
+Review applications received for the cybersecurity analyst position.,SCREEN_CV
+Review applications received for the sales associate position.,SCREEN_CV
+Review applications received for the UI designer position.,SCREEN_CV
+Review applications received for the data analyst position.,SCREEN_CV
+Review applications received for the HR assistant position.,SCREEN_CV
+Identify candidates who meet the network technician criteria.,SCREEN_CV
+Identify candidates who meet the content creator criteria.,SCREEN_CV
+Identify candidates who meet the Python developer criteria.,SCREEN_CV
+Identify candidates who meet the marketing executive criteria.,SCREEN_CV
+Identify candidates who meet the cybersecurity analyst criteria.,SCREEN_CV
+Identify candidates who meet the sales associate criteria.,SCREEN_CV
+Identify candidates who meet the UI designer criteria.,SCREEN_CV
+Identify candidates who meet the data analyst criteria.,SCREEN_CV
+Identify candidates who meet the HR assistant criteria.,SCREEN_CV
+Identify candidates who meet the customer support officer criteria.,SCREEN_CV
+Analyze this resume for the content creator opening.,SCREEN_CV
+Analyze this resume for the Python developer opening.,SCREEN_CV
+Analyze this resume for the marketing executive opening.,SCREEN_CV
+Analyze this resume for the cybersecurity analyst opening.,SCREEN_CV
+Analyze this resume for the sales associate opening.,SCREEN_CV
+Analyze this resume for the UI designer opening.,SCREEN_CV
+Analyze this resume for the data analyst opening.,SCREEN_CV
+Analyze this resume for the HR assistant opening.,SCREEN_CV
+Analyze this resume for the customer support officer opening.,SCREEN_CV
+Analyze this resume for the network technician opening.,SCREEN_CV
+Check the applicant's experience for the Python developer job.,SCREEN_CV
+Check the applicant's experience for the marketing executive job.,SCREEN_CV
+Check the applicant's experience for the cybersecurity analyst job.,SCREEN_CV
+Check the applicant's experience for the sales associate job.,SCREEN_CV
+Check the applicant's experience for the UI designer job.,SCREEN_CV
+Check the applicant's experience for the data analyst job.,SCREEN_CV
+Check the applicant's experience for the HR assistant job.,SCREEN_CV
+Check the applicant's experience for the customer support officer job.,SCREEN_CV
+Check the applicant's experience for the network technician job.,SCREEN_CV
+Check the applicant's experience for the content creator job.,SCREEN_CV
+Rank the CV against our requirements for marketing executive.,SCREEN_CV
+Rank the CV against our requirements for cybersecurity analyst.,SCREEN_CV
+Rank the CV against our requirements for sales associate.,SCREEN_CV
+Rank the CV against our requirements for UI designer.,SCREEN_CV
+Rank the CV against our requirements for data analyst.,SCREEN_CV
+Rank the CV against our requirements for HR assistant.,SCREEN_CV
+Rank the CV against our requirements for customer support officer.,SCREEN_CV
+Rank the CV against our requirements for network technician.,SCREEN_CV
+Rank the CV against our requirements for content creator.,SCREEN_CV
+Rank the CV against our requirements for Python developer.,SCREEN_CV
+Find relevant skills in this candidate's resume for cybersecurity analyst.,SCREEN_CV
+Find relevant skills in this candidate's resume for sales associate.,SCREEN_CV
+Find relevant skills in this candidate's resume for UI designer.,SCREEN_CV
+Find relevant skills in this candidate's resume for data analyst.,SCREEN_CV
+Find relevant skills in this candidate's resume for HR assistant.,SCREEN_CV
+Find relevant skills in this candidate's resume for customer support officer.,SCREEN_CV
+Find relevant skills in this candidate's resume for network technician.,SCREEN_CV
+Find relevant skills in this candidate's resume for content creator.,SCREEN_CV
+Find relevant skills in this candidate's resume for Python developer.,SCREEN_CV
+Find relevant skills in this candidate's resume for marketing executive.,SCREEN_CV
+Evaluate the applicant's suitability for sales associate.,SCREEN_CV
+Evaluate the applicant's suitability for UI designer.,SCREEN_CV
+Evaluate the applicant's suitability for data analyst.,SCREEN_CV
+Evaluate the applicant's suitability for HR assistant.,SCREEN_CV
+Evaluate the applicant's suitability for customer support officer.,SCREEN_CV
+Evaluate the applicant's suitability for network technician.,SCREEN_CV
+Evaluate the applicant's suitability for content creator.,SCREEN_CV
+Evaluate the applicant's suitability for Python developer.,SCREEN_CV
+Evaluate the applicant's suitability for marketing executive.,SCREEN_CV
+Evaluate the applicant's suitability for cybersecurity analyst.,SCREEN_CV
+Process the CV submitted for the UI designer vacancy.,SCREEN_CV
+Process the CV submitted for the data analyst vacancy.,SCREEN_CV
+Process the CV submitted for the HR assistant vacancy.,SCREEN_CV
+Process the CV submitted for the customer support officer vacancy.,SCREEN_CV
+Process the CV submitted for the network technician vacancy.,SCREEN_CV
+Process the CV submitted for the content creator vacancy.,SCREEN_CV
+Process the CV submitted for the Python developer vacancy.,SCREEN_CV
+Process the CV submitted for the marketing executive vacancy.,SCREEN_CV
+Process the CV submitted for the cybersecurity analyst vacancy.,SCREEN_CV
+Process the CV submitted for the sales associate vacancy.,SCREEN_CV
+Review this candidate profile for the data analyst position.,SCREEN_CV
+Review this candidate profile for the HR assistant position.,SCREEN_CV
+Review this candidate profile for the customer support officer position.,SCREEN_CV
+Review this candidate profile for the network technician position.,SCREEN_CV
+Review this candidate profile for the content creator position.,SCREEN_CV
+Review this candidate profile for the Python developer position.,SCREEN_CV
+Review this candidate profile for the marketing executive position.,SCREEN_CV
+Review this candidate profile for the cybersecurity analyst position.,SCREEN_CV
+Review this candidate profile for the sales associate position.,SCREEN_CV
+Review this candidate profile for the UI designer position.,SCREEN_CV
+Extract the qualifications from this CV for HR assistant.,SCREEN_CV
+Extract the qualifications from this CV for customer support officer.,SCREEN_CV
+Extract the qualifications from this CV for network technician.,SCREEN_CV
+Extract the qualifications from this CV for content creator.,SCREEN_CV
+Extract the qualifications from this CV for Python developer.,SCREEN_CV
+Extract the qualifications from this CV for marketing executive.,SCREEN_CV
+Extract the qualifications from this CV for cybersecurity analyst.,SCREEN_CV
+Extract the qualifications from this CV for sales associate.,SCREEN_CV
+Extract the qualifications from this CV for UI designer.,SCREEN_CV
+Extract the qualifications from this CV for data analyst.,SCREEN_CV
+Determine whether this applicant meets the customer support officer requirements.,SCREEN_CV
+Determine whether this applicant meets the network technician requirements.,SCREEN_CV
+Determine whether this applicant meets the content creator requirements.,SCREEN_CV
+Determine whether this applicant meets the Python developer requirements.,SCREEN_CV
+Determine whether this applicant meets the marketing executive requirements.,SCREEN_CV
+Determine whether this applicant meets the cybersecurity analyst requirements.,SCREEN_CV
+Determine whether this applicant meets the sales associate requirements.,SCREEN_CV
+Determine whether this applicant meets the UI designer requirements.,SCREEN_CV
+Determine whether this applicant meets the data analyst requirements.,SCREEN_CV
+Determine whether this applicant meets the HR assistant requirements.,SCREEN_CV
+Assess the experience listed in this resume for network technician.,SCREEN_CV
+Assess the experience listed in this resume for content creator.,SCREEN_CV
+Assess the experience listed in this resume for Python developer.,SCREEN_CV
+Assess the experience listed in this resume for marketing executive.,SCREEN_CV
+Assess the experience listed in this resume for cybersecurity analyst.,SCREEN_CV
+Assess the experience listed in this resume for sales associate.,SCREEN_CV
+Assess the experience listed in this resume for UI designer.,SCREEN_CV
+Assess the experience listed in this resume for data analyst.,SCREEN_CV
+Assess the experience listed in this resume for HR assistant.,SCREEN_CV
+Assess the experience listed in this resume for customer support officer.,SCREEN_CV
+Help screen the applications for our content creator vacancy.,SCREEN_CV
+Help screen the applications for our Python developer vacancy.,SCREEN_CV
+Help screen the applications for our marketing executive vacancy.,SCREEN_CV
+Help screen the applications for our cybersecurity analyst vacancy.,SCREEN_CV
+Help screen the applications for our sales associate vacancy.,SCREEN_CV
+Help screen the applications for our UI designer vacancy.,SCREEN_CV
+Help screen the applications for our data analyst vacancy.,SCREEN_CV
+Help screen the applications for our HR assistant vacancy.,SCREEN_CV
+Help screen the applications for our customer support officer vacancy.,SCREEN_CV
+Help screen the applications for our network technician vacancy.,SCREEN_CV
+Show the analytics for follower growth.,ANALYTICS
+Show the analytics for post reach.,ANALYTICS
+Show the analytics for customer engagement.,ANALYTICS
+Show the analytics for monthly revenue.,ANALYTICS
+Show the analytics for sales conversions.,ANALYTICS
+Show the analytics for website traffic.,ANALYTICS
+Show the analytics for customer retention.,ANALYTICS
+Show the analytics for campaign performance.,ANALYTICS
+Show the analytics for support response time.,ANALYTICS
+Show the analytics for lead generation.,ANALYTICS
+Generate a report on post reach for the previous quarter.,ANALYTICS
+Generate a report on customer engagement for January.,ANALYTICS
+Generate a report on monthly revenue for the current week.,ANALYTICS
+Generate a report on sales conversions for this month.,ANALYTICS
+Generate a report on website traffic for the last 30 days.,ANALYTICS
+Generate a report on customer retention for the previous quarter.,ANALYTICS
+Generate a report on campaign performance for January.,ANALYTICS
+Generate a report on support response time for the current week.,ANALYTICS
+Generate a report on lead generation for this month.,ANALYTICS
+Generate a report on follower growth for the last 30 days.,ANALYTICS
+Analyze our customer engagement during the current week.,ANALYTICS
+Analyze our monthly revenue during this month.,ANALYTICS
+Analyze our sales conversions during the last 30 days.,ANALYTICS
+Analyze our website traffic during the previous quarter.,ANALYTICS
+Analyze our customer retention during January.,ANALYTICS
+Analyze our campaign performance during the current week.,ANALYTICS
+Analyze our support response time during this month.,ANALYTICS
+Analyze our lead generation during the last 30 days.,ANALYTICS
+Analyze our follower growth during the previous quarter.,ANALYTICS
+Analyze our post reach during January.,ANALYTICS
+Display the latest figures for monthly revenue.,ANALYTICS
+Display the latest figures for sales conversions.,ANALYTICS
+Display the latest figures for website traffic.,ANALYTICS
+Display the latest figures for customer retention.,ANALYTICS
+Display the latest figures for campaign performance.,ANALYTICS
+Display the latest figures for support response time.,ANALYTICS
+Display the latest figures for lead generation.,ANALYTICS
+Display the latest figures for follower growth.,ANALYTICS
+Display the latest figures for post reach.,ANALYTICS
+Display the latest figures for customer engagement.,ANALYTICS
+Give me a performance report covering sales conversions.,ANALYTICS
+Give me a performance report covering website traffic.,ANALYTICS
+Give me a performance report covering customer retention.,ANALYTICS
+Give me a performance report covering campaign performance.,ANALYTICS
+Give me a performance report covering support response time.,ANALYTICS
+Give me a performance report covering lead generation.,ANALYTICS
+Give me a performance report covering follower growth.,ANALYTICS
+Give me a performance report covering post reach.,ANALYTICS
+Give me a performance report covering customer engagement.,ANALYTICS
+Give me a performance report covering monthly revenue.,ANALYTICS
+Compare website traffic across this month.,ANALYTICS
+Compare customer retention across the last 30 days.,ANALYTICS
+Compare campaign performance across the previous quarter.,ANALYTICS
+Compare support response time across January.,ANALYTICS
+Compare lead generation across the current week.,ANALYTICS
+Compare follower growth across this month.,ANALYTICS
+Compare post reach across the last 30 days.,ANALYTICS
+Compare customer engagement across the previous quarter.,ANALYTICS
+Compare monthly revenue across January.,ANALYTICS
+Compare sales conversions across the current week.,ANALYTICS
+Show how customer retention changed during the previous quarter.,ANALYTICS
+Show how campaign performance changed during January.,ANALYTICS
+Show how support response time changed during the current week.,ANALYTICS
+Show how lead generation changed during this month.,ANALYTICS
+Show how follower growth changed during the last 30 days.,ANALYTICS
+Show how post reach changed during the previous quarter.,ANALYTICS
+Show how customer engagement changed during January.,ANALYTICS
+Show how monthly revenue changed during the current week.,ANALYTICS
+Show how sales conversions changed during this month.,ANALYTICS
+Show how website traffic changed during the last 30 days.,ANALYTICS
+Prepare a business analytics summary for campaign performance.,ANALYTICS
+Prepare a business analytics summary for support response time.,ANALYTICS
+Prepare a business analytics summary for lead generation.,ANALYTICS
+Prepare a business analytics summary for follower growth.,ANALYTICS
+Prepare a business analytics summary for post reach.,ANALYTICS
+Prepare a business analytics summary for customer engagement.,ANALYTICS
+Prepare a business analytics summary for monthly revenue.,ANALYTICS
+Prepare a business analytics summary for sales conversions.,ANALYTICS
+Prepare a business analytics summary for website traffic.,ANALYTICS
+Prepare a business analytics summary for customer retention.,ANALYTICS
+Calculate the total support response time for the last 30 days.,ANALYTICS
+Calculate the total lead generation for the previous quarter.,ANALYTICS
+Calculate the total follower growth for January.,ANALYTICS
+Calculate the total post reach for the current week.,ANALYTICS
+Calculate the total customer engagement for this month.,ANALYTICS
+Calculate the total monthly revenue for the last 30 days.,ANALYTICS
+Calculate the total sales conversions for the previous quarter.,ANALYTICS
+Calculate the total website traffic for January.,ANALYTICS
+Calculate the total customer retention for the current week.,ANALYTICS
+Calculate the total campaign performance for this month.,ANALYTICS
+Retrieve the dashboard data for lead generation.,ANALYTICS
+Retrieve the dashboard data for follower growth.,ANALYTICS
+Retrieve the dashboard data for post reach.,ANALYTICS
+Retrieve the dashboard data for customer engagement.,ANALYTICS
+Retrieve the dashboard data for monthly revenue.,ANALYTICS
+Retrieve the dashboard data for sales conversions.,ANALYTICS
+Retrieve the dashboard data for website traffic.,ANALYTICS
+Retrieve the dashboard data for customer retention.,ANALYTICS
+Retrieve the dashboard data for campaign performance.,ANALYTICS
+Retrieve the dashboard data for support response time.,ANALYTICS
+Create a report showing follower growth over this month.,ANALYTICS
+Create a report showing post reach over the last 30 days.,ANALYTICS
+Create a report showing customer engagement over the previous quarter.,ANALYTICS
+Create a report showing monthly revenue over January.,ANALYTICS
+Create a report showing sales conversions over the current week.,ANALYTICS
+Create a report showing website traffic over this month.,ANALYTICS
+Create a report showing customer retention over the last 30 days.,ANALYTICS
+Create a report showing campaign performance over the previous quarter.,ANALYTICS
+Create a report showing support response time over January.,ANALYTICS
+Create a report showing lead generation over the current week.,ANALYTICS
+Review our recent post reach performance.,ANALYTICS
+Review our recent customer engagement performance.,ANALYTICS
+Review our recent monthly revenue performance.,ANALYTICS
+Review our recent sales conversions performance.,ANALYTICS
+Review our recent website traffic performance.,ANALYTICS
+Review our recent customer retention performance.,ANALYTICS
+Review our recent campaign performance performance.,ANALYTICS
+Review our recent support response time performance.,ANALYTICS
+Review our recent lead generation performance.,ANALYTICS
+Review our recent follower growth performance.,ANALYTICS
+Summarize the numbers for customer engagement.,ANALYTICS
+Summarize the numbers for monthly revenue.,ANALYTICS
+Summarize the numbers for sales conversions.,ANALYTICS
+Summarize the numbers for website traffic.,ANALYTICS
+Summarize the numbers for customer retention.,ANALYTICS
+Summarize the numbers for campaign performance.,ANALYTICS
+Summarize the numbers for support response time.,ANALYTICS
+Summarize the numbers for lead generation.,ANALYTICS
+Summarize the numbers for follower growth.,ANALYTICS
+Summarize the numbers for post reach.,ANALYTICS
+Measure the results of monthly revenue in the last 30 days.,ANALYTICS
+Measure the results of sales conversions in the previous quarter.,ANALYTICS
+Measure the results of website traffic in January.,ANALYTICS
+Measure the results of customer retention in the current week.,ANALYTICS
+Measure the results of campaign performance in this month.,ANALYTICS
+Measure the results of support response time in the last 30 days.,ANALYTICS
+Measure the results of lead generation in the previous quarter.,ANALYTICS
+Measure the results of follower growth in January.,ANALYTICS
+Measure the results of post reach in the current week.,ANALYTICS
+Measure the results of customer engagement in this month.,ANALYTICS
+Show the trend in sales conversions over January.,ANALYTICS
+Show the trend in website traffic over the current week.,ANALYTICS
+Show the trend in customer retention over this month.,ANALYTICS
+Show the trend in campaign performance over the last 30 days.,ANALYTICS
+Show the trend in support response time over the previous quarter.,ANALYTICS
+Show the trend in lead generation over January.,ANALYTICS
+Show the trend in follower growth over the current week.,ANALYTICS
+Show the trend in post reach over this month.,ANALYTICS
+Show the trend in customer engagement over the last 30 days.,ANALYTICS
+Show the trend in monthly revenue over the previous quarter.,ANALYTICS
+Provide statistics about website traffic.,ANALYTICS
+Provide statistics about customer retention.,ANALYTICS
+Provide statistics about campaign performance.,ANALYTICS
+Provide statistics about support response time.,ANALYTICS
+Provide statistics about lead generation.,ANALYTICS
+Provide statistics about follower growth.,ANALYTICS
+Provide statistics about post reach.,ANALYTICS
+Provide statistics about customer engagement.,ANALYTICS
+Provide statistics about monthly revenue.,ANALYTICS
+Provide statistics about sales conversions.,ANALYTICS
+Break down customer retention by the previous quarter.,ANALYTICS
+Break down campaign performance by January.,ANALYTICS
+Break down support response time by the current week.,ANALYTICS
+Break down lead generation by this month.,ANALYTICS
+Break down follower growth by the last 30 days.,ANALYTICS
+Break down post reach by the previous quarter.,ANALYTICS
+Break down customer engagement by January.,ANALYTICS
+Break down monthly revenue by the current week.,ANALYTICS
+Break down sales conversions by this month.,ANALYTICS
+Break down website traffic by the last 30 days.,ANALYTICS
+How did campaign performance perform during the current week?,ANALYTICS
+How did support response time perform during this month?,ANALYTICS
+How did lead generation perform during the last 30 days?,ANALYTICS
+How did follower growth perform during the previous quarter?,ANALYTICS
+How did post reach perform during January?,ANALYTICS
+How did customer engagement perform during the current week?,ANALYTICS
+How did monthly revenue perform during this month?,ANALYTICS
+How did sales conversions perform during the last 30 days?,ANALYTICS
+How did website traffic perform during the previous quarter?,ANALYTICS
+How did customer retention perform during January?,ANALYTICS
+Generate a data summary for support response time.,ANALYTICS
+Generate a data summary for lead generation.,ANALYTICS
+Generate a data summary for follower growth.,ANALYTICS
+Generate a data summary for post reach.,ANALYTICS
+Generate a data summary for customer engagement.,ANALYTICS
+Generate a data summary for monthly revenue.,ANALYTICS
+Generate a data summary for sales conversions.,ANALYTICS
+Generate a data summary for website traffic.,ANALYTICS
+Generate a data summary for customer retention.,ANALYTICS
+Generate a data summary for campaign performance.,ANALYTICS
+Show the monthly business results for lead generation.,ANALYTICS
+Show the monthly business results for follower growth.,ANALYTICS
+Show the monthly business results for post reach.,ANALYTICS
+Show the monthly business results for customer engagement.,ANALYTICS
+Show the monthly business results for monthly revenue.,ANALYTICS
+Show the monthly business results for sales conversions.,ANALYTICS
+Show the monthly business results for website traffic.,ANALYTICS
+Show the monthly business results for customer retention.,ANALYTICS
+Show the monthly business results for campaign performance.,ANALYTICS
+Show the monthly business results for support response time.,ANALYTICS
+Create a job vacancy for a Python developer.,CREATE_JOB
+Create a job vacancy for a marketing executive.,CREATE_JOB
+Create a job vacancy for a cybersecurity analyst.,CREATE_JOB
+Create a job vacancy for a sales associate.,CREATE_JOB
+Create a job vacancy for a UI designer.,CREATE_JOB
+Create a job vacancy for a data analyst.,CREATE_JOB
+Create a job vacancy for a HR assistant.,CREATE_JOB
+Create a job vacancy for a customer support officer.,CREATE_JOB
+Create a job vacancy for a network technician.,CREATE_JOB
+Create a job vacancy for a content creator.,CREATE_JOB
+Write a job description for a marketing executive.,CREATE_JOB
+Write a job description for a cybersecurity analyst.,CREATE_JOB
+Write a job description for a sales associate.,CREATE_JOB
+Write a job description for a UI designer.,CREATE_JOB
+Write a job description for a data analyst.,CREATE_JOB
+Write a job description for a HR assistant.,CREATE_JOB
+Write a job description for a customer support officer.,CREATE_JOB
+Write a job description for a network technician.,CREATE_JOB
+Write a job description for a content creator.,CREATE_JOB
+Write a job description for a Python developer.,CREATE_JOB
+Draft a recruitment advertisement for a cybersecurity analyst.,CREATE_JOB
+Draft a recruitment advertisement for a sales associate.,CREATE_JOB
+Draft a recruitment advertisement for a UI designer.,CREATE_JOB
+Draft a recruitment advertisement for a data analyst.,CREATE_JOB
+Draft a recruitment advertisement for a HR assistant.,CREATE_JOB
+Draft a recruitment advertisement for a customer support officer.,CREATE_JOB
+Draft a recruitment advertisement for a network technician.,CREATE_JOB
+Draft a recruitment advertisement for a content creator.,CREATE_JOB
+Draft a recruitment advertisement for a Python developer.,CREATE_JOB
+Draft a recruitment advertisement for a marketing executive.,CREATE_JOB
+Prepare a vacancy announcement for a sales associate.,CREATE_JOB
+Prepare a vacancy announcement for a UI designer.,CREATE_JOB
+Prepare a vacancy announcement for a data analyst.,CREATE_JOB
+Prepare a vacancy announcement for a HR assistant.,CREATE_JOB
+Prepare a vacancy announcement for a customer support officer.,CREATE_JOB
+Prepare a vacancy announcement for a network technician.,CREATE_JOB
+Prepare a vacancy announcement for a content creator.,CREATE_JOB
+Prepare a vacancy announcement for a Python developer.,CREATE_JOB
+Prepare a vacancy announcement for a marketing executive.,CREATE_JOB
+Prepare a vacancy announcement for a cybersecurity analyst.,CREATE_JOB
+Create a hiring post for the UI designer position.,CREATE_JOB
+Create a hiring post for the data analyst position.,CREATE_JOB
+Create a hiring post for the HR assistant position.,CREATE_JOB
+Create a hiring post for the customer support officer position.,CREATE_JOB
+Create a hiring post for the network technician position.,CREATE_JOB
+Create a hiring post for the content creator position.,CREATE_JOB
+Create a hiring post for the Python developer position.,CREATE_JOB
+Create a hiring post for the marketing executive position.,CREATE_JOB
+Create a hiring post for the cybersecurity analyst position.,CREATE_JOB
+Create a hiring post for the sales associate position.,CREATE_JOB
+Write the requirements for a data analyst opening.,CREATE_JOB
+Write the requirements for a HR assistant opening.,CREATE_JOB
+Write the requirements for a customer support officer opening.,CREATE_JOB
+Write the requirements for a network technician opening.,CREATE_JOB
+Write the requirements for a content creator opening.,CREATE_JOB
+Write the requirements for a Python developer opening.,CREATE_JOB
+Write the requirements for a marketing executive opening.,CREATE_JOB
+Write the requirements for a cybersecurity analyst opening.,CREATE_JOB
+Write the requirements for a sales associate opening.,CREATE_JOB
+Write the requirements for a UI designer opening.,CREATE_JOB
+Generate a job listing for a HR assistant.,CREATE_JOB
+Generate a job listing for a customer support officer.,CREATE_JOB
+Generate a job listing for a network technician.,CREATE_JOB
+Generate a job listing for a content creator.,CREATE_JOB
+Generate a job listing for a Python developer.,CREATE_JOB
+Generate a job listing for a marketing executive.,CREATE_JOB
+Generate a job listing for a cybersecurity analyst.,CREATE_JOB
+Generate a job listing for a sales associate.,CREATE_JOB
+Generate a job listing for a UI designer.,CREATE_JOB
+Generate a job listing for a data analyst.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a customer support officer.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a network technician.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a content creator.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a Python developer.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a marketing executive.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a cybersecurity analyst.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a sales associate.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a UI designer.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a data analyst.,CREATE_JOB
+Prepare a LinkedIn vacancy post for a HR assistant.,CREATE_JOB
+Draft an employment advertisement for a network technician.,CREATE_JOB
+Draft an employment advertisement for a content creator.,CREATE_JOB
+Draft an employment advertisement for a Python developer.,CREATE_JOB
+Draft an employment advertisement for a marketing executive.,CREATE_JOB
+Draft an employment advertisement for a cybersecurity analyst.,CREATE_JOB
+Draft an employment advertisement for a sales associate.,CREATE_JOB
+Draft an employment advertisement for a UI designer.,CREATE_JOB
+Draft an employment advertisement for a data analyst.,CREATE_JOB
+Draft an employment advertisement for a HR assistant.,CREATE_JOB
+Draft an employment advertisement for a customer support officer.,CREATE_JOB
+Create a recruitment post seeking a content creator.,CREATE_JOB
+Create a recruitment post seeking a Python developer.,CREATE_JOB
+Create a recruitment post seeking a marketing executive.,CREATE_JOB
+Create a recruitment post seeking a cybersecurity analyst.,CREATE_JOB
+Create a recruitment post seeking a sales associate.,CREATE_JOB
+Create a recruitment post seeking a UI designer.,CREATE_JOB
+Create a recruitment post seeking a data analyst.,CREATE_JOB
+Create a recruitment post seeking a HR assistant.,CREATE_JOB
+Create a recruitment post seeking a customer support officer.,CREATE_JOB
+Create a recruitment post seeking a network technician.,CREATE_JOB
+Write a vacancy description for our Python developer role.,CREATE_JOB
+Write a vacancy description for our marketing executive role.,CREATE_JOB
+Write a vacancy description for our cybersecurity analyst role.,CREATE_JOB
+Write a vacancy description for our sales associate role.,CREATE_JOB
+Write a vacancy description for our UI designer role.,CREATE_JOB
+Write a vacancy description for our data analyst role.,CREATE_JOB
+Write a vacancy description for our HR assistant role.,CREATE_JOB
+Write a vacancy description for our customer support officer role.,CREATE_JOB
+Write a vacancy description for our network technician role.,CREATE_JOB
+Write a vacancy description for our content creator role.,CREATE_JOB
+Prepare a job opening announcement for a marketing executive.,CREATE_JOB
+Prepare a job opening announcement for a cybersecurity analyst.,CREATE_JOB
+Prepare a job opening announcement for a sales associate.,CREATE_JOB
+Prepare a job opening announcement for a UI designer.,CREATE_JOB
+Prepare a job opening announcement for a data analyst.,CREATE_JOB
+Prepare a job opening announcement for a HR assistant.,CREATE_JOB
+Prepare a job opening announcement for a customer support officer.,CREATE_JOB
+Prepare a job opening announcement for a network technician.,CREATE_JOB
+Prepare a job opening announcement for a content creator.,CREATE_JOB
+Prepare a job opening announcement for a Python developer.,CREATE_JOB
+Generate responsibilities and qualifications for a cybersecurity analyst.,CREATE_JOB
+Generate responsibilities and qualifications for a sales associate.,CREATE_JOB
+Generate responsibilities and qualifications for a UI designer.,CREATE_JOB
+Generate responsibilities and qualifications for a data analyst.,CREATE_JOB
+Generate responsibilities and qualifications for a HR assistant.,CREATE_JOB
+Generate responsibilities and qualifications for a customer support officer.,CREATE_JOB
+Generate responsibilities and qualifications for a network technician.,CREATE_JOB
+Generate responsibilities and qualifications for a content creator.,CREATE_JOB
+Generate responsibilities and qualifications for a Python developer.,CREATE_JOB
+Generate responsibilities and qualifications for a marketing executive.,CREATE_JOB
+Compose a hiring notice for a sales associate.,CREATE_JOB
+Compose a hiring notice for a UI designer.,CREATE_JOB
+Compose a hiring notice for a data analyst.,CREATE_JOB
+Compose a hiring notice for a HR assistant.,CREATE_JOB
+Compose a hiring notice for a customer support officer.,CREATE_JOB
+Compose a hiring notice for a network technician.,CREATE_JOB
+Compose a hiring notice for a content creator.,CREATE_JOB
+Compose a hiring notice for a Python developer.,CREATE_JOB
+Compose a hiring notice for a marketing executive.,CREATE_JOB
+Compose a hiring notice for a cybersecurity analyst.,CREATE_JOB
+Create a professional job post for a UI designer.,CREATE_JOB
+Create a professional job post for a data analyst.,CREATE_JOB
+Create a professional job post for a HR assistant.,CREATE_JOB
+Create a professional job post for a customer support officer.,CREATE_JOB
+Create a professional job post for a network technician.,CREATE_JOB
+Create a professional job post for a content creator.,CREATE_JOB
+Create a professional job post for a Python developer.,CREATE_JOB
+Create a professional job post for a marketing executive.,CREATE_JOB
+Create a professional job post for a cybersecurity analyst.,CREATE_JOB
+Create a professional job post for a sales associate.,CREATE_JOB
+Draft the details for our new data analyst vacancy.,CREATE_JOB
+Draft the details for our new HR assistant vacancy.,CREATE_JOB
+Draft the details for our new customer support officer vacancy.,CREATE_JOB
+Draft the details for our new network technician vacancy.,CREATE_JOB
+Draft the details for our new content creator vacancy.,CREATE_JOB
+Draft the details for our new Python developer vacancy.,CREATE_JOB
+Draft the details for our new marketing executive vacancy.,CREATE_JOB
+Draft the details for our new cybersecurity analyst vacancy.,CREATE_JOB
+Draft the details for our new sales associate vacancy.,CREATE_JOB
+Draft the details for our new UI designer vacancy.,CREATE_JOB
+Write a recruitment description to hire a HR assistant.,CREATE_JOB
+Write a recruitment description to hire a customer support officer.,CREATE_JOB
+Write a recruitment description to hire a network technician.,CREATE_JOB
+Write a recruitment description to hire a content creator.,CREATE_JOB
+Write a recruitment description to hire a Python developer.,CREATE_JOB
+Write a recruitment description to hire a marketing executive.,CREATE_JOB
+Write a recruitment description to hire a cybersecurity analyst.,CREATE_JOB
+Write a recruitment description to hire a sales associate.,CREATE_JOB
+Write a recruitment description to hire a UI designer.,CREATE_JOB
+Write a recruitment description to hire a data analyst.,CREATE_JOB
+Prepare a job advertisement mentioning a customer support officer.,CREATE_JOB
+Prepare a job advertisement mentioning a network technician.,CREATE_JOB
+Prepare a job advertisement mentioning a content creator.,CREATE_JOB
+Prepare a job advertisement mentioning a Python developer.,CREATE_JOB
+Prepare a job advertisement mentioning a marketing executive.,CREATE_JOB
+Prepare a job advertisement mentioning a cybersecurity analyst.,CREATE_JOB
+Prepare a job advertisement mentioning a sales associate.,CREATE_JOB
+Prepare a job advertisement mentioning a UI designer.,CREATE_JOB
+Prepare a job advertisement mentioning a data analyst.,CREATE_JOB
+Prepare a job advertisement mentioning a HR assistant.,CREATE_JOB
+Create an opening notice for the network technician position.,CREATE_JOB
+Create an opening notice for the content creator position.,CREATE_JOB
+Create an opening notice for the Python developer position.,CREATE_JOB
+Create an opening notice for the marketing executive position.,CREATE_JOB
+Create an opening notice for the cybersecurity analyst position.,CREATE_JOB
+Create an opening notice for the sales associate position.,CREATE_JOB
+Create an opening notice for the UI designer position.,CREATE_JOB
+Create an opening notice for the data analyst position.,CREATE_JOB
+Create an opening notice for the HR assistant position.,CREATE_JOB
+Create an opening notice for the customer support officer position.,CREATE_JOB
+Help me publish a new vacancy description for a content creator.,CREATE_JOB
+Help me publish a new vacancy description for a Python developer.,CREATE_JOB
+Help me publish a new vacancy description for a marketing executive.,CREATE_JOB
+Help me publish a new vacancy description for a cybersecurity analyst.,CREATE_JOB
+Help me publish a new vacancy description for a sales associate.,CREATE_JOB
+Help me publish a new vacancy description for a UI designer.,CREATE_JOB
+Help me publish a new vacancy description for a data analyst.,CREATE_JOB
+Help me publish a new vacancy description for a HR assistant.,CREATE_JOB
+Help me publish a new vacancy description for a customer support officer.,CREATE_JOB
+Help me publish a new vacancy description for a network technician.,CREATE_JOB
+What's the weather forecast for Kathmandu?,UNKNOWN
+What's the weather forecast for Tokyo?,UNKNOWN
+What's the weather forecast for London?,UNKNOWN
+What's the weather forecast for Pokhara?,UNKNOWN
+What's the weather forecast for Singapore?,UNKNOWN
+What's the weather forecast for Berlin?,UNKNOWN
+What's the weather forecast for Sydney?,UNKNOWN
+What's the weather forecast for Paris?,UNKNOWN
+What's the weather forecast for Bangkok?,UNKNOWN
+What's the weather forecast for Toronto?,UNKNOWN
+Explain how ancient history works.,UNKNOWN
+Explain how photography works.,UNKNOWN
+Explain how climate science works.,UNKNOWN
+Explain how classical music works.,UNKNOWN
+Explain how space exploration works.,UNKNOWN
+Explain how gardening works.,UNKNOWN
+Explain how cooking techniques works.,UNKNOWN
+Explain how the solar system works.,UNKNOWN
+Explain how black holes works.,UNKNOWN
+Explain how machine learning theory works.,UNKNOWN
+Write a poem about climate science.,UNKNOWN
+Write a poem about classical music.,UNKNOWN
+Write a poem about space exploration.,UNKNOWN
+Write a poem about gardening.,UNKNOWN
+Write a poem about cooking techniques.,UNKNOWN
+Write a poem about the solar system.,UNKNOWN
+Write a poem about black holes.,UNKNOWN
+Write a poem about machine learning theory.,UNKNOWN
+Write a poem about ancient history.,UNKNOWN
+Write a poem about photography.,UNKNOWN
+Give me a recipe for space exploration.,UNKNOWN
+Give me a recipe for gardening.,UNKNOWN
+Give me a recipe for cooking techniques.,UNKNOWN
+Give me a recipe for the solar system.,UNKNOWN
+Give me a recipe for black holes.,UNKNOWN
+Give me a recipe for machine learning theory.,UNKNOWN
+Give me a recipe for ancient history.,UNKNOWN
+Give me a recipe for photography.,UNKNOWN
+Give me a recipe for climate science.,UNKNOWN
+Give me a recipe for classical music.,UNKNOWN
+Translate this sentence into Japanese.,UNKNOWN
+Translate this sentence into Spanish.,UNKNOWN
+Translate this sentence into German.,UNKNOWN
+Translate this sentence into Hindi.,UNKNOWN
+Translate this sentence into Korean.,UNKNOWN
+Translate this sentence into Arabic.,UNKNOWN
+Translate this sentence into Italian.,UNKNOWN
+Translate this sentence into Chinese.,UNKNOWN
+Translate this sentence into Nepali.,UNKNOWN
+Translate this sentence into French.,UNKNOWN
+Help me solve this math problem about black holes.,UNKNOWN
+Help me solve this math problem about machine learning theory.,UNKNOWN
+Help me solve this math problem about ancient history.,UNKNOWN
+Help me solve this math problem about photography.,UNKNOWN
+Help me solve this math problem about climate science.,UNKNOWN
+Help me solve this math problem about classical music.,UNKNOWN
+Help me solve this math problem about space exploration.,UNKNOWN
+Help me solve this math problem about gardening.,UNKNOWN
+Help me solve this math problem about cooking techniques.,UNKNOWN
+Help me solve this math problem about the solar system.,UNKNOWN
+Recommend a movie about ancient history.,UNKNOWN
+Recommend a movie about photography.,UNKNOWN
+Recommend a movie about climate science.,UNKNOWN
+Recommend a movie about classical music.,UNKNOWN
+Recommend a movie about space exploration.,UNKNOWN
+Recommend a movie about gardening.,UNKNOWN
+Recommend a movie about cooking techniques.,UNKNOWN
+Recommend a movie about the solar system.,UNKNOWN
+Recommend a movie about black holes.,UNKNOWN
+Recommend a movie about machine learning theory.,UNKNOWN
+Plan a holiday in Paris.,UNKNOWN
+Plan a holiday in Bangkok.,UNKNOWN
+Plan a holiday in Toronto.,UNKNOWN
+Plan a holiday in Kathmandu.,UNKNOWN
+Plan a holiday in Tokyo.,UNKNOWN
+Plan a holiday in London.,UNKNOWN
+Plan a holiday in Pokhara.,UNKNOWN
+Plan a holiday in Singapore.,UNKNOWN
+Plan a holiday in Berlin.,UNKNOWN
+Plan a holiday in Sydney.,UNKNOWN
+Tell me a fun fact about space exploration.,UNKNOWN
+Tell me a fun fact about gardening.,UNKNOWN
+Tell me a fun fact about cooking techniques.,UNKNOWN
+Tell me a fun fact about the solar system.,UNKNOWN
+Tell me a fun fact about black holes.,UNKNOWN
+Tell me a fun fact about machine learning theory.,UNKNOWN
+Tell me a fun fact about ancient history.,UNKNOWN
+Tell me a fun fact about photography.,UNKNOWN
+Tell me a fun fact about climate science.,UNKNOWN
+Tell me a fun fact about classical music.,UNKNOWN
+Write a short story featuring cooking techniques.,UNKNOWN
+Write a short story featuring the solar system.,UNKNOWN
+Write a short story featuring black holes.,UNKNOWN
+Write a short story featuring machine learning theory.,UNKNOWN
+Write a short story featuring ancient history.,UNKNOWN
+Write a short story featuring photography.,UNKNOWN
+Write a short story featuring climate science.,UNKNOWN
+Write a short story featuring classical music.,UNKNOWN
+Write a short story featuring space exploration.,UNKNOWN
+Write a short story featuring gardening.,UNKNOWN
+How do I learn black holes as a beginner?,UNKNOWN
+How do I learn machine learning theory as a beginner?,UNKNOWN
+How do I learn ancient history as a beginner?,UNKNOWN
+How do I learn photography as a beginner?,UNKNOWN
+How do I learn climate science as a beginner?,UNKNOWN
+How do I learn classical music as a beginner?,UNKNOWN
+How do I learn space exploration as a beginner?,UNKNOWN
+How do I learn gardening as a beginner?,UNKNOWN
+How do I learn cooking techniques as a beginner?,UNKNOWN
+How do I learn the solar system as a beginner?,UNKNOWN
+Find a song related to ancient history.,UNKNOWN
+Find a song related to photography.,UNKNOWN
+Find a song related to climate science.,UNKNOWN
+Find a song related to classical music.,UNKNOWN
+Find a song related to space exploration.,UNKNOWN
+Find a song related to gardening.,UNKNOWN
+Find a song related to cooking techniques.,UNKNOWN
+Find a song related to the solar system.,UNKNOWN
+Find a song related to black holes.,UNKNOWN
+Find a song related to machine learning theory.,UNKNOWN
+What's the time in London?,UNKNOWN
+What's the time in Pokhara?,UNKNOWN
+What's the time in Singapore?,UNKNOWN
+What's the time in Berlin?,UNKNOWN
+What's the time in Sydney?,UNKNOWN
+What's the time in Paris?,UNKNOWN
+What's the time in Bangkok?,UNKNOWN
+What's the time in Toronto?,UNKNOWN
+What's the time in Kathmandu?,UNKNOWN
+What's the time in Tokyo?,UNKNOWN
+Help me choose a laptop for space exploration.,UNKNOWN
+Help me choose a laptop for gardening.,UNKNOWN
+Help me choose a laptop for cooking techniques.,UNKNOWN
+Help me choose a laptop for the solar system.,UNKNOWN
+Help me choose a laptop for black holes.,UNKNOWN
+Help me choose a laptop for machine learning theory.,UNKNOWN
+Help me choose a laptop for ancient history.,UNKNOWN
+Help me choose a laptop for photography.,UNKNOWN
+Help me choose a laptop for climate science.,UNKNOWN
+Help me choose a laptop for classical music.,UNKNOWN
+Explain the history of Singapore.,UNKNOWN
+Explain the history of Berlin.,UNKNOWN
+Explain the history of Sydney.,UNKNOWN
+Explain the history of Paris.,UNKNOWN
+Explain the history of Bangkok.,UNKNOWN
+Explain the history of Toronto.,UNKNOWN
+Explain the history of Kathmandu.,UNKNOWN
+Explain the history of Tokyo.,UNKNOWN
+Explain the history of London.,UNKNOWN
+Explain the history of Pokhara.,UNKNOWN
+Give me tips for improving my black holes.,UNKNOWN
+Give me tips for improving my machine learning theory.,UNKNOWN
+Give me tips for improving my ancient history.,UNKNOWN
+Give me tips for improving my photography.,UNKNOWN
+Give me tips for improving my climate science.,UNKNOWN
+Give me tips for improving my classical music.,UNKNOWN
+Give me tips for improving my space exploration.,UNKNOWN
+Give me tips for improving my gardening.,UNKNOWN
+Give me tips for improving my cooking techniques.,UNKNOWN
+Give me tips for improving my the solar system.,UNKNOWN
+Create a personal workout plan for ancient history.,UNKNOWN
+Create a personal workout plan for photography.,UNKNOWN
+Create a personal workout plan for climate science.,UNKNOWN
+Create a personal workout plan for classical music.,UNKNOWN
+Create a personal workout plan for space exploration.,UNKNOWN
+Create a personal workout plan for gardening.,UNKNOWN
+Create a personal workout plan for cooking techniques.,UNKNOWN
+Create a personal workout plan for the solar system.,UNKNOWN
+Create a personal workout plan for black holes.,UNKNOWN
+Create a personal workout plan for machine learning theory.,UNKNOWN
+What's a good book about climate science?,UNKNOWN
+What's a good book about classical music?,UNKNOWN
+What's a good book about space exploration?,UNKNOWN
+What's a good book about gardening?,UNKNOWN
+What's a good book about cooking techniques?,UNKNOWN
+What's a good book about the solar system?,UNKNOWN
+What's a good book about black holes?,UNKNOWN
+What's a good book about machine learning theory?,UNKNOWN
+What's a good book about ancient history?,UNKNOWN
+What's a good book about photography?,UNKNOWN
+Help me debug this unrelated space exploration code question.,UNKNOWN
+Help me debug this unrelated gardening code question.,UNKNOWN
+Help me debug this unrelated cooking techniques code question.,UNKNOWN
+Help me debug this unrelated the solar system code question.,UNKNOWN
+Help me debug this unrelated black holes code question.,UNKNOWN
+Help me debug this unrelated machine learning theory code question.,UNKNOWN
+Help me debug this unrelated ancient history code question.,UNKNOWN
+Help me debug this unrelated photography code question.,UNKNOWN
+Help me debug this unrelated climate science code question.,UNKNOWN
+Help me debug this unrelated classical music code question.,UNKNOWN
+Tell me about the latest developments in cooking techniques.,UNKNOWN
+Tell me about the latest developments in the solar system.,UNKNOWN
+Tell me about the latest developments in black holes.,UNKNOWN
+Tell me about the latest developments in machine learning theory.,UNKNOWN
+Tell me about the latest developments in ancient history.,UNKNOWN
+Tell me about the latest developments in photography.,UNKNOWN
+Tell me about the latest developments in climate science.,UNKNOWN
+Tell me about the latest developments in classical music.,UNKNOWN
+Tell me about the latest developments in space exploration.,UNKNOWN
+Tell me about the latest developments in gardening.,UNKNOWN

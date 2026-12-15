@@ -1,0 +1,776 @@
+
+/* =========================================
+   AI BUSINESS OS - AUTHENTICATION DESIGN
+   ========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    background: #ffffff;
+    color: #202938;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    min-height: 100vh;
+}
+
+/* LEFT BRAND PANEL */
+
+.auth-brand-panel {
+    background: #17243a;
+    color: #ffffff;
+    padding: 38px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    background: #5274d9;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.brand-content {
+    width: 100%;
+    max-width: 510px;
+    margin: 55px auto;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #5577dc;
+    margin-bottom: 19px;
+}
+
+.auth-brand-panel .eyebrow {
+    color: #9aafea;
+}
+
+.brand-content h1 {
+    font-size: clamp(34px, 3.5vw, 49px);
+    line-height: 1.15;
+    letter-spacing: -1.7px;
+    font-weight: 700;
+    max-width: 470px;
+    margin-bottom: 20px;
+}
+
+.brand-content h1 span {
+    display: block;
+    color: #9aafea;
+}
+
+.brand-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bac4d4;
+    max-width: 440px;
+    margin-bottom: 38px;
+}
+
+/* PRODUCT PREVIEW */
+
+.product-preview {
+    border: 1px solid #39475d;
+    background: #1d2c43;
+    padding: 23px;
+    width: 100%;
+}
+
+.preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid #39475d;
+}
+
+.preview-label {
+    color: #9baac0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.preview-header h2 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-top: 7px;
+    font-weight: 600;
+}
+
+.preview-indicator {
+    font-size: 10px;
+    color: #b9c9f4;
+    border: 1px solid #536991;
+    padding: 6px 9px;
+    white-space: nowrap;
+}
+
+.workflow-list {
+    padding-top: 7px;
+}
+
+.workflow-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #344258;
+}
+
+.workflow-number {
+    font-size: 12px;
+    color: #91a8e9;
+    font-weight: 700;
+    width: 23px;
+}
+
+.workflow-item div {
+    flex: 1;
+}
+
+.workflow-item strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.workflow-item small {
+    display: block;
+    color: #aeb9ca;
+    font-size: 11px;
+}
+
+.workflow-status {
+    color: #8494aa;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+.preview-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 17px;
+    color: #bac4d4;
+    font-size: 11px;
+}
+
+.preview-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7da58e;
+}
+
+.brand-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #8997ab;
+    font-size: 10px;
+}
+
+/* RIGHT FORM PANEL */
+
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 8%;
+    background: #ffffff;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 410px;
+}
+
+.mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.form-heading {
+    margin-bottom: 34px;
+}
+
+.form-heading .eyebrow {
+    margin-bottom: 13px;
+}
+
+.form-heading h2 {
+    color: #202938;
+    font-size: 29px;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.form-heading > p:last-child {
+    font-size: 13px;
+    color: #788393;
+    line-height: 1.6;
+}
+
+/* FORM FIELDS */
+
+.form-field {
+    margin-bottom: 22px;
+}
+
+.form-field label {
+    display: block;
+    color: #303b4b;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-field input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    border: 1px solid #d9dee6;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #202938;
+    font-size: 13px;
+    padding: 0 14px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.form-field input::placeholder {
+    color: #a0a8b4;
+}
+
+.form-field input:focus {
+    border-color: #5274d9;
+    box-shadow: 0 0 0 2px rgba(82, 116, 217, 0.10);
+}
+
+/* FORM OPTIONS */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 25px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #586273;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 14px;
+    height: 14px;
+    accent-color: #3458bd;
+    cursor: pointer;
+}
+
+.form-options a,
+.signup-prompt a {
+    color: #3458bd;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-options a:hover,
+.signup-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+
+.auth-button {
+    width: 100%;
+    height: 48px;
+    background: #17243a;
+    border: 1px solid #17243a;
+    border-radius: 3px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: background 0.15s ease;
+}
+
+.auth-button:hover {
+    background: #263956;
+}
+
+.auth-button span {
+    font-size: 17px;
+}
+
+/* MESSAGE */
+
+.form-message {
+    min-height: 18px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #b33c3c;
+}
+
+/* SIGNUP LINK */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 27px 0 22px;
+}
+
+.auth-divider span {
+    height: 1px;
+    background: #e8ebf0;
+    flex: 1;
+}
+
+.auth-divider small {
+    color: #929baa;
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.signup-prompt {
+    text-align: center;
+    color: #737e8e;
+    font-size: 12px;
+}
+
+.signup-prompt a {
+    margin-left: 4px;
+}
+
+.form-legal {
+    margin-top: 42px;
+    color: #9aa2ae;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .auth-layout {
+        grid-template-columns: 42% 58%;
+    }
+
+    .auth-brand-panel {
+        padding: 30px 7%;
+    }
+
+    .brand-content h1 {
+        font-size: 35px;
+    }
+
+    .auth-form-panel {
+        padding: 45px 7%;
+    }
+
+    .workflow-status {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .auth-layout {
+        display: block;
+    }
+
+    .auth-brand-panel {
+        display: none;
+    }
+
+    .auth-form-panel {
+        min-height: 100vh;
+        padding: 35px 25px;
+    }
+
+    .auth-form-container {
+        max-width: 430px;
+    }
+
+    .mobile-brand {
+        display: flex;
+    }
+
+    .form-heading h2 {
+        font-size: 26px;
+    }
+
+    .form-legal {
+        margin-top: 32px;
+    }
+}
+
+/* SIGNUP PAGE ADDITIONS */
+
+.field-hint {
+    display: block;
+    color: #929baa;
+    font-size: 10px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+#signupForm .form-field {
+    margin-bottom: 17px;
+}
+
+#signupForm .auth-button {
+    margin-top: 8px;
+}
+
+@media (max-width: 650px) {
+    #signupForm .form-field {
+        margin-bottom: 19px;
+    }
+}
+
+/* =========================================
+   OTP VERIFICATION PAGE
+   ========================================= */
+
+.otp-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #f5f7fa;
+    color: #202938;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.otp-page * {
+    box-sizing: border-box;
+}
+
+.otp-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+.otp-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 34px;
+    color: #202938;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.otp-brand-mark {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    background: #5274d9;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 19px;
+}
+
+.otp-card {
+    width: 100%;
+    max-width: 455px;
+    background: #fff;
+    border: 1px solid #e7eaf0;
+    padding: 43px 44px 35px;
+    box-shadow: 0 12px 40px rgba(30, 45, 70, 0.055);
+}
+
+.otp-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 27px;
+    background: #edf2ff;
+    border-radius: 50%;
+    color: #4164c5;
+    font-size: 25px;
+}
+
+.otp-eyebrow {
+    color: #5274d9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.otp-card h1 {
+    color: #202938;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    margin: 0 0 12px;
+}
+
+.otp-description {
+    color: #788393;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 22px;
+}
+
+.otp-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    margin-bottom: 27px;
+    background: #f7f8fb;
+    border: 1px solid #e9edf3;
+    color: #39465a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.otp-email-icon {
+    color: #5274d9;
+    font-size: 15px;
+}
+
+.otp-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #303b4b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.otp-input-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.otp-digit {
+    width: 48px;
+    height: 55px;
+    min-width: 0;
+    border: 1px solid #d9dee6;
+    border-radius: 4px;
+    background: #fff;
+    color: #202938;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.15s ease,
+                box-shadow 0.15s ease;
+}
+
+.otp-digit:focus {
+    border-color: #5274d9;
+    box-shadow: 0 0 0 3px rgba(82, 116, 217, 0.11);
+}
+
+.otp-verify-button {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #17243a;
+    border-radius: 3px;
+    background: #17243a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.otp-verify-button:hover {
+    background: #263956;
+}
+
+.otp-verify-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.otp-verify-button span {
+    font-size: 18px;
+}
+
+.otp-card .form-message {
+    text-align: center;
+    min-height: 18px;
+    margin: 12px 0 0;
+}
+
+.otp-divider {
+    height: 1px;
+    background: #e9edf2;
+    margin: 24px 0 20px;
+}
+
+.otp-resend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.otp-resend p {
+    margin: 0;
+    color: #788393;
+}
+
+.otp-resend button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #3458bd;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.otp-resend button:hover {
+    text-decoration: underline;
+}
+
+.otp-resend button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.otp-expiry {
+    margin: 22px 0 0;
+    text-align: center;
+    color: #9aa2ae;
+    font-size: 10px;
+}
+
+.otp-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    max-width: 455px;
+    margin-top: 25px;
+    color: #929baa;
+    font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .otp-layout {
+        padding: 25px 16px;
+    }
+
+    .otp-card {
+        padding: 32px 22px 28px;
+    }
+
+    .otp-card h1 {
+        font-size: 25px;
+    }
+
+    .otp-input-group {
+        gap: 6px;
+    }
+
+    .otp-digit {
+        height: 49px;
+        font-size: 19px;
+    }
+
+    .otp-footer {
+        font-size: 9px;
+    }
+}
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.otp-digit {
+    width: 42px;
+    height: 48px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    outline: none;
+}
+
+.otp-digit:focus {
+    border-color: #5274d9;
+    box-shadow: 0 0 0 2px rgba(82, 116, 217, 0.12);
+}
+
+[hidden] {
+    display: none !important;
+}

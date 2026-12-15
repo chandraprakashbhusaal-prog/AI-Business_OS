@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | AI Business OS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-layout">
+
+        <!-- Left: Product identity and preview -->
+        <section class="auth-brand-panel">
+
+            <a href="/" class="brand-lockup">
+                <span class="brand-mark">B</span>
+                <span class="brand-name">AI Business OS</span>
+            </a>
+
+            <div class="brand-content">
+
+                <p class="eyebrow">BUSINESS MANAGEMENT PLATFORM</p>
+
+                <h1>
+                    Your business presence.
+                    <span>Under one roof.</span>
+                </h1>
+
+                <p class="brand-description">
+                    Plan content, manage social channels and work with
+                    your AI business assistant from one organised workspace.
+                </p>
+
+                <div class="product-preview">
+
+                    <div class="preview-header">
+                        <div>
+                            <span class="preview-label">WORKSPACE PREVIEW</span>
+                            <h2>Content workflow</h2>
+                        </div>
+                        <span class="preview-indicator">AI assisted</span>
+                    </div>
+
+                    <div class="workflow-list">
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">01</span>
+                            <div>
+                                <strong>Plan</strong>
+                                <small>Choose a campaign or topic</small>
+                            </div>
+                            <span class="workflow-status">STEP 1</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">02</span>
+                            <div>
+                                <strong>Create</strong>
+                                <small>Generate content with AI</small>
+                            </div>
+                            <span class="workflow-status">STEP 2</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">03</span>
+                            <div>
+                                <strong>Review</strong>
+                                <small>Edit and approve your content</small>
+                            </div>
+                            <span class="workflow-status">STEP 3</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">04</span>
+                            <div>
+                                <strong>Publish</strong>
+                                <small>Manage your connected channels</small>
+                            </div>
+                            <span class="workflow-status">STEP 4</span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-footer">
+                        <span class="preview-dot"></span>
+                        One workspace. Connected workflows.
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span>AI-powered business management</span>
+                <span>© 2026 AI Business OS</span>
+            </div>
+
+        </section>
+
+
+        <!-- Right: Login form -->
+        <section class="auth-form-panel">
+
+            <div class="auth-form-container">
+
+                <div class="mobile-brand">
+                    <span class="brand-mark">B</span>
+                    <span class="brand-name">AI Business OS</span>
+                </div>
+
+                <div class="form-heading">
+                    <p class="eyebrow">WELCOME BACK</p>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your details to access your workspace.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="form-field">
+                        <label for="loginEmail">Email address</label>
+                        <input type="email" id="loginEmail" name="email" placeholder="name@company.com"
+                            autocomplete="email" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-option" for="rememberMe">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="forgot-password.html" id="forgotPassword">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign in
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span></span>
+                    <small>NEW TO AI BUSINESS OS?</small>
+                    <span></span>
+                </div>
+
+                <p class="signup-prompt">
+                    Don't have an account?
+                    <a href="signup.html">Create an account</a>
+                </p>
+
+                <p class="form-legal">
+                    By continuing, you agree to use this workspace
+                    in accordance with its terms and policies.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/csrf.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

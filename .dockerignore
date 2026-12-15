@@ -1,0 +1,15 @@
+.git
+.venv
+**/.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+*.backup
+*.env
+backend/.env
+backend/uploads
+*.dump
+AI_ML_LAB/notebooks
+AI_ML_LAB/datasets/processed
+AI_ML_LAB/generation
+AI_ML_LAB/tests

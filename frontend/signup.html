@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | AI Business OS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-layout">
+
+        <!-- LEFT BRAND PANEL -->
+        <section class="auth-brand-panel">
+
+            <a href="/" class="brand-lockup">
+                <span class="brand-mark">B</span>
+                <span class="brand-name">AI Business OS</span>
+            </a>
+
+            <div class="brand-content">
+
+                <p class="eyebrow">GET STARTED</p>
+
+                <h1>
+                    Build a smarter way to
+                    <span>manage your business.</span>
+                </h1>
+
+                <p class="brand-description">
+                    Bring your social media operations, AI content
+                    creation and business workflows into one workspace.
+                </p>
+
+                <div class="product-preview">
+
+                    <div class="preview-header">
+                        <div>
+                            <span class="preview-label">YOUR BUSINESS WORKSPACE</span>
+                            <h2>Everything in one place</h2>
+                        </div>
+
+                        <span class="preview-indicator">AI powered</span>
+                    </div>
+
+                    <div class="workflow-list">
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">01</span>
+                            <div>
+                                <strong>AI Assistant</strong>
+                                <small>Give instructions using natural language</small>
+                            </div>
+                            <span class="workflow-status">AI</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">02</span>
+                            <div>
+                                <strong>Content Management</strong>
+                                <small>Create and organise social content</small>
+                            </div>
+                            <span class="workflow-status">CMS</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">03</span>
+                            <div>
+                                <strong>Social Media</strong>
+                                <small>Manage connected social channels</small>
+                            </div>
+                            <span class="workflow-status">SOCIAL</span>
+                        </div>
+
+                        <div class="workflow-item">
+                            <span class="workflow-number">04</span>
+                            <div>
+                                <strong>Business Insights</strong>
+                                <small>Understand performance and growth</small>
+                            </div>
+                            <span class="workflow-status">DATA</span>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-footer">
+                        <span class="preview-dot"></span>
+                        Designed for modern business workflows
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span>AI-powered business management</span>
+                <span>© 2026 AI Business OS</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIGNUP PANEL -->
+        <section class="auth-form-panel">
+
+            <div class="auth-form-container">
+
+                <div class="mobile-brand">
+                    <span class="brand-mark">B</span>
+                    <span class="brand-name">AI Business OS</span>
+                </div>
+
+                <div class="form-heading">
+
+                    <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+
+                    <h2>Get started with AI Business OS</h2>
+
+                    <p>
+                        Register your company to request access to your
+                        business workspace.
+                    </p>
+
+                </div>
+
+
+                <form id="signupForm">
+
+                    <div class="form-field">
+                        <label for="companyName">Company name</label>
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            name="company_name"
+                            placeholder="Enter your company name"
+                            autocomplete="organization"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="signupEmail">Business email address</label>
+
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            name="email"
+                            placeholder="name@company.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="signupPassword">Password</label>
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <small class="field-hint">
+                            Use at least 8 characters.
+                        </small>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="confirmPassword">Confirm password</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirm_password"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+
+                    <button type="submit" class="auth-button">
+                        Create account
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+
+                    <p
+                        id="signupMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <div class="auth-divider">
+                    <span></span>
+                    <small>ALREADY HAVE AN ACCOUNT?</small>
+                    <span></span>
+                </div>
+
+
+                <p class="signup-prompt">
+                    Already registered?
+                    <a href="login.html">Sign in</a>
+                </p>
+
+
+                <p class="form-legal">
+                    Your company registration will be reviewed by
+                    the platform administrator before workspace access
+                    is granted.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/csrf.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
