@@ -18,3 +18,6 @@ Tracks active bugs, limitations, and environment constraints discovered during a
 12. **Local LSTM generator asset:** `AI_ML_LAB/generation/data/generation_data.csv` contains only a header, so the LSTM checkpoint cannot be retrained from it. Production generation uses the local Qwen server via `backend/local_ai_engine.py`.
 13. **Intent model evaluation:** `evaluation_v2.json` reports 100% on a curated near-template dataset with low mean confidence. This is not a general accuracy claim. Low-margin/OOV input maps to `UNKNOWN`; collect real paraphrases and rerun evaluation.
 14. **Background removal:** The optional rembg service is not running; the UI shows a graceful failure and keeps the original image.
+
+15. **Accounting browser workflow:** Simple transaction APIs and migration `008` are implemented and unit-tested. Authenticated browser entry/submission was not completed in this pass because no live employee/CEO password was available.
+16. **Live provider verification:** Facebook, Instagram, TikTok, and Gmail remain externally blocked without live credentials, approval, testers, redirect configuration, and real account permissions.

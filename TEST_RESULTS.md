@@ -82,3 +82,14 @@ Updated: 2026-12-15.
 - 77/77 full-suite tests passed.
 - Python compilation, JavaScript syntax, HTML parsing, PostgreSQL readiness, `/healthz`, `/`, and `/login` passed.
 - The existing application process on port 5000 was preserved; no unnecessary restart or process termination was performed.
+
+## Accounting and employee repair — 2026-12-16
+
+- Fixed the Accounting async button `event.currentTarget` null error.
+- Added migration `008_accounting_transactions.sql` and verified it in PostgreSQL `schema_migrations`.
+- Added and focused-tested simple transaction classification and persistence routes.
+- Added employee Office Chat and Leave Requests navigation.
+- Added employee leave-cancellation route and UI.
+- Changed direct employee publishing to the default for publish-authorized employees.
+- 80/80 tests passed.
+- Python, JavaScript, HTML, PostgreSQL, and live `/healthz` checks passed.

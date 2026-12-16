@@ -270,6 +270,52 @@
 - No process was killed; the existing server was preserved.
 - A final shared-system checkpoint is pending Git commit.
 
+## Phase 19: Accounting, Employee Navigation, and Leave Repair
+
+### Completed tasks
+- Fixed async accounting button handlers that reused `event.currentTarget` after `await`.
+- Added migration `008_accounting_transactions.sql` with a tenant-scoped transaction table and a Bank account seed.
+- Added registered Accounting APIs for simple transaction classification, creation, history, and deletion.
+- Added simple Money In, Money Out, and Transfer controls to the Accounting page.
+- Added deterministic category suggestions for sales, rent, equipment, loans, owner capital, and operating expenses.
+- Kept official P&L totals calculated from PostgreSQL journal records.
+- Added Office Chat and Leave Requests links to employee navigation.
+- Added employee leave-cancellation API and UI.
+- Changed employee publishing defaults to direct publishing without approval; approval can be explicitly re-enabled by the tenant administrator.
+- Created a PostgreSQL custom-format backup before migration `008`.
+
+### Files modified
+- `backend/app.py`
+- `frontend/index.html`
+- `frontend/js/dashboard.js`
+- `frontend/css/dashboard.css`
+- `database/migrations/007_employee_content_permissions.sql`
+- `database/migrations/008_accounting_transactions.sql`
+- `tests/test_accounting.py`
+- `tests/test_leave_workflow.py`
+- `DEVELOPMENT_PROGRESS.md`
+- `TEST_RESULTS.md`
+- `KNOWN_ISSUES.md`
+- `DATABASE_ARCHITECTURE.md`
+
+### Tests passed
+- Full suite: 80/80 tests passed.
+- Focused Accounting suite: 7/7 tests passed.
+- JavaScript syntax check passed.
+- Python compilation passed.
+- HTML parsing passed.
+- Migration `008` verified in `schema_migrations`.
+- PostgreSQL readiness passed.
+- Live `/healthz` returned status `ok`, database `ok`, and intent model `loaded`.
+- The live Accounting transaction routes return authentication/CSRF responses rather than route-not-found responses.
+
+### Tests failed
+- Initial Accounting tests failed twice because the transaction routes were accidentally nested and not registered. The root cause was fixed and both routes are now top-level Flask routes.
+
+### External blockers
+- Live Instagram, Facebook, TikTok, and Gmail publishing/OAuth remain dependent on provider credentials and external app configuration.
+- Instagram must be verified against the real connected account, redirect URI, publish scope, media accessibility, and container status.
+
 ## Phase 17: Content Studio and Shared UI Continuation
 
 ### Completed task

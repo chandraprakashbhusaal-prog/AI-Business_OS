@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS employee_content_permissions (
     can_create_content BOOLEAN NOT NULL DEFAULT TRUE,
     can_edit_drafts BOOLEAN NOT NULL DEFAULT TRUE,
     can_publish BOOLEAN NOT NULL DEFAULT TRUE,
-    require_approval BOOLEAN NOT NULL DEFAULT TRUE,
+    require_approval BOOLEAN NOT NULL DEFAULT FALSE,
     can_approve_content BOOLEAN NOT NULL DEFAULT FALSE,
     assigned_social_accounts JSONB NOT NULL DEFAULT '[]'::jsonb,
     updated_by BIGINT REFERENCES users(id) ON DELETE SET NULL,
@@ -20,7 +20,7 @@ INSERT INTO employee_content_permissions (
     employee_id, tenant_id, can_create_content, can_edit_drafts,
     can_publish, require_approval, can_approve_content, assigned_social_accounts
 )
-SELECT e.id, e.tenant_id, TRUE, TRUE, TRUE, TRUE,
+SELECT e.id, e.tenant_id, TRUE, TRUE, TRUE, FALSE,
        (e.position ILIKE '%manager%'),
        '[]'::jsonb
 FROM employees e

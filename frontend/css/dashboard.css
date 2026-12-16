@@ -2072,6 +2072,24 @@ input, select, textarea {
     background: linear-gradient(135deg, #f8faff, #fff);
 }
 
+#page-accounting.accounting-page .accounting-transaction-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+#page-accounting.accounting-page .accounting-transaction-form label {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+}
+#page-accounting.accounting-page .accounting-transaction-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
 @media (max-width: 980px) {
     #page-accounting.accounting-page #accountingReportForm {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2085,6 +2103,7 @@ input, select, textarea {
 
 @media (max-width: 640px) {
     #page-accounting.accounting-page .app-form,
+    #page-accounting.accounting-page .accounting-transaction-form,
     #page-accounting.accounting-page #accountingEntryForm,
     #page-accounting.accounting-page #accountingReportForm {
         grid-template-columns: 1fr;
@@ -2102,6 +2121,12 @@ input, select, textarea {
     #page-accounting.accounting-page .accounting-entry-line select,
     #page-accounting.accounting-page .accounting-entry-line button {
         grid-column: auto;
+    }
+    #page-accounting.accounting-page .accounting-transaction-actions {
+        flex-direction: column;
+    }
+    #page-accounting.accounting-page .accounting-transaction-actions button {
+        width: 100%;
     }
 }
 

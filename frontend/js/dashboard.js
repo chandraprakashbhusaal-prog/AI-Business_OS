@@ -2193,6 +2193,27 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
                     card.appendChild(buttons);
                 }
+                if (currentRole === "employee" &&
+                    requestItem.employee_user_id === currentUser?.id &&
+                    requestItem.status === "pending") {
+                    const cancelButton = document.createElement("button");
+                    cancelButton.type = "button";
+                    cancelButton.className = "secondary-btn";
+                    cancelButton.textContent = "Cancel request";
+                    cancelButton.addEventListener("click", async () => {
+                        if (!(await confirmAction("Cancel this pending leave request?"))) return;
+                        try {
+                            await getJSON(`/api/leave/requests/${requestItem.id}/cancel`, {
+                                method: "POST",
+                            });
+                            setText("leaveRequestStatus", "Leave request cancelled.");
+                            await loadLeaveRequests();
+                        } catch (error) {
+                            setText("leaveRequestStatus", error.message);
+                        }
+                    });
+                    card.appendChild(cancelButton);
+                }
                 list.appendChild(card);
             });
         } catch (error) {
@@ -2440,21 +2461,145 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    async function loadAccountingTransactions() {
+        const table = getElement("accountingTransactionsTable");
+        if (!table) return;
+        table.innerHTML = '<tr><td colspan="6">Loading transactions…</td></tr>';
+        try {
+            const data = await getJSON("/api/accounting/transactions");
+            table.replaceChildren();
+            if (!data.transactions?.length) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 6;
+                cell.textContent = "No transactions yet.";
+                row.appendChild(cell);
+                table.appendChild(row);
+                return;
+            }
+            data.transactions.forEach(transaction => {
+                const row = document.createElement("tr");
+                const values = [
+                    transaction.entry_date,
+                    transaction.direction === "money_in" ? "Money In"
+                        : transaction.direction === "money_out" ? "Money Out" : "Transfer",
+                    transaction.description,
+                    transaction.amount,
+                    transaction.category_code || "—",
+                ];
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+                const actionCell = document.createElement("td");
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "secondary-btn";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", async () => {
+                    if (!(await confirmAction("Delete this transaction and its journal entry?"))) return;
+                    try {
+                        await getJSON(`/api/accounting/transactions/${transaction.id}`, { method: "DELETE" });
+                        setText("accountingTransactionMessage", "Transaction deleted.");
+                        await loadAccountingTransactions();
+                        await loadAccountingReport();
+                    } catch (error) {
+                        setText("accountingTransactionMessage", error.message);
+                    }
+                });
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+                table.appendChild(row);
+            });
+        } catch (error) {
+            table.innerHTML = "";
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.textContent = error.message;
+            row.appendChild(cell);
+            table.appendChild(row);
+        }
+    }
+
     async function loadAccounting() {
         const today = localDateInputValue();
         const startDate = `${today.slice(0, 4)}-01-01`;
         if (!getElement("accountingEntryDate").value) setValue("accountingEntryDate", today);
         if (!getElement("accountingReportFrom").value) setValue("accountingReportFrom", startDate);
         if (!getElement("accountingReportTo").value) setValue("accountingReportTo", today);
+        if (!getElement("accountingTransactionDate").value) setValue("accountingTransactionDate", today);
 
         try {
             await loadAccountingAccounts();
             await loadAccountingReport();
+            await loadAccountingTransactions();
         } catch (error) {
             setText("accountingAccountMessage", error.message);
             setText("accountingProfitAndLoss", error.message);
         }
     }
+
+    addListener("suggestAccountingCategory", "click", async () => {
+        const button = getElement("suggestAccountingCategory");
+        button.disabled = true;
+        setText("accountingTransactionSuggestion", "Analyzing description…");
+        try {
+            const data = await getJSON("/api/accounting/transactions/classify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    direction: getElement("accountingTransactionDirection").value,
+                    description: getElement("accountingTransactionDescription").value,
+                    category: getElement("accountingTransactionCategory").value,
+                }),
+            });
+            const suggestion = data.suggestion;
+            setValue("accountingTransactionCategory", suggestion.account_code);
+            setText(
+                "accountingTransactionSuggestion",
+                `${suggestion.account_name}: ${suggestion.explanation} (confidence: ${suggestion.confidence})`
+            );
+        } catch (error) {
+            setText("accountingTransactionSuggestion", error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    getElement("accountingTransactionForm")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = event.currentTarget.querySelector('[type="submit"]');
+        button.disabled = true;
+        setText("accountingTransactionMessage", "Saving transaction…");
+        try {
+            await getJSON("/api/accounting/transactions", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    direction: getElement("accountingTransactionDirection").value,
+                    description: getElement("accountingTransactionDescription").value,
+                    amount: getElement("accountingTransactionAmount").value,
+                    entry_date: getElement("accountingTransactionDate").value,
+                    payment_method: getElement("accountingTransactionPayment").value,
+                    counterparty: getElement("accountingTransactionCounterparty").value,
+                    category_code: getElement("accountingTransactionCategory").value,
+                    notes: getElement("accountingTransactionNotes").value,
+                }),
+            });
+            event.currentTarget.reset();
+            setValue("accountingTransactionDate", localDateInputValue());
+            setText("accountingTransactionSuggestion", "");
+            setText("accountingTransactionMessage", "Transaction saved.");
+            await loadAccountingTransactions();
+            await loadAccountingReport();
+        } catch (error) {
+            setText("accountingTransactionMessage", error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
 
     addListener("accountingAddLine", "click", addAccountingEntryLine);
     getElement("accountingAccountForm")?.addEventListener("submit", async event => {
@@ -2517,7 +2662,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     addListener("sendAccountingDailySummary", "click", async event => {
-        event.currentTarget.disabled = true;
+        const button = event.currentTarget;
+        button.disabled = true;
         setText("accountingReportMessage", "Sending today's summary…");
         try {
             const data = await getJSON("/api/accounting/daily-summary/send-to-ceo", { method: "POST" });
@@ -2525,12 +2671,17 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             setText("accountingReportMessage", error.message);
         } finally {
-            event.currentTarget.disabled = false;
+            button.disabled = false;
         }
     });
     addListener("runAccountingAi", "click", async event => {
-        event.currentTarget.disabled = true;
+        const button = event.currentTarget;
+        button.disabled = true;
         const result = getElement("accountingAiResult");
+        if (!result) {
+            button.disabled = false;
+            return;
+        }
         result.textContent = "Analyzing ledger entries…";
         try {
             const data = await getJSON("/api/accounting/ai-analysis", {
@@ -2549,7 +2700,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             result.textContent = error.message;
         } finally {
-            event.currentTarget.disabled = false;
+            button.disabled = false;
         }
     });
     addListener("accountingReportPreset", "change", event => {

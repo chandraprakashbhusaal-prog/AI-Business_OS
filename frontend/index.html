@@ -267,6 +267,16 @@
                         Assigned Inbox
                     </a>
 
+                    <a href="#" class="nav-link" data-page="office-chat">
+                        <span class="nav-icon">💬</span>
+                        Office Chat
+                    </a>
+
+                    <a href="#" class="nav-link" data-page="leave">
+                        <span class="nav-icon">◷</span>
+                        Leave Requests
+                    </a>
+
                     <a href="#" class="nav-link" data-page="gmail" data-feature="gmail_compose" hidden>
                         <span class="nav-icon">✉</span>
                         Company Email
@@ -2791,6 +2801,71 @@
                             <p id="accountingEntryMessage" class="form-feedback" aria-live="polite"></p>
                         </section>
                     </div>
+
+                    <section class="panel simple-transaction-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Simple Transactions</h3>
+                                <p>Add Money In, Money Out, or a transfer without manual debit and credit entries.</p>
+                            </div>
+                        </div>
+                        <form id="accountingTransactionForm" class="accounting-transaction-form">
+                            <label>Transaction type
+                                <select id="accountingTransactionDirection" required>
+                                    <option value="money_in">Money In</option>
+                                    <option value="money_out">Money Out</option>
+                                    <option value="transfer">Transfer</option>
+                                </select>
+                            </label>
+                            <label>Description
+                                <input id="accountingTransactionDescription" maxlength="500" required placeholder="Customer payment, rent, laptop purchase...">
+                            </label>
+                            <label>Amount
+                                <input id="accountingTransactionAmount" type="number" min="0.01" step="0.01" required>
+                            </label>
+                            <label>Date
+                                <input id="accountingTransactionDate" type="date" required>
+                            </label>
+                            <label>Payment method
+                                <select id="accountingTransactionPayment">
+                                    <option value="">Not specified</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="bank">Bank</option>
+                                    <option value="card">Card</option>
+                                    <option value="mobile_money">Mobile money</option>
+                                    <option value="check">Check</option>
+                                </select>
+                            </label>
+                            <label>Counterparty
+                                <input id="accountingTransactionCounterparty" maxlength="160" placeholder="Customer or vendor">
+                            </label>
+                            <label>Category
+                                <select id="accountingTransactionCategory">
+                                    <option value="">Use AI suggestion</option>
+                                    <option value="4000">Sales revenue</option>
+                                    <option value="6000">Operating expense</option>
+                                    <option value="1500">Equipment asset</option>
+                                    <option value="2000">Loan payable</option>
+                                    <option value="3000">Owner capital</option>
+                                </select>
+                            </label>
+                            <label>Notes
+                                <textarea id="accountingTransactionNotes" rows="3" maxlength="5000"></textarea>
+                            </label>
+                            <div class="accounting-transaction-actions">
+                                <button class="secondary-btn" id="suggestAccountingCategory" type="button">Suggest category</button>
+                                <button class="primary-btn" type="submit">Save transaction</button>
+                            </div>
+                        </form>
+                        <p id="accountingTransactionSuggestion" class="form-feedback" aria-live="polite"></p>
+                        <p id="accountingTransactionMessage" class="form-feedback" aria-live="polite"></p>
+                        <div class="table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Category</th><th>Action</th></tr></thead>
+                                <tbody id="accountingTransactionsTable"><tr><td colspan="6">Loading transactions…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
 
                     <section class="panel">
                         <h3>Profit and Loss</h3>

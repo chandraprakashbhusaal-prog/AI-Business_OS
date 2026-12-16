@@ -28,13 +28,24 @@ class FakeCursor:
             self.inserted_lines.extend(parameters)
 
     def fetchone(self):
-        if "INSERT INTO accounting_journal_entries" in self.last_query:
+        if ("INSERT INTO accounting_journal_entries" in self.last_query
+                or "INSERT INTO accounting_transactions" in self.last_query):
             return (91,)
         return None
 
     def fetchall(self):
         if "SELECT id FROM accounting_accounts" in self.last_query:
             return self.account_ids
+        if "SELECT id, account_code, account_name, account_type" in self.last_query:
+            return [
+                (1, "1000", "Cash", "asset"),
+                (2, "4000", "Sales Revenue", "revenue"),
+                (3, "1010", "Bank", "asset"),
+                (4, "6000", "Operating Expense", "expense"),
+                (5, "1500", "Equipment", "asset"),
+                (6, "2000", "Accounts Payable", "liability"),
+                (7, "3000", "Owner Equity", "equity"),
+            ]
         if "SELECT a.account_code" in self.last_query:
             return self.report_rows
         return []
@@ -167,6 +178,47 @@ class AccountingTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
         self.assertIn("must not be after", response.get_json()["message"])
+
+
+    def test_simple_transaction_classifier_is_deterministic(self):
+        response = self.client.post(
+            "/api/accounting/transactions/classify",
+            json={
+                "direction": "money_out",
+                "description": "Paid office rent",
+                "category": "",
+            },
+            headers={"X-CSRF-Token": "accounting-test"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        suggestion = response.get_json()["suggestion"]
+        self.assertEqual(suggestion["account_code"], "6000")
+        self.assertIn("expense", suggestion["explanation"].lower())
+
+    def test_simple_money_in_transaction_creates_balanced_records(self):
+        response = self.client.post(
+            "/api/accounting/transactions",
+            json={
+                "direction": "money_in",
+                "description": "Customer paid invoice",
+                "amount": "15000.00",
+                "entry_date": "2026-03-10",
+                "payment_method": "bank",
+                "counterparty": "Customer One",
+                "category_code": "4000",
+                "notes": "Invoice payment",
+            },
+            headers={"X-CSRF-Token": "accounting-test"},
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.get_json()["transaction_id"], 91)
+        self.assertTrue(any(
+            "INSERT INTO accounting_transactions" in query
+            for query, _params in self.cursor.queries
+        ))
+        self.assertEqual(len(self.cursor.inserted_lines), 2)
 
 
 if __name__ == "__main__":

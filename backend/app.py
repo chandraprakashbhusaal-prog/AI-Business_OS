@@ -2917,6 +2917,32 @@ def leave_requests():
     } for row in rows]})
 
 
+@app.route("/api/leave/requests/<int:leave_id>/cancel", methods=["POST"])
+def cancel_leave_request(leave_id):
+    user, error = require_active_workspace()
+    if error:
+        return error
+    if user[3] != "employee":
+        return jsonify({"success": False, "message": "Only employees may cancel their own leave requests."}), 403
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                UPDATE leave_requests
+                SET status='cancelled', updated_at=NOW()
+                WHERE id=%s AND tenant_id=%s AND employee_user_id=%s AND status='pending'
+                RETURNING id
+            """, (leave_id, user[5], user[0]))
+            cancelled = cursor.fetchone()
+            if not cancelled:
+                return jsonify({"success": False, "message": "Pending leave request not found."}), 409
+            cursor.execute("""
+                INSERT INTO audit_logs
+                    (tenant_id, actor_user_id, actor_role, action, resource_type, resource_id, description)
+                VALUES (%s, %s, %s, 'leave.request_cancelled', 'leave_request', %s, 'Employee cancelled pending leave request')
+            """, (user[5], user[0], user[3], str(leave_id)))
+    return jsonify({"success": True, "status": "cancelled"})
+
+
 @app.route("/api/leave/requests/<int:leave_id>/decision", methods=["POST"])
 def decide_leave_request(leave_id):
     user, error = require_active_workspace()
@@ -2977,7 +3003,7 @@ def list_employees():
                        COALESCE(p.can_create_content, TRUE) AS can_create_content,
                        COALESCE(p.can_edit_drafts, TRUE) AS can_edit_drafts,
                        COALESCE(p.can_publish, TRUE) AS can_publish,
-                       COALESCE(p.require_approval, TRUE) AS require_approval,
+                       COALESCE(p.require_approval, FALSE) AS require_approval,
                        COALESCE(p.can_approve_content, FALSE) AS can_approve_content,
                        COALESCE(p.assigned_social_accounts, '[]'::jsonb) AS assigned_social_accounts
                 FROM employees e
@@ -3135,7 +3161,7 @@ def create_employee():
                         (employee_id, tenant_id, can_create_content, can_edit_drafts,
                          can_publish, require_approval, can_approve_content,
                          assigned_social_accounts)
-                    VALUES (%s, %s, TRUE, TRUE, TRUE, TRUE, FALSE, '[]'::jsonb)
+                    VALUES (%s, %s, TRUE, TRUE, TRUE, FALSE, FALSE, '[]'::jsonb)
                     ON CONFLICT (employee_id) DO NOTHING
                 """, (employee_id, user[5]))
                 cursor.execute("""
@@ -3336,7 +3362,7 @@ def update_employee_content_permissions(employee_id):
                 "can_create_content": data.get("can_create_content", existing[0] if existing else True),
                 "can_edit_drafts": data.get("can_edit_drafts", existing[1] if existing else True),
                 "can_publish": data.get("can_publish", existing[2] if existing else True),
-                "require_approval": data.get("require_approval", existing[3] if existing else True),
+                "require_approval": data.get("require_approval", existing[3] if existing else False),
                 "can_approve_content": data.get("can_approve_content", existing[4] if existing else False),
             }
             for key, value in merged.items():
@@ -5155,7 +5181,7 @@ def load_employee_content_permission(cursor, tenant_id, user_id):
                COALESCE(p.can_create_content, TRUE),
                COALESCE(p.can_edit_drafts, TRUE),
                COALESCE(p.can_publish, TRUE),
-               COALESCE(p.require_approval, TRUE),
+               COALESCE(p.require_approval, FALSE),
                COALESCE(p.can_approve_content, FALSE),
                COALESCE(p.assigned_social_accounts, '[]'::jsonb)
         FROM employees e
@@ -7778,6 +7804,349 @@ def accounting_accounts():
         "id": row[0], "account_code": row[1], "account_name": row[2],
         "account_type": row[3], "is_active": row[4],
     } for row in rows]})
+
+
+    def classify_simple_transaction(direction, description, category):
+        text = f"{description} {category}".lower()
+        if direction == "transfer":
+            return ("1010", "Bank", "Transfer between accounts", "high")
+        if direction == "money_in":
+            if any(word in text for word in ("loan", "borrow", "liability", "bank loan")):
+                return ("2000", "Accounts Payable", "Recorded as a liability rather than revenue", "high")
+            if any(word in text for word in ("owner", "capital", "investment", "invested")):
+                return ("3000", "Owner Equity", "Recorded as owner capital rather than sales revenue", "high")
+            return ("4000", "Sales Revenue", "Recorded as business income", "medium")
+        if any(word in text for word in ("laptop", "computer", "equipment", "machine", "asset")):
+            return ("1500", "Equipment", "Recorded as an asset purchase", "high")
+        if any(word in text for word in ("rent", "lease")):
+            return ("6000", "Operating Expense", "Rent payment recorded as an operating expense", "high")
+        return ("6000", "Operating Expense", "Recorded as an operating expense", "low")
+
+
+    @app.route("/api/accounting/transactions/classify", methods=["POST"])
+    def accounting_classify_transaction():
+        user, error = require_accounting_admin()
+        if error:
+            return error
+        data = get_request_data()
+        if not isinstance(data, dict):
+            return jsonify({"success": False, "message": "A JSON object is required."}), 400
+        direction = str(data.get("direction") or "").lower()
+        if direction not in {"money_in", "money_out", "transfer"}:
+            return jsonify({"success": False, "message": "Choose Money In, Money Out, or Transfer."}), 400
+        description = str(data.get("description") or "").strip()
+        category = str(data.get("category") or "").strip()
+        code, name, explanation, confidence = classify_simple_transaction(direction, description, category)
+        return jsonify({
+            "success": True,
+            "suggestion": {
+                "account_code": code,
+                "account_name": name,
+                "explanation": explanation,
+                "confidence": confidence,
+            },
+        })
+
+
+    @app.route("/api/accounting/transactions", methods=["GET", "POST"])
+    def accounting_transactions():
+        user, error = require_accounting_admin()
+        if error:
+            return error
+        tenant_id = user[5]
+        if request.method == "POST":
+            data = get_request_data()
+            if not isinstance(data, dict):
+                return jsonify({"success": False, "message": "A JSON object is required."}), 400
+            direction = str(data.get("direction") or "").lower()
+            description = str(data.get("description") or "").strip()
+            payment_method = str(data.get("payment_method") or "").strip()[:40]
+            counterparty = str(data.get("counterparty") or "").strip()[:160]
+            notes = str(data.get("notes") or "").strip()[:5000]
+            category_code = str(data.get("category_code") or "").strip().upper()[:20]
+            try:
+                entry_date = date.fromisoformat(str(data.get("entry_date") or ""))
+                amount = Decimal(str(data.get("amount") or ""))
+                if not amount.is_finite() or amount <= 0 or amount != amount.quantize(Decimal("0.01")):
+                    raise InvalidOperation
+            except (ValueError, InvalidOperation):
+                return jsonify({"success": False, "message": "Enter a valid date and positive amount."}), 400
+            if direction not in {"money_in", "money_out", "transfer"} or not description:
+                return jsonify({"success": False, "message": "Choose a direction and enter a description."}), 400
+
+            with get_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute("""
+                        INSERT INTO accounting_accounts
+                            (tenant_id, account_code, account_name, account_type)
+                        VALUES
+                            (%s, '1010', 'Bank', 'asset'),
+                            (%s, '4000', 'Sales Revenue', 'revenue'),
+                            (%s, '6000', 'Operating Expense', 'expense')
+                        ON CONFLICT (tenant_id, account_code) DO NOTHING
+                    """, (tenant_id, tenant_id, tenant_id))
+                    cursor.execute("""
+                        SELECT id, account_code, account_name, account_type
+                        FROM accounting_accounts
+                        WHERE tenant_id=%s AND is_active=TRUE
+                    """, (tenant_id,))
+                    accounts = {row[1]: {"id": row[0], "name": row[2], "type": row[3]} for row in cursor.fetchall()}
+                    cash = accounts["1000"]
+                    bank = accounts["1010"]
+                    if direction == "money_in":
+                        counter_account_code = category_code if category_code in accounts else "4000"
+                    elif direction == "money_out":
+                        counter_account_code = category_code if category_code in accounts else "6000"
+                    else:
+                        counter_account_code = "1010"
+                    counter_account = accounts.get(counter_account_code)
+                    if not counter_account:
+                        return jsonify({"success": False, "message": "Choose a valid category account."}), 400
+
+                    cursor.execute("""
+                        INSERT INTO accounting_journal_entries
+                            (tenant_id, entry_date, description, created_by)
+                        VALUES (%s, %s, %s, %s)
+                        RETURNING id
+                    """, (tenant_id, entry_date, description, user[0]))
+                    entry_id = cursor.fetchone()[0]
+                    if direction == "money_in":
+                        lines = [(cash["id"], amount, Decimal("0")), (counter_account["id"], Decimal("0"), amount)]
+                    elif direction == "money_out":
+                        lines = [(counter_account["id"], amount, Decimal("0")), (cash["id"], Decimal("0"), amount)]
+                    else:
+                        lines = [(bank["id"], amount, Decimal("0")), (cash["id"], Decimal("0"), amount)]
+                    cursor.executemany("""
+                        INSERT INTO accounting_journal_lines
+                            (tenant_id, journal_entry_id, account_id, debit, credit)
+                        VALUES (%s, %s, %s, %s, %s)
+                    """, [(tenant_id, entry_id, account_id, debit, credit) for account_id, debit, credit in lines])
+                    cursor.execute("""
+                        INSERT INTO accounting_transactions
+                            (tenant_id, journal_entry_id, direction, amount, category_code,
+                             payment_method, counterparty, notes, created_by)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        RETURNING id
+                    """, (tenant_id, entry_id, direction, amount, counter_account_code,
+                          payment_method or None, counterparty or None, notes or None, user[0]))
+                    transaction_id = cursor.fetchone()[0]
+            return jsonify({
+                "success": True,
+                "transaction_id": transaction_id,
+                "classification": classify_simple_transaction(direction, description, notes)[0:3],
+            }), 201
+
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    SELECT t.id, t.direction, t.amount, t.category_code, t.payment_method,
+                           t.counterparty, t.notes, e.entry_date, e.description,
+                           t.created_at
+                    FROM accounting_transactions t
+                    JOIN accounting_journal_entries e
+                      ON e.tenant_id=t.tenant_id AND e.id=t.journal_entry_id
+                    WHERE t.tenant_id=%s
+                    ORDER BY e.entry_date DESC, t.created_at DESC
+                    LIMIT 500
+                """, (tenant_id,))
+                rows = cursor.fetchall()
+        return jsonify({"success": True, "transactions": [{
+            "id": row[0], "direction": row[1], "amount": f"{row[2]:.2f}",
+            "category_code": row[3], "payment_method": row[4], "counterparty": row[5],
+            "notes": row[6], "entry_date": row[7].isoformat(), "description": row[8],
+            "created_at": row[9].isoformat(),
+        } for row in rows]})
+
+
+    @app.route("/api/accounting/transactions/<int:transaction_id>", methods=["DELETE"])
+    def delete_accounting_transaction(transaction_id):
+        user, error = require_accounting_admin()
+        if error:
+            return error
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    DELETE FROM accounting_journal_entries
+                    WHERE tenant_id=%s AND id=(
+                        SELECT journal_entry_id FROM accounting_transactions
+                        WHERE tenant_id=%s AND id=%s
+                    )
+                    RETURNING id
+                """, (user[5], user[5], transaction_id))
+                deleted = cursor.fetchone()
+                if not deleted:
+                    return jsonify({"success": False, "message": "Transaction not found."}), 404
+        return jsonify({"success": True})
+
+
+def classify_simple_transaction(direction, description, category=""):
+    text = f"{description} {category}".lower()
+    if direction == "transfer":
+        return "1010", "Bank", "Transfer between accounts", "high"
+    if direction == "money_in":
+        if any(word in text for word in ("loan", "borrow", "liability", "bank loan")):
+            return "2000", "Accounts Payable", "Recorded as a liability rather than revenue", "high"
+        if any(word in text for word in ("owner", "capital", "investment", "invested")):
+            return "3000", "Owner Equity", "Recorded as owner capital rather than sales revenue", "high"
+        return "4000", "Sales Revenue", "Recorded as business income", "medium"
+    if any(word in text for word in ("laptop", "computer", "equipment", "machine", "asset")):
+        return "1500", "Equipment", "Recorded as an asset purchase", "high"
+    if any(word in text for word in ("rent", "lease")):
+        return "6000", "Operating Expense", "Rent payment recorded as an operating expense", "high"
+    return "6000", "Operating Expense", "Recorded as an operating expense", "low"
+
+
+@app.route("/api/accounting/transactions/classify", methods=["POST"])
+def accounting_classify_transaction():
+    user, error = require_accounting_admin()
+    if error:
+        return error
+    data = get_request_data()
+    if not isinstance(data, dict):
+        return jsonify({"success": False, "message": "A JSON object is required."}), 400
+    direction = str(data.get("direction") or "").lower()
+    if direction not in {"money_in", "money_out", "transfer"}:
+        return jsonify({"success": False, "message": "Choose Money In, Money Out, or Transfer."}), 400
+    code, name, explanation, confidence = classify_simple_transaction(
+        direction,
+        str(data.get("description") or "").strip(),
+        str(data.get("category") or "").strip(),
+    )
+    return jsonify({"success": True, "suggestion": {
+        "account_code": code,
+        "account_name": name,
+        "explanation": explanation,
+        "confidence": confidence,
+    }})
+
+
+@app.route("/api/accounting/transactions", methods=["GET", "POST"])
+def accounting_transactions_route():
+    user, error = require_accounting_admin()
+    if error:
+        return error
+    tenant_id = user[5]
+    if request.method == "POST":
+        data = get_request_data()
+        if not isinstance(data, dict):
+            return jsonify({"success": False, "message": "A JSON object is required."}), 400
+        direction = str(data.get("direction") or "").lower()
+        description = str(data.get("description") or "").strip()
+        category_code = str(data.get("category_code") or "").strip().upper()[:20]
+        payment_method = str(data.get("payment_method") or "").strip()[:40]
+        counterparty = str(data.get("counterparty") or "").strip()[:160]
+        notes = str(data.get("notes") or "").strip()[:5000]
+        try:
+            entry_date = date.fromisoformat(str(data.get("entry_date") or ""))
+            amount = Decimal(str(data.get("amount") or ""))
+            if not amount.is_finite() or amount <= 0 or amount != amount.quantize(Decimal("0.01")):
+                raise InvalidOperation
+        except (ValueError, InvalidOperation):
+            return jsonify({"success": False, "message": "Enter a valid date and positive amount."}), 400
+        if direction not in {"money_in", "money_out", "transfer"} or not description:
+            return jsonify({"success": False, "message": "Choose a direction and enter a description."}), 400
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO accounting_accounts
+                        (tenant_id, account_code, account_name, account_type)
+                    VALUES
+                        (%s, '1010', 'Bank', 'asset'),
+                        (%s, '4000', 'Sales Revenue', 'revenue'),
+                        (%s, '6000', 'Operating Expense', 'expense')
+                    ON CONFLICT (tenant_id, account_code) DO NOTHING
+                """, (tenant_id, tenant_id, tenant_id))
+                cursor.execute("""
+                    SELECT id, account_code, account_name, account_type
+                    FROM accounting_accounts
+                    WHERE tenant_id=%s AND is_active=TRUE
+                """, (tenant_id,))
+                accounts = {row[1]: row[0] for row in cursor.fetchall()}
+                cash_id = accounts.get("1000")
+                bank_id = accounts.get("1010")
+                if cash_id is None:
+                    return jsonify({"success": False, "message": "The Cash account is unavailable."}), 400
+                if direction == "transfer":
+                    counter_account_code = "1010"
+                elif category_code and category_code in accounts:
+                    counter_account_code = category_code
+                else:
+                    counter_account_code = "4000" if direction == "money_in" else "6000"
+                counter_id = accounts.get(counter_account_code)
+                if counter_id is None:
+                    return jsonify({"success": False, "message": "Choose a valid category account."}), 400
+                cursor.execute("""
+                    INSERT INTO accounting_journal_entries
+                        (tenant_id, entry_date, description, created_by)
+                    VALUES (%s, %s, %s, %s)
+                    RETURNING id
+                """, (tenant_id, entry_date, description, user[0]))
+                entry_id = cursor.fetchone()[0]
+                if direction == "money_in":
+                    lines = [(cash_id, amount, Decimal("0")), (counter_id, Decimal("0"), amount)]
+                elif direction == "money_out":
+                    lines = [(counter_id, amount, Decimal("0")), (cash_id, Decimal("0"), amount)]
+                else:
+                    if bank_id is None:
+                        return jsonify({"success": False, "message": "The Bank account is unavailable."}), 400
+                    lines = [(bank_id, amount, Decimal("0")), (cash_id, Decimal("0"), amount)]
+                cursor.executemany("""
+                    INSERT INTO accounting_journal_lines
+                        (tenant_id, journal_entry_id, account_id, debit, credit)
+                    VALUES (%s, %s, %s, %s, %s)
+                """, [(tenant_id, entry_id, account_id, debit, credit) for account_id, debit, credit in lines])
+                cursor.execute("""
+                    INSERT INTO accounting_transactions
+                        (tenant_id, journal_entry_id, direction, amount, category_code,
+                         payment_method, counterparty, notes, created_by)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    RETURNING id
+                """, (tenant_id, entry_id, direction, amount, counter_account_code,
+                      payment_method or None, counterparty or None, notes or None, user[0]))
+                transaction_id = cursor.fetchone()[0]
+        return jsonify({"success": True, "transaction_id": transaction_id,
+                        "classification": classify_simple_transaction(direction, description, notes)[0:3]}), 201
+
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT t.id, t.direction, t.amount, t.category_code, t.payment_method,
+                       t.counterparty, t.notes, e.entry_date, e.description, t.created_at
+                FROM accounting_transactions t
+                JOIN accounting_journal_entries e
+                  ON e.tenant_id=t.tenant_id AND e.id=t.journal_entry_id
+                WHERE t.tenant_id=%s
+                ORDER BY e.entry_date DESC, t.created_at DESC
+                LIMIT 500
+            """, (tenant_id,))
+            rows = cursor.fetchall()
+    return jsonify({"success": True, "transactions": [{
+        "id": row[0], "direction": row[1], "amount": f"{row[2]:.2f}",
+        "category_code": row[3], "payment_method": row[4], "counterparty": row[5],
+        "notes": row[6], "entry_date": row[7].isoformat(), "description": row[8],
+        "created_at": row[9].isoformat(),
+    } for row in rows]})
+
+
+@app.route("/api/accounting/transactions/<int:transaction_id>", methods=["DELETE"])
+def delete_accounting_transaction_route(transaction_id):
+    user, error = require_accounting_admin()
+    if error:
+        return error
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                DELETE FROM accounting_journal_entries
+                WHERE tenant_id=%s AND id=(
+                    SELECT journal_entry_id FROM accounting_transactions
+                    WHERE tenant_id=%s AND id=%s
+                )
+                RETURNING id
+            """, (user[5], user[5], transaction_id))
+            deleted = cursor.fetchone()
+            if not deleted:
+                return jsonify({"success": False, "message": "Transaction not found."}), 404
+    return jsonify({"success": True})
 
 
 @app.route("/api/accounting/journal-entries", methods=["POST"])
