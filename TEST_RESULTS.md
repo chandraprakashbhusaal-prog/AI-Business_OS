@@ -42,3 +42,12 @@ Updated: 2026-12-15.
 - Runtime `/healthz` returned HTTP 200 with `status: ok`, database `ok`, and intent model `loaded`.
 - Runtime `/` and `/login` both returned HTTP 200.
 - Search verification found no LinkedIn references in active `backend/`, `frontend/`, `AI_ML_LAB/datasets/`, or `AI_ML_LAB/notebooks/` content. The remaining migration SQL reference is deliberately a purge command.
+
+## Overview redesign — 2026-12-16
+
+- `frontend/index.html` and `frontend/css/dashboard.css` received a scoped Overview-only redesign.
+- Existing Overview data bindings and API calls were unchanged.
+- 77/77 full-suite tests passed after implementation.
+- JavaScript syntax check passed.
+- Basic HTML parser check passed.
+- Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.

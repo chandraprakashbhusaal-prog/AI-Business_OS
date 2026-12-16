@@ -149,3 +149,34 @@
 
 ### Single next task
 - Redesign the **Overview** dashboard page first as the shared visual-system reference, then verify its desktop/mobile rendering and existing overview API behavior.
+
+## Phase 14: Overview Page Redesign
+
+### Completed task
+- Redesigned the tenant/employee Overview page within the existing application markup.
+- Added a dedicated `overview-page` scope so the redesign does not alter unrelated pages.
+- Improved heading hierarchy, metric-card accents, social-account layout, analytics panel layout, empty-state presentation, and responsive behavior.
+- Preserved existing Overview IDs and JavaScript data bindings; no overview API behavior was changed.
+
+### Files modified
+- `frontend/index.html`
+- `frontend/css/dashboard.css`
+- `DEVELOPMENT_PROGRESS.md`
+
+### Tests passed
+- 77/77 Python tests passed after the redesign.
+- `node --check frontend/js/dashboard.js` passed.
+- Basic HTML parsing passed.
+- Runtime `/healthz` returned HTTP 200 with database `ok` and intent model `loaded`.
+- Runtime `/` returned HTTP 200.
+
+### Tests failed
+- None.
+
+### Current stopping point
+- Overview page redesign is complete and regression-tested.
+- The temporary runtime smoke-test server was stopped after verification.
+- PostgreSQL remains accepting connections.
+
+### Next incremental task
+- Choose exactly one subsequent page, starting with **Accounting** or **Media Studio**, only after the current Overview checkpoint is committed.
