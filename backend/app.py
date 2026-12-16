@@ -92,6 +92,14 @@ from local_ai_engine import (
     generate_email_draft,
     generate_comment_reply,
 )
+from social_publishing import (
+    IntegrationError,
+    ensure_instagram_connection_valid,
+    normalize_scopes,
+    publish_to_facebook,
+    publish_to_instagram,
+    refresh_instagram_long_lived_token,
+)
 
 app = Flask(
     __name__,
@@ -189,7 +197,7 @@ class OAuthCallbackLogRedaction(logging.Filter):
     def filter(self, record):
         message = record.getMessage()
         sanitized = re.sub(
-            r"(/api/integrations/(?:google|meta|instagram|linkedin|tiktok)/callback)\?[^\s\"']+",
+            r"(/api/integrations/(?:google|meta|instagram|tiktok)/callback)\?[^\s\"']+",
             r"\1?[redacted]",
             message,
         )
@@ -234,6 +242,13 @@ def add_security_headers(response):
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     response.headers.setdefault("Cache-Control", "no-store" if request.path.startswith("/api/") else "no-cache")
+    if request.endpoint == "logout" and request.method == "POST":
+        # Do not issue a fresh CSRF token after destroying the session.
+        response.delete_cookie(
+            "csrf_token", path="/", httponly=False,
+            samesite="Lax", secure=app.config["SESSION_COOKIE_SECURE"],
+        )
+        return response
     csrf_token = session.get("csrf_token")
     if not csrf_token:
         csrf_token = secrets.token_urlsafe(32)
@@ -626,7 +641,7 @@ def route_workflow_intent(command, model_intent):
     if re.search(r"\b(job vacancy|job opening|hiring|recruit)\b", text):
         return "CREATE_JOB", "rule"
     if re.search(r"\b(write|create|draft|generate|make)\b", text) and re.search(
-        r"\b(content|caption|social post|instagram post|facebook post|linkedin post|tiktok post)\b", text
+        r"\b(content|caption|social post|instagram post|facebook post|tiktok post)\b", text
     ):
         return "CREATE_CONTENT", "rule"
     return model_intent, "model"
@@ -1498,13 +1513,27 @@ def current_user():
 
 @app.route("/api/auth/logout", methods=["POST"])
 def logout():
-
+    user_id = session.get("user_id")
+    if user_id:
+        # Rotate the server-side session version so a stolen or retained
+        # session cookie cannot be reused after logout.
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE users SET session_version = session_version + 1, updated_at=NOW() WHERE id=%s",
+                    (user_id,),
+                )
     session.clear()
-
-    return jsonify({
+    response = jsonify({
         "success": True,
         "message": "Logged out successfully."
-    }), 200
+    })
+    response.delete_cookie(
+        app.config.get("SESSION_COOKIE_NAME", "session"),
+        path="/", httponly=True,
+        samesite="Lax", secure=app.config["SESSION_COOKIE_SECURE"],
+    )
+    return response, 200
 
 
 # ==================================================
@@ -2939,15 +2968,22 @@ def list_employees():
     with get_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute("""
-                SELECT id, user_id, employee_code, full_name, email, phone, position,
-                       department, employment_type, joining_date, status, created_at,
+                SELECT e.id, e.user_id, e.employee_code, e.full_name, e.email, e.phone, e.position,
+                       e.department, e.employment_type, e.joining_date, e.status, e.created_at,
                        COALESCE((SELECT p.can_create FROM user_feature_permissions p
                            JOIN platform_features f ON f.id = p.feature_id
-                           WHERE p.user_id = employees.user_id AND p.tenant_id = employees.tenant_id
-                             AND f.feature_key = 'gmail'), FALSE) AS gmail_can_send
-                FROM employees
-                WHERE tenant_id = %s
-                ORDER BY CASE WHEN status = 'active' THEN 0 ELSE 1 END, full_name
+                           WHERE p.user_id = e.user_id AND p.tenant_id = e.tenant_id
+                             AND f.feature_key = 'gmail'), FALSE) AS gmail_can_send,
+                       COALESCE(p.can_create_content, TRUE) AS can_create_content,
+                       COALESCE(p.can_edit_drafts, TRUE) AS can_edit_drafts,
+                       COALESCE(p.can_publish, TRUE) AS can_publish,
+                       COALESCE(p.require_approval, TRUE) AS require_approval,
+                       COALESCE(p.can_approve_content, FALSE) AS can_approve_content,
+                       COALESCE(p.assigned_social_accounts, '[]'::jsonb) AS assigned_social_accounts
+                FROM employees e
+                LEFT JOIN employee_content_permissions p ON p.employee_id = e.id
+                WHERE e.tenant_id = %s
+                ORDER BY CASE WHEN e.status = 'active' THEN 0 ELSE 1 END, e.full_name
             """, (user[5],))
             rows = cursor.fetchall()
 
@@ -2958,6 +2994,10 @@ def list_employees():
         "joining_date": row[9].isoformat() if row[9] else None,
         "status": row[10], "created_at": row[11].isoformat() if row[11] else None,
         "gmail_can_send": row[12],
+        "can_create_content": row[13], "can_edit_drafts": row[14],
+        "can_publish": row[15], "require_approval": row[16],
+        "can_approve_content": row[17],
+        "assigned_social_accounts": row[18] or [],
     } for row in rows]
     return jsonify({
         "success": True,
@@ -3055,14 +3095,23 @@ def create_employee():
 
                 employee_user_id = account[0] if account else None
                 if create_login_account:
-                    cursor.execute("""
-                        INSERT INTO users
-                            (full_name, email, password_hash, role, account_status,
-                             tenant_id, approved_by, approved_at)
-                        VALUES (%s, %s, %s, 'employee', 'active', %s, %s, NOW())
-                        RETURNING id
-                    """, (name, email, password_hash, user[5], user[0]))
-                    employee_user_id = cursor.fetchone()[0]
+                    if account:
+                        cursor.execute("""
+                            UPDATE users
+                            SET password_hash=%s, account_status='active',
+                                approved_by=%s, approved_at=COALESCE(approved_at, NOW()),
+                                updated_at=NOW()
+                            WHERE id=%s AND tenant_id=%s AND role='employee'
+                        """, (password_hash, user[0], account[0], user[5]))
+                    else:
+                        cursor.execute("""
+                            INSERT INTO users
+                                (full_name, email, password_hash, role, account_status,
+                                 tenant_id, approved_by, approved_at)
+                            VALUES (%s, %s, %s, 'employee', 'active', %s, %s, NOW())
+                            RETURNING id
+                        """, (name, email, password_hash, user[5], user[0]))
+                        employee_user_id = cursor.fetchone()[0]
 
                 cursor.execute("""
                     INSERT INTO employees
@@ -3081,6 +3130,14 @@ def create_employee():
                     UPDATE employees SET employee_code=%s, updated_at=NOW()
                     WHERE id=%s AND tenant_id=%s
                 """, (employee_code, employee_id, user[5]))
+                cursor.execute("""
+                    INSERT INTO employee_content_permissions
+                        (employee_id, tenant_id, can_create_content, can_edit_drafts,
+                         can_publish, require_approval, can_approve_content,
+                         assigned_social_accounts)
+                    VALUES (%s, %s, TRUE, TRUE, TRUE, TRUE, FALSE, '[]'::jsonb)
+                    ON CONFLICT (employee_id) DO NOTHING
+                """, (employee_id, user[5]))
                 cursor.execute("""
                     INSERT INTO audit_logs
                         (tenant_id, actor_user_id, actor_role, action,
@@ -3230,6 +3287,146 @@ def update_employee_email_permission(employee_id):
                 VALUES (%s,%s,%s,'employee.permission_changed','employee',%s,%s)""",
                 (user[5], user[0], user[3], str(employee_id), f"Email send permission {'granted to' if can_send else 'revoked from'} {employee[1]}"))
     return jsonify({"success": True, "can_send": can_send})
+
+
+@app.route("/api/employees/<int:employee_id>/permissions/content", methods=["PATCH"])
+def update_employee_content_permissions(employee_id):
+    user, error = require_active_workspace()
+    if error:
+        return error
+    if user[3] != "tenant_admin":
+        return jsonify({
+            "success": False,
+            "message": "Only the company administrator can change content permissions.",
+        }), 403
+
+    data = get_request_data()
+    boolean_fields = (
+        "can_create_content", "can_edit_drafts", "can_publish",
+        "require_approval", "can_approve_content",
+    )
+    assigned = data.get("assigned_social_accounts")
+
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT e.id, e.status, e.user_id,
+                       p.can_create_content, p.can_edit_drafts, p.can_publish,
+                       p.require_approval, p.can_approve_content,
+                       p.assigned_social_accounts
+                FROM employees e
+                LEFT JOIN employee_content_permissions p ON p.employee_id = e.id
+                WHERE e.id=%s AND e.tenant_id=%s
+                FOR UPDATE OF e
+            """, (employee_id, user[5]))
+            employee = cursor.fetchone()
+            if not employee:
+                return jsonify({"success": False, "message": "Employee not found."}), 404
+            if employee[1] != "active" or not employee[2]:
+                return jsonify({
+                    "success": False,
+                    "message": "Content permissions can only be assigned to active employee accounts.",
+                }), 409
+
+            existing = None
+            if employee[3] is not None:
+                existing = employee[3:9]
+
+            merged = {
+                "can_create_content": data.get("can_create_content", existing[0] if existing else True),
+                "can_edit_drafts": data.get("can_edit_drafts", existing[1] if existing else True),
+                "can_publish": data.get("can_publish", existing[2] if existing else True),
+                "require_approval": data.get("require_approval", existing[3] if existing else True),
+                "can_approve_content": data.get("can_approve_content", existing[4] if existing else False),
+            }
+            for key, value in merged.items():
+                if not isinstance(value, bool):
+                    return jsonify({"success": False, "message": f"{key} must be true or false."}), 400
+
+            if assigned is not None:
+                if not isinstance(assigned, list):
+                    return jsonify({
+                        "success": False,
+                        "message": "assigned_social_accounts must be an array.",
+                    }), 400
+                validated_assignments = []
+                for item in assigned:
+                    if isinstance(item, str):
+                        platform = item.strip().lower()
+                        if platform not in CONTENT_PLATFORMS:
+                            return jsonify({
+                                "success": False,
+                                "message": f"Unsupported social platform: {item}",
+                            }), 400
+                        validated_assignments.append(platform)
+                    elif isinstance(item, dict):
+                        platform = str(item.get("platform") or "").strip().lower()
+                        account_id = str(item.get("account_id") or "").strip()
+                        if platform not in CONTENT_PLATFORMS:
+                            return jsonify({
+                                "success": False,
+                                "message": f"Unsupported social platform: {platform}",
+                            }), 400
+                        entry = {"platform": platform}
+                        if account_id:
+                            provider = "meta" if platform == "facebook" else platform
+                            cursor.execute("""
+                                SELECT 1 FROM provider_connections
+                                WHERE tenant_id=%s AND provider=%s
+                                  AND external_account_id=%s
+                            """, (user[5], provider, account_id))
+                            if not cursor.fetchone():
+                                return jsonify({
+                                    "success": False,
+                                    "message": "The assigned social account does not belong to this company.",
+                                }), 400
+                            entry["account_id"] = account_id
+                        validated_assignments.append(entry)
+                    else:
+                        return jsonify({
+                            "success": False,
+                            "message": "Each assignment must be a platform name or an object.",
+                        }), 400
+                merged["assigned_social_accounts"] = validated_assignments
+            else:
+                merged["assigned_social_accounts"] = (
+                    existing[5] if existing and existing[5] is not None else []
+                )
+
+            cursor.execute("""
+                INSERT INTO employee_content_permissions
+                    (employee_id, tenant_id, can_create_content, can_edit_drafts,
+                     can_publish, require_approval, can_approve_content,
+                     assigned_social_accounts, updated_by)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s)
+                ON CONFLICT (employee_id) DO UPDATE SET
+                    can_create_content=EXCLUDED.can_create_content,
+                    can_edit_drafts=EXCLUDED.can_edit_drafts,
+                    can_publish=EXCLUDED.can_publish,
+                    require_approval=EXCLUDED.require_approval,
+                    can_approve_content=EXCLUDED.can_approve_content,
+                    assigned_social_accounts=EXCLUDED.assigned_social_accounts,
+                    updated_by=EXCLUDED.updated_by,
+                    updated_at=NOW()
+            """, (
+                employee_id, user[5],
+                merged["can_create_content"], merged["can_edit_drafts"],
+                merged["can_publish"], merged["require_approval"],
+                merged["can_approve_content"],
+                json.dumps(merged["assigned_social_accounts"]), user[0],
+            ))
+            cursor.execute("""
+                INSERT INTO audit_logs
+                    (tenant_id, actor_user_id, actor_role, action,
+                     resource_type, resource_id, description)
+                VALUES (%s, %s, %s, 'employee.content_permissions_changed',
+                        'employee', %s, %s)
+            """, (
+                user[5], user[0], user[3], str(employee_id),
+                "Updated content permissions and social account assignments.",
+            ))
+
+    return jsonify({"success": True, "employee_id": employee_id, **merged})
 
 
 @app.route("/api/campaigns", methods=["GET", "POST"])
@@ -3864,7 +4061,7 @@ def trim_video_asset(asset_id):
 
 @app.route("/api/media/public/<uuid:asset_id>", methods=["GET"])
 def serve_signed_instagram_media(asset_id):
-    """Serve one JPEG to Meta using a short-lived, tenant-bound signature."""
+    """Serve JPEG or MP4/MOV media to Meta using a short-lived, tenant-bound signature."""
     try:
         tenant_id = request.args.get("tenant", "")
         expires = int(request.args.get("expires", "0"))
@@ -3891,7 +4088,8 @@ def serve_signed_instagram_media(asset_id):
                 """, (asset_id, tenant_id))
                 record = cursor.fetchone()
 
-        if not record or record[1] != "image/jpeg":
+        allowed_public_mimes = {"image/jpeg", "video/mp4", "video/quicktime"}
+        if not record or record[1] not in allowed_public_mimes:
             return jsonify({"success": False}), 404
 
         path = UPLOAD_DIR / record[0]
@@ -3899,7 +4097,7 @@ def serve_signed_instagram_media(asset_id):
             return jsonify({"success": False}), 404
 
         response = send_from_directory(
-            UPLOAD_DIR, record[0], mimetype="image/jpeg",
+            UPLOAD_DIR, record[0], mimetype=record[1],
             as_attachment=False, conditional=True
         )
         response.headers["Cache-Control"] = "private, no-store"
@@ -4090,7 +4288,7 @@ def validate_editor_state(value):
         "brightness", "contrast", "saturation", "rotation", "flip_x",
         "crop_x", "crop_y", "crop_width", "crop_height", "overlay_text",
         "start_seconds", "end_seconds", "overlay_color", "overlay_x", "overlay_y",
-        "background_color",
+        "background_color", "filter_preset", "shapes",
     }
     if set(value) - allowed_fields:
         raise ValueError("Editor state contains unsupported properties.")
@@ -4130,6 +4328,32 @@ def validate_editor_state(value):
             or not math.isfinite(value[field]) or not 0 <= value[field] <= 100
         ):
             raise ValueError(f"{field.replace('_', ' ').capitalize()} must be between 0 and 100.")
+    if "filter_preset" in value and value["filter_preset"] not in {
+        "none", "grayscale", "sepia", "vivid", "noir", "blur"
+    }:
+        raise ValueError("Unsupported image filter preset.")
+    if "shapes" in value:
+        shapes = value["shapes"]
+        if not isinstance(shapes, list) or len(shapes) > 20:
+            raise ValueError("Shapes must be a list of at most 20 items.")
+        for index, shape in enumerate(shapes):
+            if not isinstance(shape, dict):
+                raise ValueError(f"Shape {index + 1} must be an object.")
+            if set(shape) - {"type", "color", "x", "y", "width", "height"}:
+                raise ValueError(f"Shape {index + 1} contains unsupported properties.")
+            if shape.get("type") not in {"rectangle", "circle"}:
+                raise ValueError(f"Shape {index + 1} has an unsupported type.")
+            if "color" not in shape or not isinstance(shape["color"], str) or not re.fullmatch(
+                r"#[0-9A-Fa-f]{6}", shape["color"]
+            ):
+                raise ValueError(f"Shape {index + 1} color must be a six-digit hex value.")
+            for field in ("x", "y", "width", "height"):
+                if field not in shape or isinstance(shape[field], bool) or not isinstance(
+                    shape[field], (int, float)
+                ) or not math.isfinite(shape[field]) or not 0 <= shape[field] <= 100:
+                    raise ValueError(f"Shape {index + 1} {field} must be between 0 and 100.")
+            if shape["width"] < 1 or shape["height"] < 1:
+                raise ValueError(f"Shape {index + 1} dimensions must be greater than zero.")
     for field in ("start_seconds", "end_seconds"):
         if field in value and (
             isinstance(value[field], bool) or not isinstance(value[field], (int, float))
@@ -4371,7 +4595,6 @@ def generate_content_api():
     allowed_platforms = {
         "facebook",
         "instagram",
-        "linkedin",
         "tiktok"
     }
 
@@ -4774,6 +4997,14 @@ def create_content_draft():
         return error
     if user[3] == "super_admin":
         return jsonify({"success": False, "message": "A tenant workspace is required."}), 400
+    if user[3] not in {"tenant_admin", "super_admin"}:
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                permission = load_employee_content_permission(cursor, user[5], user[0])
+        if not permission:
+            return jsonify({"success": False, "message": "An active employee account was not found."}), 403
+        if not permission[2]:
+            return jsonify({"success": False, "message": "You do not have permission to create content."}), 403
 
     data = get_request_data()
     title = str(data.get("title") or "Untitled draft").strip()[:200]
@@ -4787,11 +5018,11 @@ def create_content_draft():
     legacy_single_platform = platforms is None
     if legacy_single_platform:
         platforms = [platform]
-    allowed_platforms = {"facebook", "instagram", "linkedin", "tiktok"}
+    allowed_platforms = {"facebook", "instagram", "tiktok"}
     if (
         not isinstance(platforms, list) or not platforms
         or (not legacy_single_platform and (
-            len(platforms) > 4
+            len(platforms) > 3
             or any(not isinstance(item, str) or item.strip().lower() not in allowed_platforms for item in platforms)
         ))
     ):
@@ -4855,6 +5086,14 @@ def update_content_draft(draft_id):
     user, error = require_active_workspace()
     if error:
         return error
+    if user[3] not in {"tenant_admin", "super_admin"}:
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                permission = load_employee_content_permission(cursor, user[5], user[0])
+        if not permission:
+            return jsonify({"success": False, "message": "An active employee account was not found."}), 403
+        if not permission[3]:
+            return jsonify({"success": False, "message": "You do not have permission to edit drafts."}), 403
     data = get_request_data()
     content = data.get("content")
     title = data.get("title")
@@ -4906,6 +5145,201 @@ def delete_content_draft(draft_id):
     return jsonify({"success": True})
 
 
+CONTENT_PLATFORMS = ("facebook", "instagram", "tiktok")
+
+
+def load_employee_content_permission(cursor, tenant_id, user_id):
+    """Load an employee's content permissions, with safe explicit defaults."""
+    cursor.execute("""
+        SELECT e.id, e.status,
+               COALESCE(p.can_create_content, TRUE),
+               COALESCE(p.can_edit_drafts, TRUE),
+               COALESCE(p.can_publish, TRUE),
+               COALESCE(p.require_approval, TRUE),
+               COALESCE(p.can_approve_content, FALSE),
+               COALESCE(p.assigned_social_accounts, '[]'::jsonb)
+        FROM employees e
+        LEFT JOIN employee_content_permissions p ON p.employee_id = e.id
+        WHERE e.tenant_id=%s AND e.user_id=%s AND e.status='active'
+        LIMIT 1
+    """, (tenant_id, user_id))
+    return cursor.fetchone()
+
+
+def _assigned_platforms(assigned):
+    """Return allowed platforms from an assignment list, or None for unrestricted."""
+    if not isinstance(assigned, list) or not assigned:
+        return None
+    platforms = set()
+    for item in assigned:
+        if isinstance(item, str):
+            value = item.strip().lower()
+        elif isinstance(item, dict):
+            value = str(item.get("platform") or "").strip().lower()
+        else:
+            continue
+        if value in CONTENT_PLATFORMS:
+            platforms.add(value)
+    return platforms or None
+
+
+def _assigned_account_id(assigned, platform):
+    """Return a specific connected account ID when one was assigned for the platform."""
+    for item in assigned or []:
+        if isinstance(item, dict) and str(item.get("platform") or "").strip().lower() == platform:
+            account_id = str(item.get("account_id") or "").strip()
+            return account_id or None
+    return None
+
+
+def publish_platform_media(cursor, platform, message, media_ids, tenant_id, user_id, fernet):
+    """Publish to one platform and return (post_id, error_code, error_message)."""
+    platform = str(platform or "").strip().lower()
+    try:
+        if platform == "facebook":
+            post_id = publish_to_facebook(
+                cursor=cursor,
+                tenant_id=tenant_id,
+                message=message,
+                media_ids=media_ids,
+                fernet=fernet,
+                upload_dir=UPLOAD_DIR,
+                api_json_fn=integration_api_json,
+                api_upload_fn=integration_api_upload_file,
+            )
+        elif platform == "instagram":
+            post_id = publish_to_instagram(
+                cursor=cursor,
+                tenant_id=tenant_id,
+                user_id=user_id,
+                caption=message,
+                media_ids=media_ids,
+                fernet=fernet,
+                secret_key=str(app.secret_key),
+                upload_dir=UPLOAD_DIR,
+                api_json_fn=integration_api_json,
+            )
+        else:
+            raise IntegrationError(
+                "UNSUPPORTED_PLATFORM",
+                f"{platform.capitalize()} direct publishing is not configured.",
+            )
+        if not post_id:
+            raise IntegrationError("PROVIDER_ERROR", "The provider returned no post ID.")
+        return str(post_id), None, None
+    except IntegrationError as exc:
+        return None, exc.code.lower(), str(exc)[:2000]
+    except Exception as exc:
+        return None, "provider_publish_failed", str(exc)[:2000]
+
+
+def publish_draft_platforms(cursor, tenant_id, actor_user_id, draft_id, title, content,
+                            media_ids, platforms, scheduled_at):
+    """Publish or schedule every platform for a draft, recording per-platform results."""
+    platforms = [
+        str(platform).strip().lower()
+        for platform in platforms
+        if str(platform).strip().lower() in CONTENT_PLATFORMS
+    ]
+    if not platforms:
+        raise IntegrationError("UNSUPPORTED_PLATFORM", "Select at least one supported social platform.")
+
+    now = datetime.now(timezone.utc)
+    is_scheduled = scheduled_at is not None and scheduled_at > now
+    jobs = []
+
+    for platform in platforms:
+        idempotency_key = f"draft-{draft_id}-{platform}"
+        cursor.execute("""
+            INSERT INTO content_publishing_jobs
+                (tenant_id, draft_id, platform, idempotency_key, status, scheduled_at)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            ON CONFLICT (tenant_id, idempotency_key) DO UPDATE
+            SET scheduled_at=EXCLUDED.scheduled_at, updated_at=NOW()
+            RETURNING id
+        """, (
+            tenant_id, draft_id, platform, idempotency_key,
+            "QUEUED" if is_scheduled else "RUNNING", scheduled_at,
+        ))
+        job_id = cursor.fetchone()[0]
+        jobs.append({
+            "platform": platform,
+            "job_id": job_id,
+            "status": "QUEUED" if is_scheduled else "RUNNING",
+        })
+        if is_scheduled:
+            cursor.execute("""
+                INSERT INTO scheduled_posts
+                    (tenant_id, created_by, draft_id, title, platform, content,
+                     scheduled_at, status)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, 'scheduled')
+                ON CONFLICT DO NOTHING
+            """, (tenant_id, actor_user_id, draft_id, title, platform, content, scheduled_at))
+            cursor.execute("""
+                UPDATE scheduled_posts
+                SET status='scheduled', updated_at=NOW()
+                WHERE draft_id=%s AND tenant_id=%s AND status='pending_approval'
+            """, (draft_id, tenant_id))
+
+    if is_scheduled:
+        return jobs, "scheduled"
+
+    fernet = integration_fernet()
+    for job in jobs:
+        provider_post_id, error_code, error_message = publish_platform_media(
+            cursor, job["platform"], content, media_ids, tenant_id, actor_user_id, fernet
+        )
+        if error_code:
+            error_code = error_code.lower()
+        status = "PUBLISHED" if provider_post_id else "FAILED"
+        cursor.execute("""
+            UPDATE content_publishing_jobs
+            SET status=%s, provider_post_id=%s, provider_error_code=%s,
+                provider_error_message=%s, last_attempt_at=NOW(), updated_at=NOW(),
+                published_at=CASE WHEN %s='PUBLISHED' THEN NOW() ELSE published_at END
+            WHERE id=%s AND tenant_id=%s
+        """, (
+            status, provider_post_id,
+            error_code.lower() if error_code else None,
+            error_message, status,
+            job["job_id"], tenant_id,
+        ))
+        job.update(
+            status=status,
+            provider_post_id=provider_post_id,
+            error=error_message,
+            error_code=error_code,
+        )
+
+    published = sum(1 for job in jobs if job["status"] == "PUBLISHED")
+    failed = len(jobs) - published
+    if published and failed:
+        final_status = "partially_published"
+    elif published:
+        final_status = "published"
+    else:
+        final_status = "failed"
+
+    for job in jobs:
+        if job["status"] == "PUBLISHED":
+            cursor.execute("""
+                UPDATE scheduled_posts
+                SET status='published', published_at=COALESCE(published_at, NOW()),
+                    external_post_id=%s, error_message=NULL, updated_at=NOW()
+                WHERE draft_id=%s AND tenant_id=%s AND platform=%s
+                  AND status IN ('pending_approval', 'scheduled')
+            """, (job["provider_post_id"], draft_id, tenant_id, job["platform"]))
+        else:
+            cursor.execute("""
+                UPDATE scheduled_posts
+                SET status='failed', error_message=%s, updated_at=NOW()
+                WHERE draft_id=%s AND tenant_id=%s AND platform=%s
+                  AND status IN ('pending_approval', 'scheduled')
+            """, (job.get("error") or "Publishing failed.", draft_id, tenant_id, job["platform"]))
+
+    return jobs, final_status
+
+
 @app.route("/api/content/drafts/<int:draft_id>/submit", methods=["POST"])
 def submit_content_draft(draft_id):
     user, error = require_active_workspace()
@@ -4931,7 +5365,7 @@ def submit_content_draft(draft_id):
                 platforms = [platform] if platform not in (None, "", "general") else []
             platforms = list(dict.fromkeys(
                 str(item).strip().lower() for item in platforms
-                if str(item).strip().lower() in {"facebook", "instagram", "tiktok", "linkedin"}
+                if str(item).strip().lower() in {"facebook", "instagram", "tiktok"}
             ))
             if not platforms:
                 return jsonify({"success": False, "message": "Select at least one supported social platform."}), 400
@@ -4942,6 +5376,83 @@ def submit_content_draft(draft_id):
                 ORDER BY asset_id
             """, (draft_id, user[5]))
             media_ids = [row[0] for row in cursor.fetchall()]
+
+            permission = None
+            if user[3] != "tenant_admin":
+                permission = load_employee_content_permission(cursor, user[5], user[0])
+                if not permission:
+                    return jsonify({"success": False, "message": "An active employee account was not found."}), 403
+                if not permission[2]:
+                    return jsonify({"success": False, "message": "You do not have permission to create content."}), 403
+                assigned = permission[7] if isinstance(permission[7], list) else []
+                allowed_platforms = _assigned_platforms(assigned)
+                if allowed_platforms is not None:
+                    platforms = [item for item in platforms if item in allowed_platforms]
+                    if not platforms:
+                        return jsonify({
+                            "success": False,
+                            "message": "None of the selected platforms are assigned to your account.",
+                        }), 403
+                if permission[5]:
+                    cursor.execute("""
+                        INSERT INTO content_approval_requests
+                            (tenant_id, draft_id, submitted_by, status)
+                        VALUES (%s, %s, %s, 'PENDING')
+                        ON CONFLICT (draft_id) DO UPDATE
+                        SET status='PENDING', submitted_by=EXCLUDED.submitted_by,
+                            decided_by=NULL, decided_at=NULL, decision_reason=NULL
+                        RETURNING id
+                    """, (user[5], draft_id, user[0]))
+                    cursor.execute("""
+                        UPDATE content_drafts
+                        SET status='pending_approval', rejection_reason=NULL, updated_at=NOW()
+                        WHERE id=%s AND tenant_id=%s
+                    """, (draft_id, user[5]))
+                    jobs = []
+                    for selected_platform in platforms:
+                        idempotency_key = f"draft-{draft_id}-{selected_platform}"
+                        cursor.execute("""
+                            INSERT INTO content_publishing_jobs
+                                (tenant_id, draft_id, platform, idempotency_key, status, scheduled_at)
+                            VALUES (%s, %s, %s, %s, 'QUEUED', %s)
+                            ON CONFLICT (tenant_id, idempotency_key) DO UPDATE
+                            SET scheduled_at=EXCLUDED.scheduled_at, updated_at=NOW()
+                            RETURNING id
+                        """, (user[5], draft_id, selected_platform, idempotency_key, scheduled_at))
+                        job_id = cursor.fetchone()[0]
+                        jobs.append({
+                            "platform": selected_platform,
+                            "job_id": job_id,
+                            "status": "QUEUED",
+                        })
+                        if scheduled_at:
+                            cursor.execute("""
+                                INSERT INTO scheduled_posts
+                                    (tenant_id, created_by, draft_id, title, platform, content,
+                                     scheduled_at, status)
+                                VALUES (%s, %s, %s, %s, %s, %s, %s, 'pending_approval')
+                                ON CONFLICT DO NOTHING
+                            """, (user[5], user[0], draft_id, title, selected_platform,
+                                  content, scheduled_at))
+                    cursor.execute("""
+                        INSERT INTO audit_logs
+                            (tenant_id, actor_user_id, actor_role, action,
+                             resource_type, resource_id, description)
+                        VALUES (%s, %s, %s, 'content.submitted_for_approval',
+                                'content_draft', %s, %s)
+                    """, (user[5], user[0], user[3], str(draft_id),
+                          f"Submitted for approval on: {', '.join(platforms)}"))
+                    return jsonify({
+                        "success": True,
+                        "status": "pending_approval",
+                        "message": "Submitted for approval. You will be notified when a decision is made.",
+                        "publishing_jobs": jobs,
+                    }), 202
+                if not permission[4]:
+                    return jsonify({
+                        "success": False,
+                        "message": "You do not have permission to publish content. Ask your company administrator.",
+                    }), 403
 
             created_jobs = []
             now = datetime.now(timezone.utc)
@@ -4976,234 +5487,44 @@ def submit_content_draft(draft_id):
             if not is_scheduled:
                 for created_job in created_jobs:
                     selected_platform = created_job["platform"]
-                    provider = "meta" if selected_platform == "facebook" else selected_platform
-                    cursor.execute("""
-                        SELECT external_account_id, credentials_ciphertext, account_name
-                        FROM provider_connections
-                        WHERE tenant_id=%s AND provider=%s
-                        ORDER BY updated_at DESC LIMIT 1
-                    """, (user[5], provider))
-                    connection_row = cursor.fetchone()
                     provider_post_id = None
                     provider_error_code = None
                     provider_error_message = None
                     try:
-                        if not connection_row:
-                            raise RuntimeError(f"{selected_platform.capitalize()} is not connected.")
-                        credentials = json.loads(
-                            integration_fernet().decrypt(connection_row[1].encode()).decode()
-                        )
+                        fernet = integration_fernet()
                         if selected_platform == "facebook":
-                            page_token = credentials.get("page_access_token")
-                            if not page_token:
-                                raise RuntimeError("The Facebook Page access token is unavailable.")
-
-                            version = os.getenv("META_GRAPH_VERSION", "v27.0").strip()
-                            graph_base = f"https://graph.facebook.com/{version}"
-                            page_id = str(connection_row[0])
-
-                            if not media_ids:
-                                result = integration_api_json(
-                                    f"{graph_base}/{page_id}/feed",
-                                    form={"message": content},
-                                    bearer=page_token,
-                                )
-                                provider_post_id = str(result.get("id") or "")
-                            else:
-                                cursor.execute("""
-                                    SELECT ma.storage_name, ma.original_name,
-                                           ma.mime_type, ma.file_size
-                                    FROM content_draft_media AS cdm
-                                    JOIN media_assets AS ma
-                                      ON ma.id=cdm.asset_id
-                                     AND ma.tenant_id=cdm.tenant_id
-                                    WHERE cdm.draft_id=%s
-                                      AND cdm.tenant_id=%s
-                                    ORDER BY cdm.asset_id
-                                """, (draft_id, user[5]))
-                                media_rows = cursor.fetchall()
-
-                                if len(media_rows) != len(media_ids):
-                                    raise RuntimeError(
-                                        "One or more attached media files could not be found."
-                                    )
-
-                                media_files = []
-                                for storage_name, original_name, mime_type, file_size in media_rows:
-                                    if not storage_name or Path(storage_name).name != storage_name:
-                                        raise RuntimeError("Invalid media storage path.")
-
-                                    media_path = UPLOAD_DIR / storage_name
-                                    if not media_path.is_file():
-                                        raise RuntimeError(
-                                            f"Media file is missing: {original_name}"
-                                        )
-
-                                    actual_size = media_path.stat().st_size
-                                    if actual_size > 50 * 1024 * 1024:
-                                        raise RuntimeError(
-                                            "Facebook upload is limited here to files up to 50 MB."
-                                        )
-
-                                    media_files.append((
-                                        media_path, original_name, mime_type, actual_size
-                                    ))
-
-                                video_files = [
-                                    item for item in media_files
-                                    if str(item[2]).startswith("video/")
-                                ]
-                                image_files = [
-                                    item for item in media_files
-                                    if str(item[2]).startswith("image/")
-                                ]
-
-                                if video_files:
-                                    if len(video_files) != 1 or len(media_files) != 1:
-                                        raise RuntimeError(
-                                            "Publish one video per Facebook post. Do not mix videos and images."
-                                        )
-                                    media_path, original_name, mime_type, _ = video_files[0]
-                                    if mime_type not in ("video/mp4", "video/quicktime"):
-                                        raise RuntimeError(
-                                            "Facebook video publishing currently supports MP4 and MOV files."
-                                        )
-                                    with media_path.open("rb") as media_file:
-                                        result = integration_api_upload_file(
-                                            f"{graph_base}/{page_id}/videos",
-                                            form={"description": content},
-                                            filename=original_name,
-                                            file_bytes=media_file.read(),
-                                            mime_type=mime_type,
-                                            bearer=page_token,
-                                        )
-                                    provider_post_id = str(result.get("id") or "")
-
-                                elif image_files and len(image_files) == len(media_files):
-                                    attached_media = []
-                                    for media_path, original_name, mime_type, _ in image_files:
-                                        if mime_type not in ("image/jpeg", "image/png"):
-                                            raise RuntimeError(
-                                                "Facebook image publishing currently supports JPEG and PNG files."
-                                            )
-                                        with media_path.open("rb") as media_file:
-                                            photo_result = integration_api_upload_file(
-                                                f"{graph_base}/{page_id}/photos",
-                                                form={"published": "false"},
-                                                filename=original_name,
-                                                file_bytes=media_file.read(),
-                                                mime_type=mime_type,
-                                                bearer=page_token,
-                                            )
-                                        photo_id = photo_result.get("id")
-                                        if not photo_id:
-                                            raise RuntimeError(
-                                                "Facebook did not return an ID for an uploaded image."
-                                            )
-                                        attached_media.append({
-                                            "media_fbid": str(photo_id)
-                                        })
-
-                                    result = integration_api_json(
-                                        f"{graph_base}/{page_id}/feed",
-                                        form={
-                                            "message": content,
-                                            "attached_media": json.dumps(attached_media),
-                                        },
-                                        bearer=page_token,
-                                    )
-                                    provider_post_id = str(result.get("id") or "")
-                                else:
-                                    raise RuntimeError(
-                                        "Unsupported Facebook media type."
-                                    )
+                            provider_post_id = publish_to_facebook(
+                                cursor=cursor,
+                                tenant_id=user[5],
+                                message=content,
+                                media_ids=media_ids,
+                                fernet=fernet,
+                                upload_dir=UPLOAD_DIR,
+                                api_json_fn=integration_api_json,
+                                api_upload_fn=integration_api_upload_file,
+                            )
                         elif selected_platform == "instagram":
-                            if not media_ids:
-                                raise RuntimeError("Instagram image publishing requires one attached JPEG image.")
-
-                            if len(media_ids) != 1:
-                                raise RuntimeError("Instagram currently supports one image per post in this version.")
-
-                            cursor.execute("""
-                                SELECT storage_name, mime_type, file_size
-                                FROM media_assets
-                                WHERE id = %s AND tenant_id = %s
-                            """, (media_ids[0], user[5]))
-                            media_record = cursor.fetchone()
-
-                            if not media_record:
-                                raise RuntimeError("The attached Instagram image could not be found.")
-
-                            storage_name, mime_type, file_size = media_record
-                            if mime_type != "image/jpeg":
-                                raise RuntimeError("Instagram image publishing currently requires a JPEG (.jpg or .jpeg) image.")
-
-                            if not storage_name or Path(storage_name).name != storage_name:
-                                raise RuntimeError("Invalid Instagram media storage path.")
-
-                            media_path = UPLOAD_DIR / storage_name
-                            if not media_path.is_file():
-                                raise RuntimeError("The attached Instagram image file is missing.")
-
-                            actual_size = media_path.stat().st_size
-                            if actual_size > 8 * 1024 * 1024:
-                                raise RuntimeError("Instagram JPEG images must be 8 MB or smaller.")
-
-                            access_token = credentials.get("access_token")
-                            instagram_id = str(connection_row[0])
-                            if not access_token or not instagram_id:
-                                raise RuntimeError("The Instagram account ID or access token is missing.")
-
-                            public_base = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
-                            parsed_base = urlparse(public_base)
-                            if parsed_base.scheme != "https" or not parsed_base.netloc:
-                                raise RuntimeError("Set PUBLIC_BASE_URL to your active public HTTPS tunnel URL.")
-
-                            expires = int(datetime.now(timezone.utc).timestamp()) + 1800
-                            message = f"{media_ids[0]}:{user[5]}:{expires}".encode()
-                            signature = hmac.new(
-                                str(app.secret_key).encode(), message, hashlib.sha256
-                            ).hexdigest()
-
-                            media_url = (
-                                f"{public_base}/api/media/public/{media_ids[0]}?"
-                                + urllib.parse.urlencode({
-                                    "tenant": str(user[5]),
-                                    "expires": expires,
-                                    "signature": signature,
-                                })
+                            provider_post_id = publish_to_instagram(
+                                cursor=cursor,
+                                tenant_id=user[5],
+                                user_id=user[0],
+                                caption=content,
+                                media_ids=media_ids,
+                                fernet=fernet,
+                                secret_key=str(app.secret_key),
+                                upload_dir=UPLOAD_DIR,
+                                api_json_fn=integration_api_json,
                             )
-
-                            graph_base = (
-                                "https://graph.instagram.com/"
-                                + os.getenv("INSTAGRAM_GRAPH_VERSION", "v27.0").strip()
-                            )
-
-                            container = integration_api_json(
-                                f"{graph_base}/{instagram_id}/media",
-                                form={
-                                    "image_url": media_url,
-                                    "caption": content,
-                                    "access_token": access_token,
-                                },
-                            )
-                            creation_id = container.get("id")
-                            if not creation_id:
-                                raise RuntimeError("Instagram did not return a media container ID.")
-
-                            published = integration_api_json(
-                                f"{graph_base}/{instagram_id}/media_publish",
-                                form={
-                                    "creation_id": str(creation_id),
-                                    "access_token": access_token,
-                                },
-                            )
-                            provider_post_id = str(published.get("id") or "")
-
                         else:
-                            raise RuntimeError(f"{selected_platform.capitalize()} direct publishing is not configured.")
+                            raise IntegrationError(
+                                "UNSUPPORTED_PLATFORM",
+                                f"{selected_platform.capitalize()} direct publishing is not configured.",
+                            )
                         if not provider_post_id:
-                            raise RuntimeError("The provider returned no post ID.")
+                            raise IntegrationError("PROVIDER_ERROR", "The provider returned no post ID.")
+                    except IntegrationError as exc:
+                        provider_error_code = exc.code.lower()
+                        provider_error_message = str(exc)[:2000]
                     except Exception as exc:
                         provider_error_code = "provider_publish_failed"
                         provider_error_message = str(exc)[:2000]
@@ -5256,7 +5577,11 @@ def decide_content_draft(draft_id):
     if error:
         return error
     if user[3] != "tenant_admin":
-        return jsonify({"success": False, "message": "Approval permission required."}), 403
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                permission = load_employee_content_permission(cursor, user[5], user[0])
+        if not permission or not permission[6]:
+            return jsonify({"success": False, "message": "Approval permission required."}), 403
 
     data = get_request_data()
     decision = str(data.get("decision") or "").lower()
@@ -5268,6 +5593,19 @@ def decide_content_draft(draft_id):
 
     with get_connection() as connection:
         with connection.cursor() as cursor:
+            if user[3] != "tenant_admin":
+                cursor.execute(
+                    "SELECT created_by FROM content_drafts WHERE id=%s AND tenant_id=%s",
+                    (draft_id, user[5]),
+                )
+                owner = cursor.fetchone()
+                if not owner:
+                    return jsonify({"success": False, "message": "Draft not found."}), 404
+                if owner[0] == user[0]:
+                    return jsonify({
+                        "success": False,
+                        "message": "You cannot approve your own content.",
+                    }), 403
             cursor.execute("""
                 UPDATE content_drafts
                 SET status = %s,
@@ -5294,13 +5632,21 @@ def decide_content_draft(draft_id):
             if not draft:
                 return jsonify({"success": False, "message": "Draft is not awaiting approval."}), 409
             cursor.execute("""
-                SELECT id, platforms, scheduled_at, created_by
+                SELECT id, platforms, scheduled_at, created_by, title, content
                 FROM content_drafts WHERE id=%s AND tenant_id=%s
             """, (draft_id, user[5]))
             draft_row = cursor.fetchone()
             platforms = draft_row[1] if draft_row and isinstance(draft_row[1], list) else []
             scheduled_at = draft_row[2]
             creator_id = draft_row[3]
+            draft_title = draft_row[4]
+            draft_content = draft_row[5]
+            cursor.execute("""
+                SELECT asset_id FROM content_draft_media
+                WHERE draft_id=%s AND tenant_id=%s
+                ORDER BY asset_id
+            """, (draft_id, user[5]))
+            media_ids = [row[0] for row in cursor.fetchall()]
             approval_status = {
                 "approved": "APPROVED",
                 "rejected": "REJECTED",
@@ -5319,42 +5665,65 @@ def decide_content_draft(draft_id):
                         (tenant_id, approval_request_id, draft_id, actor_user_id, decision, reason)
                     VALUES (%s, %s, %s, %s, %s, %s)
                 """, (user[5], approval[0], draft_id, user[0], approval_status, reason or None))
-            cursor.execute("""UPDATE scheduled_posts SET status=%s, updated_at=NOW()
-                WHERE draft_id=%s AND status='pending_approval'""",
-                ("scheduled" if decision == "approved" else "cancelled", draft_id))
+            if decision == "approved":
+                if scheduled_at and scheduled_at > datetime.now(timezone.utc):
+                    cursor.execute("""
+                        UPDATE scheduled_posts
+                        SET status='scheduled', updated_at=NOW()
+                        WHERE draft_id=%s AND tenant_id=%s AND status='pending_approval'
+                    """, (draft_id, user[5]))
+            else:
+                cursor.execute("""
+                    UPDATE scheduled_posts
+                    SET status='cancelled', updated_at=NOW()
+                    WHERE draft_id=%s AND tenant_id=%s
+                      AND status IN ('pending_approval', 'scheduled')
+                """, (draft_id, user[5]))
             cursor.execute("""
                 INSERT INTO audit_logs (tenant_id, actor_user_id, actor_role, action, resource_type, resource_id, description)
                 VALUES (%s, %s, %s, %s, 'content_draft', %s, %s)
             """, (user[5], user[0], user[3], f"content.{decision}", str(draft_id), f"Draft {decision}"))
             created_jobs = []
+            final_status = decision
             if decision == "approved":
-                for platform in platforms or []:
-                    platform = str(platform).strip().lower()
-                    if platform not in {"facebook", "instagram", "tiktok"}:
-                        continue
-                    idempotency_key = f"draft-{draft_id}-{platform}"
-                    cursor.execute("""
-                        INSERT INTO content_publishing_jobs
-                            (tenant_id, draft_id, platform, idempotency_key,
-                             status, scheduled_at)
-                        VALUES (%s, %s, %s, %s,
-                                %s, %s)
-                        ON CONFLICT (tenant_id, idempotency_key) DO NOTHING
-                        RETURNING id
-                    """, (
-                        user[5], draft_id, platform, idempotency_key,
-                        "QUEUED" if not scheduled_at else "QUEUED",
-                        scheduled_at,
-                    ))
-                    job = cursor.fetchone()
-                    if job:
-                        created_jobs.append({"platform": platform, "job_id": job[0]})
+                created_jobs, final_status = publish_draft_platforms(
+                    cursor=cursor,
+                    tenant_id=user[5],
+                    actor_user_id=user[0],
+                    draft_id=draft_id,
+                    title=draft_title,
+                    content=draft_content,
+                    media_ids=media_ids,
+                    platforms=platforms,
+                    scheduled_at=scheduled_at,
+                )
+                cursor.execute("""
+                    UPDATE content_drafts SET status=%s, updated_at=NOW()
+                    WHERE id=%s AND tenant_id=%s
+                """, (final_status, draft_id, user[5]))
+            elif decision == "rejected":
+                final_status = "rejected"
+            else:
+                final_status = "draft"
+
             notification_title = {
                 "approved": "Content approved",
                 "rejected": "Content rejected",
                 "changes_requested": "Changes requested",
             }[decision]
-            notification_message = reason or f"Draft #{draft_id} was {decision.replace('_', ' ')}."
+            if decision == "approved" and final_status == "scheduled":
+                notification_message = f"Draft #{draft_id} was approved and scheduled for publishing."
+            elif decision == "approved":
+                parts = []
+                for job in created_jobs:
+                    if job.get("status") == "PUBLISHED":
+                        parts.append(f"{job['platform']}: published")
+                    else:
+                        detail = job.get("error") or "publishing failed"
+                        parts.append(f"{job['platform']}: failed ({detail[:160]})")
+                notification_message = "Content approval results — " + "; ".join(parts)
+            else:
+                notification_message = reason or f"Draft #{draft_id} was {decision.replace('_', ' ')}."
             cursor.execute("""
                 INSERT INTO notifications
                     (tenant_id, user_id, title, message, category)
@@ -5363,12 +5732,12 @@ def decide_content_draft(draft_id):
     socketio.emit(
         "content_approval_decided",
         {"tenant_id": user[5], "draft_id": draft_id, "decision": decision,
-         "created_jobs": created_jobs},
+         "final_status": final_status, "publishing_jobs": created_jobs},
         room=f"tenant:{user[5]}",
     )
     return jsonify({
         "success": True,
-        "status": decision,
+        "status": final_status,
         "approval_status": approval_status,
         "publishing_jobs": created_jobs,
     })
@@ -5443,10 +5812,26 @@ def publish_calendar_post(post_id):
         return error
     if user[3] not in {"tenant_admin", "employee"}:
         return jsonify({"success": False, "message": "A company member can publish a calendar post."}), 403
+    if user[3] == "employee":
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                permission = load_employee_content_permission(cursor, user[5], user[0])
+        if not permission:
+            return jsonify({"success": False, "message": "An active employee account was not found."}), 403
+        if permission[5]:
+            return jsonify({
+                "success": False,
+                "message": "Approval is required for this employee. Submit the post through Content Studio for approval.",
+            }), 403
+        if not permission[4]:
+            return jsonify({
+                "success": False,
+                "message": "You do not have permission to publish content. Ask your company administrator.",
+            }), 403
     with get_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute("""
-                SELECT title, platform, content, status
+                SELECT title, platform, content, status, draft_id
                 FROM scheduled_posts
                 WHERE id=%s AND tenant_id=%s
                   AND (%s='tenant_admin' OR created_by=%s)
@@ -5457,39 +5842,48 @@ def publish_calendar_post(post_id):
                 return jsonify({"success": False, "message": "Calendar post not found."}), 404
             if post[3] == "published":
                 return jsonify({"success": False, "message": "This post was already published."}), 409
-            title, platform, content, _status = post
-            provider = "meta" if platform.lower() == "facebook" else platform.lower()
+            title, platform, content, _status, draft_id = post
+            media_ids = []
+            if draft_id:
+                cursor.execute("""
+                    SELECT asset_id FROM content_draft_media
+                    WHERE draft_id=%s AND tenant_id=%s
+                    ORDER BY asset_id
+                """, (draft_id, user[5]))
+                media_ids = [row[0] for row in cursor.fetchall()]
+
             provider_post_id = None
             provider_error = None
-            cursor.execute("""
-                SELECT external_account_id, credentials_ciphertext
-                FROM provider_connections
-                WHERE tenant_id=%s AND provider=%s
-                ORDER BY updated_at DESC LIMIT 1
-            """, (user[5], provider))
-            account = cursor.fetchone()
-            if not account:
-                provider_error = f"{platform} is not connected."
-            else:
-                try:
-                    credentials = json.loads(integration_fernet().decrypt(account[1].encode()).decode())
-                    if platform.lower() == "facebook":
-                        token = credentials.get("page_access_token")
-                        if not token:
-                            raise RuntimeError("Facebook Page access token is unavailable.")
-                        version = os.getenv("META_GRAPH_VERSION", "v27.0").strip()
-                        result = integration_api_json(
-                            f"https://graph.facebook.com/{version}/{account[0]}/feed",
-                            form={"message": content or title},
-                            bearer=token,
-                        )
-                        provider_post_id = str(result.get("id") or "")
-                        if not provider_post_id:
-                            raise RuntimeError("Facebook returned no post ID.")
-                    else:
-                        provider_error = f"{platform} direct publishing is not configured."
-                except Exception as exc:
-                    provider_error = str(exc)[:2000]
+            try:
+                fernet = integration_fernet()
+                target_platform = platform.lower().strip()
+                if target_platform == "facebook":
+                    provider_post_id = publish_to_facebook(
+                        cursor=cursor,
+                        tenant_id=user[5],
+                        message=content or title,
+                        media_ids=media_ids,
+                        fernet=fernet,
+                        upload_dir=UPLOAD_DIR,
+                        api_json_fn=integration_api_json,
+                        api_upload_fn=integration_api_upload_file,
+                    )
+                elif target_platform == "instagram":
+                    provider_post_id = publish_to_instagram(
+                        cursor=cursor,
+                        tenant_id=user[5],
+                        user_id=user[0],
+                        caption=content or title,
+                        media_ids=media_ids,
+                        fernet=fernet,
+                        secret_key=str(app.secret_key),
+                        upload_dir=UPLOAD_DIR,
+                        api_json_fn=integration_api_json,
+                    )
+                else:
+                    provider_error = f"{platform} direct publishing is not configured."
+            except Exception as exc:
+                provider_error = str(exc)[:2000]
             if provider_post_id:
                 cursor.execute("""
                     UPDATE scheduled_posts
@@ -5592,22 +5986,33 @@ def integration_api_json(url, *, params=None, form=None, bearer=None, multipart=
             provider_error = {}
         error_code = provider_error.get("code", error_data.get("error_code") if isinstance(error_data, dict) else None)
         error_subcode = provider_error.get("error_subcode")
+        user_msg = str(provider_error.get("error_user_msg") or provider_error.get("message") or "").strip()
         app.logger.warning("Provider API returned HTTP %s (code=%s, subcode=%s)", exc.code, error_code, error_subcode)
-        if str(error_code) == "190" and str(error_subcode) == "463":
-            raise RuntimeError("The Meta user access token has expired. Restart Facebook Login to get a fresh token.") from exc
-        raise RuntimeError("The provider rejected the connection. Check the app settings and requested permissions.") from exc
+        code_str = str(error_code or "")
+        if exc.code == 429 or code_str in {"4", "17", "32", "613"}:
+            raise IntegrationError("RATE_LIMITED", "The platform API rate limit was reached. Wait a few minutes and try again.") from exc
+        if code_str == "190":
+            raise IntegrationError("TOKEN_EXPIRED", "The platform access token has expired or been revoked. Reconnect the account.") from exc
+        if code_str in {"10", "200"} or (code_str.isdigit() and 200 <= int(code_str) <= 299):
+            raise IntegrationError("MISSING_SCOPE", f"Permission denied by the provider ({user_msg or 'check granted OAuth scopes'}).") from exc
+        if code_str in {"9004", "36000", "36001", "36002", "36003", "36004", "36005"}:
+            raise IntegrationError("UNSUPPORTED_MEDIA", user_msg or "The provider rejected the media format or dimensions.") from exc
+        raise IntegrationError("PROVIDER_ERROR", user_msg or "The provider rejected the request. Check the app settings and requested permissions.") from exc
     except (urllib.error.URLError, TimeoutError) as exc:
         app.logger.warning("Provider API connection failed (%s)", type(exc).__name__)
-        raise RuntimeError("The provider could not be reached. Try again shortly.") from None
+        raise IntegrationError("PROVIDER_UNREACHABLE", "The provider could not be reached. Try again shortly.") from None
     if not isinstance(result, dict):
-        raise RuntimeError("The provider returned an invalid response.")
+        raise IntegrationError("PROVIDER_ERROR", "The provider returned an invalid response.")
     if result.get("error") or result.get("error_type") or result.get("error_message"):
         error_data = result.get("error")
         error_code = error_data.get("code") if isinstance(error_data, dict) else result.get("error_type", "provider_error")
+        user_msg = str(error_data.get("error_user_msg") or error_data.get("message") or result.get("error_message") or "").strip() if isinstance(error_data, dict) else str(result.get("error_message") or "").strip()
         app.logger.warning("Provider API returned an error response (code=%s)", error_code)
-        if isinstance(error_data, dict) and str(error_data.get("code")) == "190" and str(error_data.get("error_subcode")) == "463":
-            raise RuntimeError("The Meta user access token has expired. Restart Facebook Login to get a fresh token.")
-        raise RuntimeError("The provider rejected the connection. Check app permissions and account access.")
+        if isinstance(error_data, dict) and str(error_data.get("code")) == "190":
+            raise IntegrationError("TOKEN_EXPIRED", "The platform access token has expired or been revoked. Reconnect the account.")
+        if isinstance(error_data, dict) and str(error_data.get("code")) in {"4", "17", "32", "613"}:
+            raise IntegrationError("RATE_LIMITED", "The platform API rate limit was reached. Wait a few minutes and try again.")
+        raise IntegrationError("PROVIDER_ERROR", user_msg or "The provider rejected the request. Check app permissions and account access.")
     return result
 
 
@@ -5703,15 +6108,6 @@ def begin_provider_oauth(provider, user):
         }
         return "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(params)
 
-    if provider == "linkedin":
-        client_id = os.getenv("LINKEDIN_CLIENT_ID", "").strip()
-        redirect_uri = os.getenv("LINKEDIN_REDIRECT_URI", "").strip()
-        if not client_id or not os.getenv("LINKEDIN_CLIENT_SECRET", "").strip() or not redirect_uri:
-            raise RuntimeError("Set LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, and LINKEDIN_REDIRECT_URI in backend/.env.")
-        params = {"response_type": "code", "client_id": client_id, "redirect_uri": redirect_uri,
-                  "scope": os.getenv("LINKEDIN_OAUTH_SCOPES", "openid profile email w_member_social").strip(), "state": state}
-        return "https://www.linkedin.com/oauth/v2/authorization?" + urllib.parse.urlencode(params)
-
     if provider == "tiktok":
         client_key = os.getenv("TIKTOK_CLIENT_KEY", "").strip()
         redirect_uri = os.getenv("TIKTOK_REDIRECT_URI", "").strip()
@@ -5722,16 +6118,21 @@ def begin_provider_oauth(provider, user):
         return "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode(params)
 
     if provider == "instagram":
-        client_id = (os.getenv("INSTAGRAM_APP_ID", "").strip() or os.getenv("META_APP_ID", "").strip())
-        client_secret = (os.getenv("INSTAGRAM_APP_SECRET", "").strip() or os.getenv("META_APP_SECRET", "").strip())
+        client_id = os.getenv("INSTAGRAM_APP_ID", "").strip()
+        client_secret = os.getenv("INSTAGRAM_APP_SECRET", "").strip()
         redirect_uri = os.getenv("INSTAGRAM_REDIRECT_URI", "").strip()
         if not client_id or not client_secret or not redirect_uri:
-            raise RuntimeError("Set INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET, and INSTAGRAM_REDIRECT_URI in backend/.env (the app ID and secret may reuse the Meta app credentials).")
+            raise RuntimeError("Set INSTAGRAM_APP_ID, INSTAGRAM_APP_SECRET, and INSTAGRAM_REDIRECT_URI in backend/.env.")
+        ig_scopes = normalize_scopes(
+            os.getenv("INSTAGRAM_OAUTH_SCOPES", "instagram_business_basic,instagram_business_content_publish")
+        )
+        if "instagram_business_basic" not in ig_scopes:
+            ig_scopes.insert(0, "instagram_business_basic")
         params = {
             "client_id": client_id,
             "redirect_uri": redirect_uri,
             "response_type": "code",
-            "scope": os.getenv("INSTAGRAM_OAUTH_SCOPES", "instagram_business_basic").strip(),
+            "scope": ",".join(ig_scopes),
             "state": state,
             "enable_fb_login": "false",
         }
@@ -5795,7 +6196,7 @@ def _write_provider_connection(cursor, tenant_id, provider, account_id, account_
         social_rows.append(("facebook", str(account_id), account_name))
     elif provider == "instagram":
         social_rows.append(("instagram", str(account_id), account_name))
-    elif provider in {"linkedin", "tiktok"}:
+    elif provider == "tiktok":
         social_rows.append((provider, str(account_id), account_name))
     for platform, external_id, display_name in social_rows:
         cursor.execute("""
@@ -5867,33 +6268,120 @@ def list_integrations():
         return error
     if user[3] == "super_admin":
         return jsonify({"success": True, "integrations": []})
+    now = datetime.now(timezone.utc)
     with get_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute("""
-                SELECT provider, external_account_id, account_name, metadata, updated_at
+                SELECT provider, external_account_id, account_name, metadata, updated_at, expires_at
                 FROM provider_connections WHERE tenant_id = %s
                 ORDER BY provider, updated_at DESC, account_name
             """, (user[5],))
             rows = cursor.fetchall()
     return jsonify({"success": True, "integrations": [{
-        "provider": row[0], "account_id": row[1], "account_name": row[2],
-        "metadata": row[3], "connected_at": row[4].isoformat()
+        "provider": row[0],
+        "account_id": row[1],
+        "account_name": row[2],
+        "metadata": row[3] or {},
+        "connected_at": row[4].isoformat(),
+        "expires_at": row[5].isoformat() if row[5] else None,
+        "expired": bool(row[5] and row[5] <= now),
+        "scopes": normalize_scopes((row[3] or {}).get("scopes")),
     } for row in rows]})
+
+
+@app.route("/api/integrations/instagram/account", methods=["GET"])
+def instagram_account_info():
+    user, error = require_active_workspace()
+    if error:
+        return error
+    if user[3] == "super_admin" or not user[5]:
+        return jsonify({"success": False, "message": "A company workspace is required."}), 400
+    try:
+        fernet = integration_fernet()
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                ig_id, access_token, meta = ensure_instagram_connection_valid(
+                    cursor, user[5], fernet, integration_api_json, require_publish_scope=False
+                )
+        version = os.getenv("INSTAGRAM_GRAPH_VERSION", "v27.0").strip()
+        profile_response = integration_api_json(
+            f"https://graph.instagram.com/{version}/me",
+            params={
+                "fields": "user_id,username,account_type,name,profile_picture_url",
+                "access_token": access_token,
+            },
+        )
+        profile_data = profile_response.get("data")
+        profile = profile_data[0] if isinstance(profile_data, list) and profile_data else profile_response
+        return jsonify({
+            "success": True,
+            "account": {
+                "instagram_id": str(profile.get("user_id") or ig_id),
+                "username": profile.get("username") or meta.get("username"),
+                "name": profile.get("name") or meta.get("name") or "",
+                "account_type": profile.get("account_type") or meta.get("account_type") or "BUSINESS",
+                "profile_picture_url": profile.get("profile_picture_url") or meta.get("profile_picture_url") or "",
+                "scopes": meta.get("scopes", []),
+                "can_publish": "instagram_business_content_publish" in meta.get("scopes", []),
+            },
+        })
+    except IntegrationError as exc:
+        return jsonify({"success": False, "error_code": exc.code, "message": exc.message}), 422
+    except Exception:
+        app.logger.warning("Instagram account info retrieval failed")
+        return jsonify({"success": False, "message": "Could not retrieve Instagram account details."}), 502
+
+
+@app.route("/api/integrations/instagram/refresh", methods=["POST"])
+def refresh_instagram_token_route():
+    user, error = require_integration_admin()
+    if error:
+        return error
+    try:
+        fernet = integration_fernet()
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                ig_id, access_token, _meta = ensure_instagram_connection_valid(
+                    cursor, user[5], fernet, integration_api_json, require_publish_scope=False
+                )
+                new_token, expires_in = refresh_instagram_long_lived_token(access_token, integration_api_json)
+                now = datetime.now(timezone.utc)
+                new_expires = now + timedelta(seconds=expires_in) if expires_in else None
+                encrypted = fernet.encrypt(json.dumps({"access_token": new_token, "token_type": "bearer"}).encode()).decode()
+                cursor.execute("""
+                    UPDATE provider_connections
+                    SET credentials_ciphertext=%s, expires_at=%s, updated_at=NOW()
+                    WHERE tenant_id=%s AND provider='instagram' AND external_account_id=%s
+                """, (encrypted, new_expires, user[5], ig_id))
+                cursor.execute("""
+                    UPDATE social_accounts SET status='connected', updated_at=NOW()
+                    WHERE tenant_id=%s AND platform='instagram' AND external_account_id=%s
+                """, (user[5], ig_id))
+        return jsonify({"success": True, "expires_at": new_expires.isoformat() if new_expires else None})
+    except IntegrationError as exc:
+        return jsonify({"success": False, "error_code": exc.code, "message": exc.message}), 422
+    except Exception:
+        app.logger.warning("Instagram manual token refresh failed")
+        return jsonify({"success": False, "message": "Unable to refresh Instagram token. Reconnect Instagram."}), 502
 
 
 @app.route("/api/integrations/<provider>/connect", methods=["GET"])
 def connect_provider(provider):
-    if provider not in {"google", "meta", "instagram", "linkedin", "tiktok"}:
+    if provider not in {"google", "meta", "instagram", "tiktok"}:
         return jsonify({"success": False, "message": "Unsupported provider."}), 404
     user, error = require_integration_admin()
     if error:
         return error
     redirect_env = {
         "google": "GOOGLE_REDIRECT_URI", "meta": "META_REDIRECT_URI",
-        "instagram": "INSTAGRAM_REDIRECT_URI", "linkedin": "LINKEDIN_REDIRECT_URI", "tiktok": "TIKTOK_REDIRECT_URI",
+        "instagram": "INSTAGRAM_REDIRECT_URI", "tiktok": "TIKTOK_REDIRECT_URI",
     }[provider]
     callback = urllib.parse.urlparse(os.getenv(redirect_env, "").strip())
     expected_callback_path = f"/api/integrations/{provider}/callback"
+    if not callback.scheme or not callback.netloc:
+        return provider_result_redirect(provider, "error", "redirect_uri_mismatch")
+    if provider in {"meta", "instagram", "tiktok"} and callback.scheme != "https":
+        return provider_result_redirect(provider, "error", "redirect_uri_mismatch")
     if callback.path and callback.path != expected_callback_path:
         return provider_result_redirect(provider, "error", "redirect_uri_mismatch")
     if callback.scheme in {"http", "https"} and callback.netloc and request.host.lower() != callback.netloc.lower():
@@ -6844,35 +7332,6 @@ def meta_oauth_callback():
         return provider_result_redirect("meta", "error", reason)
 
 
-@app.route("/api/integrations/linkedin/callback", methods=["GET"])
-def linkedin_oauth_callback():
-    try:
-        pending = complete_oauth_state("linkedin")
-        if request.args.get("error"):
-            return provider_result_redirect("linkedin", "cancelled")
-        token_data = integration_api_json("https://www.linkedin.com/oauth/v2/accessToken", form={
-            "grant_type": "authorization_code", "code": request.args.get("code", ""),
-            "client_id": os.getenv("LINKEDIN_CLIENT_ID", ""), "client_secret": os.getenv("LINKEDIN_CLIENT_SECRET", ""),
-            "redirect_uri": os.getenv("LINKEDIN_REDIRECT_URI", ""),
-        })
-        access_token = token_data.get("access_token")
-        if not access_token:
-            raise RuntimeError("LinkedIn did not issue an access token.")
-        identity = integration_api_json("https://api.linkedin.com/v2/userinfo", bearer=access_token)
-        account_id = str(identity.get("sub", "")).strip()
-        account_name = identity.get("email") or identity.get("name") or account_id
-        if not account_id:
-            raise RuntimeError("LinkedIn did not return an account ID.")
-        expires = datetime.now(timezone.utc) + timedelta(seconds=int(token_data.get("expires_in", 0))) if token_data.get("expires_in") else None
-        store_provider_connection(pending["tenant_id"], "linkedin", account_id, account_name,
-            {"access_token": access_token, "token_type": token_data.get("token_type", "Bearer")},
-            {"scopes": os.getenv("LINKEDIN_OAUTH_SCOPES", "openid profile email w_member_social")}, pending["user_id"], expires)
-        return provider_result_redirect("linkedin", "connected")
-    except Exception as exc:
-        app.logger.warning("LinkedIn OAuth callback failed (%s)", type(exc).__name__)
-        return provider_result_redirect("linkedin", "error")
-
-
 @app.route("/api/integrations/instagram/callback", methods=["GET"])
 def instagram_oauth_callback():
     try:
@@ -6885,9 +7344,11 @@ def instagram_oauth_callback():
         code = request.args.get("code", "").strip()
         if not code:
             raise ValueError("Instagram did not return an authorization code.")
-        app_id = (os.getenv("INSTAGRAM_APP_ID", "").strip() or os.getenv("META_APP_ID", "").strip())
-        app_secret = (os.getenv("INSTAGRAM_APP_SECRET", "").strip() or os.getenv("META_APP_SECRET", "").strip())
+        app_id = os.getenv("INSTAGRAM_APP_ID", "").strip()
+        app_secret = os.getenv("INSTAGRAM_APP_SECRET", "").strip()
         redirect_uri = os.getenv("INSTAGRAM_REDIRECT_URI", "").strip()
+        if not app_id or not app_secret or not redirect_uri:
+            raise RuntimeError("Instagram Login credentials are not configured.")
         short_response = integration_api_json("https://api.instagram.com/oauth/access_token", form={
             "client_id": app_id,
             "client_secret": app_secret,
@@ -6913,7 +7374,7 @@ def instagram_oauth_callback():
 
         version = os.getenv("INSTAGRAM_GRAPH_VERSION", "v27.0").strip()
         profile_response = integration_api_json(f"https://graph.instagram.com/{version}/me", params={
-            "fields": "user_id,username",
+            "fields": "user_id,username,account_type,name,profile_picture_url",
             "access_token": access_token,
         })
         profile_data = profile_response.get("data")
@@ -6924,14 +7385,30 @@ def instagram_oauth_callback():
         username = str(profile.get("username") or "").strip()
         if not username:
             raise RuntimeError("Instagram did not return the account username.")
+        account_type = str(profile.get("account_type") or "").strip().upper()
+        if account_type == "PERSONAL":
+            raise RuntimeError("Personal Instagram accounts cannot publish via API. Switch to an Instagram Business or Creator account.")
 
         expires_in = int(long_token.get("expires_in", 0))
-        expires_at = datetime.now(timezone.utc) + timedelta(seconds=expires_in) if expires_in else None
-        granted_scopes = short_token.get("permissions") or os.getenv("INSTAGRAM_OAUTH_SCOPES", "instagram_business_basic")
+        now = datetime.now(timezone.utc)
+        expires_at = now + timedelta(seconds=expires_in) if expires_in else None
+        granted_scopes = normalize_scopes(
+            short_token.get("permissions")
+            or os.getenv("INSTAGRAM_OAUTH_SCOPES", "instagram_business_basic,instagram_business_content_publish")
+        )
         store_provider_connection(
             pending["tenant_id"], "instagram", instagram_id, f"@{username}",
             {"access_token": access_token, "token_type": long_token.get("token_type", "bearer")},
-            {"instagram_id": instagram_id, "username": username, "scopes": granted_scopes, "login_method": "instagram_login"},
+            {
+                "instagram_id": instagram_id,
+                "username": username,
+                "name": str(profile.get("name") or "").strip(),
+                "account_type": account_type or "BUSINESS",
+                "profile_picture_url": str(profile.get("profile_picture_url") or "").strip(),
+                "scopes": granted_scopes,
+                "login_method": "instagram_login",
+                "token_issued_at": now.isoformat(),
+            },
             pending["user_id"], expires_at,
         )
         return provider_result_redirect("instagram", "connected")
@@ -6971,7 +7448,7 @@ def tiktok_oauth_callback():
 
 @app.route("/api/integrations/<provider>/<path:account_id>", methods=["DELETE"])
 def disconnect_provider(provider, account_id):
-    if provider not in {"google", "meta", "instagram", "linkedin", "tiktok"}:
+    if provider not in {"google", "meta", "instagram", "tiktok"}:
         return jsonify({"success": False, "message": "Unsupported provider."}), 404
     user, error = require_integration_admin()
     if error:
@@ -7041,24 +7518,75 @@ def social_accounts_status():
     if user[3] == "super_admin":
         return jsonify({"success": True, "accounts": [], "configured": False})
 
-    platforms = ("facebook", "instagram", "linkedin", "tiktok")
+    platforms = ("facebook", "instagram", "tiktok")
+    now = datetime.now(timezone.utc)
     with get_connection() as connection:
         with connection.cursor() as cursor:
             cursor.execute("""
-                SELECT platform, account_name, status, updated_at
+                SELECT platform, account_name, status, external_account_id, updated_at
                 FROM social_accounts
                 WHERE tenant_id = %s
+                ORDER BY updated_at DESC
             """, (user[5],))
             rows = cursor.fetchall()
+            cursor.execute("""
+                SELECT provider, external_account_id, account_name, metadata, expires_at
+                FROM provider_connections
+                WHERE tenant_id = %s AND provider IN ('meta', 'instagram', 'tiktok')
+                ORDER BY updated_at DESC
+            """, (user[5],))
+            conn_rows = cursor.fetchall()
 
-    found = {row[0]: row for row in rows}
-    accounts = [{
-        "platform": platform,
-        "account_name": found[platform][1] if platform in found else None,
-        "status": found[platform][2] if platform in found else "disconnected",
-        "message": "Social media integration is not configured yet."
-    } for platform in platforms]
-    configured = any(row[2] == "connected" for row in rows)
+    conn_by_platform = {}
+    for provider, ext_id, acc_name, metadata, expires_at in conn_rows:
+        plat = "facebook" if provider == "meta" else provider
+        conn_by_platform.setdefault(plat, []).append({
+            "account_id": ext_id,
+            "account_name": acc_name,
+            "metadata": metadata or {},
+            "expires_at": expires_at,
+            "expired": bool(expires_at and expires_at <= now),
+            "scopes": normalize_scopes((metadata or {}).get("scopes")),
+        })
+
+    found = {}
+    for row in rows:
+        found.setdefault(row[0], row)
+
+    accounts = []
+    for platform in platforms:
+        conns = conn_by_platform.get(platform, [])
+        row = found.get(platform)
+        if conns:
+            primary = conns[0]
+            expired = all(item["expired"] for item in conns)
+            status = "expired" if expired else "connected"
+            if expired:
+                msg = f"{platform.capitalize()} token expired. Reconnect in Social Accounts."
+            elif platform == "instagram" and "instagram_business_content_publish" not in primary["scopes"]:
+                msg = "Connected for profile read only. Reconnect with instagram_business_content_publish to publish."
+            else:
+                msg = f"Connected as {primary['account_name']}."
+            accounts.append({
+                "platform": platform,
+                "account_name": primary["account_name"],
+                "account_id": primary["account_id"],
+                "status": status,
+                "expires_at": primary["expires_at"].isoformat() if primary["expires_at"] else None,
+                "scopes": primary["scopes"],
+                "message": msg,
+            })
+        else:
+            accounts.append({
+                "platform": platform,
+                "account_name": row[1] if row else None,
+                "account_id": row[3] if row else None,
+                "status": "disconnected",
+                "expires_at": None,
+                "scopes": [],
+                "message": f"{platform.capitalize()} is not connected.",
+            })
+    configured = any(item["status"] == "connected" for item in accounts)
 
     return jsonify({"success": True, "accounts": accounts, "configured": configured})
 
@@ -7721,75 +8249,134 @@ def notifications():
 # APPLICATION START
 # ==================================================
 
+SCHEDULER_ADVISORY_LOCK_KEY = 8675309
+_scheduler_started = False
+
+
+def publish_scheduled_post(post_id):
+    """Publish one due calendar post in its own short transaction."""
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT id, tenant_id, created_by, draft_id, title, platform, content, status
+                FROM scheduled_posts WHERE id=%s FOR UPDATE
+            """, (post_id,))
+            post = cursor.fetchone()
+            if not post or post[7] != "scheduled":
+                return None
+            _post_id, tenant_id, created_by, draft_id, title, platform, content, _status = post
+            media_ids = []
+            if draft_id:
+                cursor.execute("""
+                    SELECT asset_id FROM content_draft_media
+                    WHERE draft_id=%s AND tenant_id=%s
+                    ORDER BY asset_id
+                """, (draft_id, tenant_id))
+                media_ids = [row[0] for row in cursor.fetchall()]
+
+            provider_post_id = None
+            provider_error = None
+            fernet = integration_fernet()
+            provider_post_id, error_code, error_message = publish_platform_media(
+                cursor=cursor,
+                platform=platform,
+                message=content or title,
+                media_ids=media_ids,
+                tenant_id=tenant_id,
+                user_id=created_by,
+                fernet=fernet,
+            )
+            provider_error = error_message
+
+            if provider_post_id:
+                cursor.execute("""
+                    UPDATE scheduled_posts
+                    SET status='published', published_at=NOW(), external_post_id=%s,
+                        error_message=NULL, updated_at=NOW()
+                    WHERE id=%s AND tenant_id=%s
+                """, (provider_post_id, post_id, tenant_id))
+                cursor.execute("""
+                    INSERT INTO audit_logs
+                        (tenant_id, actor_user_id, actor_role, action,
+                         resource_type, resource_id, description)
+                    VALUES (%s, %s, 'system', 'social.publish_scheduled',
+                            'scheduled_post', %s, 'Published from calendar')
+                """, (tenant_id, created_by, str(post_id)))
+            else:
+                cursor.execute("""
+                    UPDATE scheduled_posts
+                    SET status='failed', error_message=%s, updated_at=NOW()
+                    WHERE id=%s AND tenant_id=%s
+                """, (provider_error or "Publishing failed.", post_id, tenant_id))
+                cursor.execute("""
+                    INSERT INTO notifications
+                        (tenant_id, user_id, title, message, category)
+                    VALUES (%s, %s, 'Scheduled publish failed', %s, 'publishing')
+                """, (tenant_id, created_by,
+                      f"{platform}: {provider_error or 'Publishing failed.'}"[:500]))
+                cursor.execute("""
+                    INSERT INTO audit_logs
+                        (tenant_id, actor_user_id, actor_role, action,
+                         resource_type, resource_id, description)
+                    VALUES (%s, %s, 'system', 'social.publish_scheduled_failed',
+                            'scheduled_post', %s, %s)
+                """, (tenant_id, created_by, str(post_id),
+                      provider_error or "Publishing failed."))
+            return {
+                "success": bool(provider_post_id),
+                "provider_post_id": provider_post_id,
+                "error": provider_error,
+            }
+
+
 def publish_due_calendar_posts():
-    while True:
-        try:
-            with get_connection() as connection:
-                with connection.cursor() as cursor:
-                    cursor.execute("""
-                        SELECT id, tenant_id, title, platform, content
-                        FROM scheduled_posts
-                        WHERE status='scheduled' AND scheduled_at <= NOW()
-                        ORDER BY scheduled_at ASC
-                        LIMIT 100
-                        FOR UPDATE SKIP LOCKED
-                    """)
-                    due_posts = cursor.fetchall()
-                    for post_id, tenant_id, title, platform, content in due_posts:
-                        provider_post_id = None
-                        provider_error = None
-                        if platform.lower() == "facebook":
-                            cursor.execute("""
-                                SELECT external_account_id, credentials_ciphertext
-                                FROM provider_connections
-                                WHERE tenant_id=%s AND provider='meta'
-                                ORDER BY updated_at DESC LIMIT 1
-                            """, (tenant_id,))
-                            account = cursor.fetchone()
-                            if not account:
-                                provider_error = "Facebook is not connected."
-                            else:
-                                try:
-                                    credentials = json.loads(integration_fernet().decrypt(account[1].encode()).decode())
-                                    token = credentials.get("page_access_token")
-                                    if not token:
-                                        raise RuntimeError("Facebook Page access token is unavailable.")
-                                    version = os.getenv("META_GRAPH_VERSION", "v27.0").strip()
-                                    result = integration_api_json(
-                                        f"https://graph.facebook.com/{version}/{account[0]}/feed",
-                                        form={"message": content or title},
-                                        bearer=token,
-                                    )
-                                    provider_post_id = str(result.get("id") or "")
-                                except Exception as exc:
-                                    provider_error = str(exc)[:2000]
-                        else:
-                            provider_error = f"{platform} direct publishing is not configured."
-                        if provider_post_id:
-                            cursor.execute("""
-                                UPDATE scheduled_posts
-                                SET status='published', published_at=NOW(), external_post_id=%s,
-                                    error_message=NULL, updated_at=NOW()
-                                WHERE id=%s AND tenant_id=%s
-                            """, (provider_post_id, post_id, tenant_id))
-                        else:
-                            cursor.execute("""
-                                UPDATE scheduled_posts
-                                SET status='failed', error_message=%s, updated_at=NOW()
-                                WHERE id=%s AND tenant_id=%s
-                            """, (provider_error or "Publishing failed.", post_id, tenant_id))
-        except Exception:
-            app.logger.exception("Scheduled content publisher encountered an error.")
-        threading.Event().wait(30)
+    """Poll due posts with a leader-only advisory lock and short per-post transactions."""
+    with get_connection() as lock_connection:
+        with lock_connection.cursor() as lock_cursor:
+            lock_cursor.execute(
+                "SELECT pg_try_advisory_lock(%s)", (SCHEDULER_ADVISORY_LOCK_KEY,)
+            )
+            if not lock_cursor.fetchone()[0]:
+                return
+        while True:
+            try:
+                with get_connection() as connection:
+                    with connection.cursor() as cursor:
+                        cursor.execute("""
+                            SELECT id FROM scheduled_posts
+                            WHERE status='scheduled' AND scheduled_at <= NOW()
+                            ORDER BY scheduled_at ASC LIMIT 50
+                        """)
+                        due_ids = [row[0] for row in cursor.fetchall()]
+                for post_id in due_ids:
+                    try:
+                        publish_scheduled_post(post_id)
+                    except Exception:
+                        app.logger.exception("Scheduled publish failed for post %s", post_id)
+            except Exception:
+                app.logger.exception("Scheduled content publisher encountered an error.")
+            threading.Event().wait(30)
 
 
-if __name__ == "__main__":
-    scheduler_thread = threading.Thread(
+def ensure_content_scheduler():
+    global _scheduler_started
+    if _scheduler_started or app.config.get("TESTING") or os.getenv("APP_DISABLE_SCHEDULER") == "1":
+        return
+    _scheduler_started = True
+    threading.Thread(
         target=publish_due_calendar_posts,
         name="scheduled-content-publisher",
         daemon=True,
-    )
-    scheduler_thread.start()
+    ).start()
+
+
+@app.before_request
+def start_content_scheduler():
+    ensure_content_scheduler()
+
+
+if __name__ == "__main__":
+    ensure_content_scheduler()
     socketio.run(
         app,
         host=APP_HOST,

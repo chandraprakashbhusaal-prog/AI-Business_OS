@@ -806,23 +806,6 @@
 
                             </article>
 
-
-                            <article class="social-card" data-platform="linkedin">
-
-                                <div class="social-card-top">
-                                    <div class="social-icon linkedin-icon">in</div>
-                                    <span class="connection-status disconnected">Not connected</span>
-                                </div>
-
-                                <h4>LinkedIn</h4>
-                                <p>Manage company posts and professional content.</p>
-
-                                <button class="connect-btn" data-connect="linkedin">
-                                    Connect LinkedIn
-                                </button>
-
-                            </article>
-
                         </div>
 
                     </section>
@@ -1105,6 +1088,65 @@
                     </section>
 
 
+                    <!-- EMPLOYEE CONTENT PERMISSIONS -->
+
+                    <section class="panel employee-dialog" id="employeePermissionsPanel" role="dialog" aria-modal="true" aria-labelledby="employeePermissionsTitle" aria-describedby="employeePermissionsDescription" hidden>
+
+                        <div class="panel-header">
+                            <div>
+                                <h3 id="employeePermissionsTitle">Content permissions</h3>
+                                <p id="employeePermissionsDescription">Control what this employee can create, edit, publish, and approve.</p>
+                            </div>
+
+                            <button class="secondary-btn employee-close-button" type="button" id="closeEmployeePermissionsBtn" aria-label="Close permissions" title="Close">
+                                <span class="employee-close-x" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+
+                        <form id="employeePermissionsForm" class="app-form" autocomplete="off">
+                            <input type="hidden" id="employeePermissionsEmployeeId">
+
+                            <div class="permission-grid">
+                                <label class="permission-option">
+                                    <input type="checkbox" id="permCanCreate">
+                                    <span><strong>Create content</strong><small>Create drafts and upload media.</small></span>
+                                </label>
+                                <label class="permission-option">
+                                    <input type="checkbox" id="permCanEdit">
+                                    <span><strong>Edit drafts</strong><small>Modify own drafts and rejected content.</small></span>
+                                </label>
+                                <label class="permission-option">
+                                    <input type="checkbox" id="permCanPublish">
+                                    <span><strong>Publish content</strong><small>Publish directly when approval is not required.</small></span>
+                                </label>
+                                <label class="permission-option">
+                                    <input type="checkbox" id="permRequireApproval">
+                                    <span><strong>Require approval</strong><small>Route submissions to a company approver.</small></span>
+                                </label>
+                                <label class="permission-option">
+                                    <input type="checkbox" id="permCanApprove">
+                                    <span><strong>Approve content</strong><small>Review and approve employee submissions.</small></span>
+                                </label>
+                            </div>
+
+                            <fieldset class="permission-fieldset" id="permissionPlatforms">
+                                <legend>Assigned social platforms</legend>
+                                <p class="section-description">Leave all selected to allow every connected company account. Restricting to a platform limits publishing to accounts on that platform.</p>
+                                <div class="permission-grid">
+                                    <label class="permission-option"><input type="checkbox" value="facebook"> <span><strong>Facebook</strong><small>Company Page publishing.</small></span></label>
+                                    <label class="permission-option"><input type="checkbox" value="instagram"> <span><strong>Instagram</strong><small>Instagram Business/Reels publishing.</small></span></label>
+                                    <label class="permission-option"><input type="checkbox" value="tiktok"> <span><strong>TikTok</strong><small>Company TikTok account publishing.</small></span></label>
+                                </div>
+                            </fieldset>
+
+                            <p id="employeePermissionsMessage" class="form-feedback" aria-live="polite"></p>
+
+                            <button type="submit" class="primary-btn">Save content permissions</button>
+                        </form>
+
+                    </section>
+
+
                     <!-- EMPLOYEE DIRECTORY -->
 
                     <section class="panel">
@@ -1144,20 +1186,21 @@
                                         <th>Email</th>
                                         <th>Department</th>
                                         <th>Position</th>
-                                        <th>Status</th>
+<th>Status</th>
                                         <th>Email send access</th>
+                                        <th>Content access</th>
                                         <th>Actions</th>
                                     </tr>
+
                                 </thead>
 
                                 <tbody id="companyEmployeesTable">
 
                                     <tr>
-                                        <td colspan="7">
+                                        <td colspan="8">
                                             Employee records will load here.
                                         </td>
                                     </tr>
-
                                 </tbody>
 
                             </table>
@@ -1334,8 +1377,8 @@
                                 <div class="prompt-suggestions">
 
                                     <button class="prompt-card"
-                                        data-prompt="Write a professional LinkedIn post for my business.">
-                                        Write a LinkedIn post
+                                        data-prompt="Write a professional Facebook post for my business.">
+                                        Write a Facebook post
                                     </button>
 
                                     <button class="prompt-card"
@@ -1473,13 +1516,7 @@
                                 <div class="platform-selection">
 
                                     <label class="platform-option">
-                                        <input type="checkbox" name="contentPlatforms" value="linkedin" checked>
-                                        <span class="platform-option-icon linkedin-icon">in</span>
-                                        <span class="platform-option-name">LinkedIn</span>
-                                    </label>
-
-                                    <label class="platform-option">
-                                        <input type="checkbox" name="contentPlatforms" value="facebook">
+                                        <input type="checkbox" name="contentPlatforms" value="facebook" checked>
                                         <span class="platform-option-icon facebook-icon">f</span>
                                         <span class="platform-option-name">Facebook</span>
                                     </label>
@@ -1653,6 +1690,16 @@
                                     <label>Brightness <output id="editorBrightnessValue">100%</output><input id="editorBrightness" type="range" min="0" max="200" value="100"></label>
                                     <label>Contrast <output id="editorContrastValue">100%</output><input id="editorContrast" type="range" min="0" max="200" value="100"></label>
                                     <label>Saturation <output id="editorSaturationValue">100%</output><input id="editorSaturation" type="range" min="0" max="200" value="100"></label>
+                                    <label>Filter
+                                        <select id="editorFilterPreset">
+                                            <option value="none">None</option>
+                                            <option value="grayscale">Grayscale</option>
+                                            <option value="sepia">Sepia</option>
+                                            <option value="vivid">Vivid</option>
+                                            <option value="noir">Noir</option>
+                                            <option value="blur">Blur</option>
+                                        </select>
+                                    </label>
                                 </div>
                                 <div class="editor-control-actions">
                                     <button class="secondary-btn" id="rotateEditorImage" type="button">Rotate 90°</button>
@@ -1683,6 +1730,27 @@
                                     <button class="secondary-btn" id="useEditorBackground" type="button" disabled>Set background color</button>
                                     <button class="secondary-btn" id="clearEditorBackground" type="button" disabled>Keep transparent background</button>
                                 </div>
+                                <details class="editor-crop-controls">
+                                    <summary>Add shapes</summary>
+                                    <div class="editor-control-grid editor-crop-grid">
+                                        <label>Shape
+                                            <select id="editorShapeType">
+                                                <option value="rectangle">Rectangle</option>
+                                                <option value="circle">Circle</option>
+                                            </select>
+                                        </label>
+                                        <label>Color <input id="editorShapeColor" type="color" value="#f4c56b"></label>
+                                        <label>X (%) <input id="editorShapeX" type="number" min="0" max="100" step="0.5" value="10"></label>
+                                        <label>Y (%) <input id="editorShapeY" type="number" min="0" max="100" step="0.5" value="10"></label>
+                                        <label>Width (%) <input id="editorShapeWidth" type="number" min="1" max="100" step="0.5" value="20"></label>
+                                        <label>Height (%) <input id="editorShapeHeight" type="number" min="1" max="100" step="0.5" value="20"></label>
+                                    </div>
+                                    <div class="editor-control-actions">
+                                        <button class="secondary-btn" id="addEditorShape" type="button">Add shape</button>
+                                        <button class="secondary-btn" id="clearEditorShapes" type="button">Clear shapes</button>
+                                    </div>
+                                    <p id="editorShapesStatus" class="section-description">No shapes.</p>
+                                </details>
                                 <div class="editor-control-actions">
                                     <button class="secondary-btn" id="saveEditorProject" type="button" disabled>Save project</button>
                                     <label class="editor-export-format">Export format
@@ -1715,7 +1783,6 @@
                             <div class="editor-platform-options" aria-label="Choose social platforms">
                                 <label><input type="checkbox" class="editorPlatform" value="facebook"> Facebook</label>
                                 <label><input type="checkbox" class="editorPlatform" value="instagram"> Instagram</label>
-                                <label><input type="checkbox" class="editorPlatform" value="linkedin"> LinkedIn</label>
                                 <label><input type="checkbox" class="editorPlatform" value="tiktok"> TikTok</label>
                             </div>
                             <button class="primary-btn" id="createEditorDrafts" type="button" disabled>Publish / Schedule</button>
@@ -1763,7 +1830,6 @@
                             <input id="calendarDate" type="date" required>
                             <input id="calendarTime" type="time" value="09:00" required>
                             <select id="calendarPlatform">
-                                <option value="LinkedIn">LinkedIn</option>
                                 <option value="Facebook">Facebook</option>
                                 <option value="Instagram">Instagram</option>
                                 <option value="TikTok">TikTok</option>
@@ -1839,7 +1905,7 @@
 
                         <div class="integration-summary-item">
                             <span>Available Platforms</span>
-                            <strong>4 Social Platforms + Gmail</strong>
+                            <strong>3 Social Platforms + Gmail</strong>
                         </div>
 
                     </div>
@@ -1917,32 +1983,6 @@
 
                             <button class="connect-btn" data-connect="tiktok">
                                 Connect TikTok
-                            </button>
-
-                        </article>
-
-
-                        <article class="social-card" data-platform="linkedin">
-
-                            <div class="social-card-top">
-
-                                <div class="social-icon linkedin-icon">in</div>
-
-                                <span class="connection-status disconnected">
-                                    Not Connected
-                                </span>
-
-                            </div>
-
-                            <h4>LinkedIn</h4>
-
-                            <p>
-                                Connect your LinkedIn organization
-                                for professional business publishing.
-                            </p>
-
-                            <button class="connect-btn" data-connect="linkedin">
-                                Connect LinkedIn
                             </button>
 
                         </article>
@@ -2220,16 +2260,6 @@
                             <p>Video publishing integration.</p>
                             <button class="secondary-btn" data-connect="tiktok" type="button">
                                 Connect TikTok
-                            </button>
-                        </article>
-
-                        <article class="panel integration-card" data-platform="linkedin">
-                            <div class="social-icon linkedin-icon">in</div>
-                            <span class="connection-status disconnected">Not connected</span>
-                            <h3>LinkedIn</h3>
-                            <p>Professional publishing integration.</p>
-                            <button class="secondary-btn" data-connect="linkedin" type="button">
-                                Connect LinkedIn
                             </button>
                         </article>
 
@@ -2819,7 +2849,7 @@
                             </label>
 
                             <textarea id="growthGoal" rows="5"
-                                placeholder="Example: Increase qualified leads through LinkedIn..." required></textarea>
+                                placeholder="Example: Increase qualified leads through Instagram and Facebook..." required></textarea>
 
                             <button class="primary-btn" type="submit">
                                 Generate Growth Plan
@@ -3065,7 +3095,19 @@
      JAVASCRIPT
 ========================================== -->
 
-    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+                    <div id="uiDialog" class="ui-dialog" hidden>
+                        <h4 id="uiDialogTitle">Confirm</h4>
+                        <p id="uiDialogMessage"></p>
+                        <input id="uiDialogInput" class="ui-dialog-input" type="text" hidden>
+                        <div class="ui-dialog-actions">
+                            <button type="button" class="secondary-btn" id="uiDialogCancel">Cancel</button>
+                            <button type="button" class="primary-btn" id="uiDialogConfirm">Confirm</button>
+                        </div>
+                    </div>
+
+                    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
     <script src="js/csrf.js"></script>
     <script src="js/dashboard.js"></script>
 

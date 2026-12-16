@@ -1,6 +1,7 @@
 """Tests for private media editor APIs; external processing and PostgreSQL are mocked."""
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+import json
 import struct
 import shutil
 import subprocess
@@ -457,3 +458,46 @@ class MediaEditorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EditorStateValidationTests(unittest.TestCase):
+    def test_accepts_filter_preset_and_shapes(self):
+        state = {
+            "brightness": 110,
+            "contrast": 100,
+            "saturation": 120,
+            "rotation": 0,
+            "flip_x": False,
+            "crop_x": 0,
+            "crop_y": 0,
+            "crop_width": 100,
+            "crop_height": 100,
+            "overlay_text": "",
+            "overlay_color": "#ffffff",
+            "overlay_x": 50,
+            "overlay_y": 92,
+            "background_color": "",
+            "filter_preset": "sepia",
+            "shapes": [{
+                "type": "rectangle",
+                "color": "#ff0000",
+                "x": 10,
+                "y": 10,
+                "width": 20,
+                "height": 20,
+            }],
+        }
+        encoded = app_module.validate_editor_state(state)
+        self.assertEqual(json.loads(encoded), state)
+
+    def test_rejects_unknown_shape_property_and_invalid_filter(self):
+        base = {
+            "filter_preset": "sepia",
+            "shapes": [{"type": "rectangle", "color": "#ff0000",
+                        "x": 10, "y": 10, "width": 20, "height": 20,
+                        "extra": True}],
+        }
+        with self.assertRaises(ValueError):
+            app_module.validate_editor_state(base)
+        with self.assertRaises(ValueError):
+            app_module.validate_editor_state({"filter_preset": "not_a_filter"})

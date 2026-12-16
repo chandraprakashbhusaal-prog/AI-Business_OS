@@ -10,3 +10,75 @@
 - **Files modified:** `.gitignore`, `DEVELOPMENT_PROGRESS.md`, `KNOWN_ISSUES.md`, `PROJECT_AUDIT.md`
 - **Database changes:** None (read-only inspection + `pg_dump` backup only).
 - **Tests performed:** Baseline `.venv/bin/python -m unittest discover -s tests -v` -> 60 passed, 1 failed (`test_existing_employee_login_must_be_linked_without_creating_a_new_one`).
+
+## Phase 3: Remove LinkedIn Completely
+- **What was wrong:** LinkedIn OAuth routes, callbacks, UI cards, checkboxes, platform selectors, AI instructions, DB check constraint, and `.env` variables were present throughout the codebase.
+- **What changed:** Removed all LinkedIn OAuth/callback/disconnect/platform-list code in `backend/app.py`, `backend/local_ai_engine.py`, `backend/database.py`, `frontend/index.html`, `frontend/js/dashboard.js`, `frontend/css/style.css`, `.env.example`, `backend/.env`, `README.md`, and `API_DOCUMENTATION.md`. Added migration `database/migrations/006_remove_linkedin_connections.sql` to purge any LinkedIn-only records and restrict `provider_connections` check constraint to `('google', 'meta', 'instagram', 'tiktok')`.
+- **Database changes:** Applied migration `006_remove_linkedin_connections.sql` via `backend/database.py`.
+- **Tests performed:** Python compilation (`py_compile`), JS syntax check (`node --check`), and grep verification across `backend/`, `frontend/`, `.env*`, `README.md`, `API_DOCUMENTATION.md` (zero remaining active references).
+
+## Phase 4: Fix Instagram and Preserve Facebook (continued in this session)
+
+- **What was wrong:** The existing Instagram implementation was incomplete in the prior baseline: no publish-scope validation, no token refresh/expiry handling, no Reels container polling, and calendar publishing did not use the Instagram flow. LinkedIn had already been removed in Phase 3.
+- **What changed:** Verified and hardened `backend/social_publishing.py` and `backend/app.py`: Instagram Login (not Facebook Login) flow, redirect URI/scope handling, long-lived token expiry and refresh, `instagram_business_content_publish` enforcement, image conversion to JPEG, Reels container creation/status polling, media publishing, per-platform error codes, and safe failure when Meta is unavailable. Facebook remains on the Meta Graph flow with its own page/account resolution. Calendar posts now use the same Instagram publisher.
+- **Database changes:** None in this step. `social_accounts.status` may be updated to `expired` by the runtime when a token is expired.
+- **Tests performed:** Added `tests/test_instagram_integration.py` with 5 tests: missing publish scope rejected, expiring token refreshed and persisted, expired token rejected, Reels video container/poll/publish flow, and mixed image/video rejection. All pass. Full suite: 77 tests OK. Live Meta OAuth/publish calls were not performed because no provider credentials/public HTTPS tunnel were configured.
+
+## Phase 5: Employee Content Publishing and Permissions
+
+- **What was wrong:** `POST /api/employees` inserted a new `users` row even when an active employee login already existed (the baseline failing test). Employees had no content create/edit/publish/approval permission model, submission bypassed approval, calendar publishing bypassed permissions, approval only created queued jobs without publishing, and the scheduler held a database transaction across external HTTP calls.
+- **What changed:**
+  - Fixed account linking: when an active login exists, the existing user is reactivated/password-updated instead of duplicated; a permission row is created for the employee.
+  - Added migration `007_employee_content_permissions.sql`: `employee_content_permissions` (create/edit/publish/approve, require-approval, assigned social platforms/accounts), defaults for existing employees, and a `partially_published` draft status.
+  - Added backend helpers and enforcement: permission loading, assigned-platform filtering, per-platform publishing helper, approval-request creation on submission, immediate publishing on approval with per-platform results, and self-approval prevention. Calendar posting now requires an active employee with publish permission and rejects approval-required employees with instructions to use Content Studio.
+  - Rewrote the scheduled publisher to use per-post short transactions, an advisory-lock leader (avoids duplicate publishing across workers), and no external HTTP call while holding row locks.
+  - Added `PATCH /api/employees/<id>/permissions/content` with validation that assigned Facebook/Instagram/TikTok accounts belong to the tenant.
+- **Database changes:** Applied migration `007_employee_content_permissions.sql` non-destructively; added default permission rows for existing employees. No tables were dropped and no data was reset.
+- **Frontend:** Added an employee content-permissions dialog (create/edit/publish/approval/approve, platform assignment), badges in the employee table, and per-platform publish result messaging in Content Studio and the Media Studio draft flow. Replaced browser alerts with toast notifications and a custom confirmation/prompt dialog across key flows.
+- **Tests performed:** Added `tests/test_employee_content_permissions.py` (4 tests): permission update, submission for approval queues jobs without publishing, approval returns per-platform results and updates the draft to `partially_published`, and the publishing helper reports one published plus one failed platform. Added Instagram tests (5) and ML/integration tests (5). Full suite: 77 tests OK. `py_compile` and `node --check` pass. The app was restarted and `/healthz` returned OK.
+
+## Phase 6/11: Backend, Scheduler, and Verification
+
+- **What was wrong:** The scheduler used one long-lived transaction across multiple provider HTTP calls and only started under `python app.py`; approval left jobs queued but unpublished.
+- **What changed:** Added per-post `publish_scheduled_post` transactions, an advisory-lock leader loop, a before-request scheduler start guarded by `TESTING`/`APP_DISABLE_SCHEDULER`, and immediate publishing on approval. Refactored platform publishing into shared helpers with cursor passing and normalized error codes.
+- **Database changes:** Migration 007 only; no reset/drop.
+- **Tests performed:** Full suite 77 tests OK; `py_compile` for Python, `node --check` for JavaScript, `/healthz` smoke test after restart, and live route/health checks (`/`, `/login`). External provider OAuth/publish tests were not run without credentials.
+
+## Phase 7: AI/ML Audit and Training Toolkit
+
+- **What was wrong:** The project had a trained intent model and local Qwen generation, but no reusable training/evaluation harness for content category, comment classification, security classification, or candidate matching. Deployment used keyword/rule fallbacks for CV screening and security inspection, and no model-integrity/availability reporting existed.
+- **What changed:** Added `AI_ML_LAB/classification/ml_toolkit.py` and `train_classifier.py` with labeled-data validation, deduplication, stratified 70/15/15 splits, class-minimum checks, TF-IDF + balanced logistic regression, validation/test precision/recall/F1, confusion matrices, majority-class baselines, dataset SHA-256, timestamped model/metadata versioning, and explicit failure without creating a model. Added `backend/ml_task_models.py` to load timestamped bundles with an explicit `available:false/fallback` response when no model exists. Integrated optional comment and security-event classification into `backend/local_ai_engine.py` while keeping rule-based screening. Documented the 18-task map, dataset contracts, leakage/imbalance/evaluation rules, and the fact that only the intent model is currently trained.
+- **Database changes:** None.
+- **Tests performed:** Added `tests/test_ml_toolkit.py` (3) and `tests/test_ml_integration.py` (2) using synthetic labeled data to verify the harness and optional backend loading. Full suite: 77 tests OK. The stored intent evaluation remains 100% on the curated near-template set with low mean confidence; this is not presented as general accuracy. No models were trained for tasks lacking real labeled data.
+
+## Phase 8: Unified Media Studio Additions
+
+- **What was wrong:** The image editor supported adjustments, crop, rotate/flip, overlay text, background/background removal, and export, but had no shapes or preset filters. The video panel only supported trim.
+- **What changed:** Added image filter presets (none/grayscale/sepia/vivid/noir/blur) and up to 20 rectangle/circle shapes with percentage positioning/color, all included in canvas exports and project save state. Backend `validate_editor_state` now allows and validates `filter_preset` and `shapes` (20-item limit, hex colors, numeric ranges).
+- **Not implemented:** Video split, subtitles, background music, transitions, and clip arrangement are not implemented; the video panel remains trim/export only. These are explicitly listed in `KNOWN_ISSUES.md` rather than exposed as fake controls.
+- **Database changes:** None (edit state is JSON in `media_editor_projects`).
+- **Tests performed:** Added editor validation tests (filter preset/shapes accepted; invalid properties/filter rejected). Full suite: 77 tests OK.
+
+## Phase 9: UI/UX Improvements
+
+- **What was wrong:** The app used browser `alert/confirm/prompt` for key actions and had no toast system; the employee management UI could not edit content permissions; content publish messages were generic and did not show per-platform outcomes.
+- **What changed:** Added a toast container and a custom accessible confirmation/prompt dialog, replaced key alert/confirm/prompt flows, added employee permissions UI with badges and an edit-access dialog, and updated Content Studio/Media Studio submit handlers to report published/scheduled/awaiting-approval/failed platforms separately. Added styles for permission controls, badges, toasts, and dialogs.
+- **Remaining limitation:** This is a design-system and workflow improvement across the existing pages, not a verified individual redesign of every one of the 14 pages. The original layout, navigation, and page-specific styling remain in place; a full page-by-page visual audit/redesign is still outstanding.
+- **Database changes:** None.
+- **Tests performed:** JavaScript syntax check and full Python test suite. Browser UI automated tests were not run.
+
+## Phase 10: Additional Features
+
+- Audit log, notifications, content version history (via saved media projects), employee activity (existing employee management/task pages), account health messaging, and scheduled-publish failure notifications were already present or are now exercised by the new publishing/approval flows. No unnecessary new external integrations were added.
+- **Remaining:** Global command palette, advanced search, automated reporting, data export/backup UI, and connection-health monitoring were not fully implemented and remain candidates for a future phase.
+
+## Phase 11: Final Verification (this session)
+
+- Python: `py_compile` passes for modified backend/AI files.
+- JavaScript: `node --check` passes for `dashboard.js`.
+- Tests: `77` tests pass (`unittest discover -s tests`).
+- Database: migration 007 applied; schema contains `employee_content_permissions` and default rows; no reset/drop.
+- Runtime: app restarted; `/healthz` returns `status: ok` with database OK and intent model loaded; `/` and `/login` return 200.
+- External APIs: live Facebook/Instagram/TikTok/Google OAuth and publishing were not tested because credentials and a public HTTPS tunnel were unavailable. Do not claim those integration tests passed.
+- Backup: a new non-destructive custom-format PostgreSQL dump was created at `backups/pre_phase5_20261216_<timestamp>.dump` (189,384 bytes) before the additive schema change. The earlier pre-audit and pre-migration 005 dumps remain.
+- Runtime: the Flask app is running on `127.0.0.1:5000` with the updated code; `/healthz` returns OK.

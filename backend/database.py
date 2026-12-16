@@ -1040,7 +1040,7 @@ def initialize_database():
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS provider_connections (
                     tenant_id BIGINT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
-                    provider VARCHAR(30) NOT NULL CHECK (provider IN ('google', 'meta', 'instagram', 'linkedin', 'tiktok')),
+                    provider VARCHAR(30) NOT NULL CHECK (provider IN ('google', 'meta', 'instagram', 'tiktok')),
                     external_account_id VARCHAR(255) NOT NULL,
                     account_name VARCHAR(255),
                     credentials_ciphertext TEXT NOT NULL,
@@ -1069,7 +1069,7 @@ def initialize_database():
             cursor.execute("ALTER TABLE provider_connections DROP CONSTRAINT IF EXISTS provider_connections_provider_check")
             cursor.execute("""
                 ALTER TABLE provider_connections ADD CONSTRAINT provider_connections_provider_check
-                CHECK (provider IN ('google', 'meta', 'instagram', 'linkedin', 'tiktok'))
+                CHECK (provider IN ('google', 'meta', 'instagram', 'tiktok'))
             """)
             # Do not report legacy or manually-created Instagram rows as
             # connected without a saved Instagram Login provider connection.

@@ -72,7 +72,7 @@ platform-specific drafts and submitted through the existing approval workflow.
 ## Provider account connections
 
 The Connected Apps and Social Accounts pages use server-side OAuth for Gmail,
-Facebook Pages, Instagram professional accounts, LinkedIn, and TikTok. Facebook
+Facebook Pages, Instagram professional accounts, and TikTok. Facebook
 uses Facebook Login; Instagram uses the separate Instagram Login product.
 Provider account IDs and encrypted tokens are stored in PostgreSQL with
 the tenant and connecting user. Create a Fernet key with the command shown beside
@@ -94,10 +94,6 @@ INSTAGRAM_APP_SECRET=
 INSTAGRAM_REDIRECT_URI=https://your-public-domain.example/api/integrations/instagram/callback
 INSTAGRAM_GRAPH_VERSION=v27.0
 INSTAGRAM_OAUTH_SCOPES=instagram_business_basic
-LINKEDIN_CLIENT_ID=
-LINKEDIN_CLIENT_SECRET=
-LINKEDIN_REDIRECT_URI=https://your-public-domain.example/api/integrations/linkedin/callback
-LINKEDIN_OAUTH_SCOPES=openid profile email w_member_social
 TIKTOK_CLIENT_KEY=
 TIKTOK_CLIENT_SECRET=
 TIKTOK_REDIRECT_URI=https://your-public-domain.example/api/integrations/tiktok/callback
@@ -117,7 +113,7 @@ Instagram Login and its separate redirect URI. Instagram requests
 `instagram_business_basic` and exchanges the code for a long-lived token before
 storing the Instagram professional account ID and username. Add
 `instagram_business_content_publish` only after enabling and approving publishing.
-For Meta, Instagram, LinkedIn, and TikTok, use the exact same publicly reachable HTTPS callback
+For Meta, Instagram, and TikTok, use the exact same publicly reachable HTTPS callback
 URL in the provider dashboard and `backend/.env`. A `127.0.0.1` callback cannot
 serve as a public HTTPS endpoint, and Flask's development server does not provide
 HTTPS. For local development, expose the running app through an HTTPS tunnel and
@@ -126,7 +122,7 @@ session cookies are host-scoped, so a localhost session cannot be reused by an
 ngrok callback. The callback returns to `/app#integrations`, and a mismatched
 starting hostname is reported without redirecting the user away from their
 current session. See the [Facebook Login HTTPS redirect requirement](https://developers.facebook.com/docs/facebook-login/changelog/).
-LinkedIn publishing access may require the relevant product approval. TikTok
+TikTok
 publishing requires its app product and approved scopes. Instagram Login does not
 require a Facebook Page to be linked to the Instagram professional account.
 Back up the encryption key in your secret manager: losing it makes stored provider

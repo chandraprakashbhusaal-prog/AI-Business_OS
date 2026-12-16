@@ -17,13 +17,15 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
+from ml_task_models import classification_payload
+
 LLM_URL = os.getenv("LOCAL_LLM_URL", "http://127.0.0.1:9931/v1/chat/completions")
 LLM_API_KEY = os.getenv("LOCAL_LLM_API_KEY", "").strip()
 LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M")
 LLM_TIMEOUT = max(5, int(os.getenv("LOCAL_LLM_TIMEOUT", "90")))
 LLM_MAX_TOKENS = max(64, int(os.getenv("LOCAL_LLM_MAX_TOKENS", "700")))
 LLM_TEMPERATURE = min(1.2, max(0.0, float(os.getenv("LOCAL_LLM_TEMPERATURE", "0.25"))))
-SUPPORTED_PLATFORMS = {"facebook", "instagram", "linkedin", "tiktok", "general"}
+SUPPORTED_PLATFORMS = {"facebook", "instagram", "tiktok", "general"}
 GENERATION_INTENTS = {"CREATE_CONTENT", "CREATE_JOB"}
 
 
@@ -100,12 +102,6 @@ def _qwen_request(
 
 def _platform_instructions(platform: str) -> str:
     rules = {
-        "linkedin": (
-            "Write a professional LinkedIn post. Lead with a strong, relevant opening; "
-            "use short readable paragraphs; explain value and relevant details; finish "
-            "with a clear call to action. Use at most 3-5 highly relevant hashtags. "
-            "Avoid clickbait and excessive emojis."
-        ),
         "facebook": (
             "Write a clear, friendly Facebook post for a real business page. Make it "
             "approachable and easy to scan, include the important details, and end with "
@@ -224,20 +220,6 @@ def _fallback_job_draft(
             "#Hiring #Internship #CareerOpportunity #Jobs"
         )
 
-    if platform == "linkedin":
-        return (
-            f"We're Hiring: {role}\n\n"
-            f"Company: {company}\n\n"
-            f"{company} is inviting applications for the position of {role}.\n\n"
-            "This opportunity is suitable for someone interested in contributing "
-            "to the team's work, developing practical skills and gaining relevant "
-            "professional experience."
-            f"{detail_section}\n\n"
-            "Further details about the application process can be shared by the "
-            "company through its official recruitment channels.\n\n"
-            "#Hiring #Careers #JobOpportunity"
-        )
-
     return (
         f"WE'RE HIRING!\n\n"
         f"Position: {role}\n"
@@ -321,8 +303,8 @@ If details are missing, omit them. Do not ask questions.
 TASK: WRITE THE REQUESTED SOCIAL MEDIA CONTENT.
 Write the requested post or caption itself, not a plan or explanation.
 Follow the user's topic, audience, tone and purpose.
-Make the writing substantial enough to be useful: normally 120–180 words for LinkedIn,
-80–140 words for Facebook, and 50–110 words for Instagram or TikTok. For a request
+Make the writing substantial enough to be useful: normally 80–140 words for Facebook,
+and 50–110 words for Instagram or TikTok. For a request
 explicitly asking for a short caption, headline, hook or slogan, keep it concise.
 Use paragraphs for a single message. Use numbered steps only when order matters;
 use numbered lists for ordered instructions and a • bullet for separate benefits or facts.
@@ -454,7 +436,7 @@ def generate_job_vacancy(
     command: str,
     business_name: str = "",
     extra_details: str = "",
-    platform: str = "linkedin",
+    platform: str = "facebook",
     content_type: str = "job vacancy",
 ) -> dict[str, Any]:
     return generate_ai_content(
@@ -790,6 +772,9 @@ def generate_comment_reply(
         "status": "suggested",
         "requires_user_review": True,
         "action_executed": False,
+        "comment_classification": classification_payload(
+            "comment_classification", [comment], ["text"]
+        ),
     }
 
 
@@ -869,6 +854,16 @@ def inspect_security_events(
     if not isinstance(events, list):
         raise ValueError("Security events must be a list.")
 
+    event_texts = [
+        _one_line(
+            event.get("message")
+            or event.get("event")
+            or event.get("details"),
+            1000,
+        )
+        for event in events
+        if isinstance(event, dict)
+    ]
     findings = []
 
     for index, event in enumerate(events):
@@ -943,9 +938,13 @@ def inspect_security_events(
         "events_checked": len(events),
         "findings_count": len(findings),
         "findings": findings,
+        "event_classifications": classification_payload(
+            "security_event_classification", event_texts, ["text"]
+        ),
         "note": (
-            "Rule-based screening only; absence of findings does not prove "
-            "the system is secure."
+            "Rule-based screening is always applied. A trained classifier, "
+            "when available, adds an explicit prediction; absence of findings "
+            "does not prove the system is secure."
         ),
     }
 

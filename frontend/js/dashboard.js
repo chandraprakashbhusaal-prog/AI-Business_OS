@@ -93,6 +93,104 @@ document.addEventListener("DOMContentLoaded", () => {
         return data;
     }
 
+    let uiDialogResolve = null;
+
+    function showToast(message, type = "success", duration = 4200) {
+        const container = getElement("toastContainer");
+        if (!container) return;
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+        const icon = document.createElement("span");
+        icon.className = "toast-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = type === "error" ? "!" : type === "warning" ? "!" : "✓";
+        const text = document.createElement("p");
+        text.textContent = message;
+        toast.append(icon, text);
+        container.appendChild(toast);
+        window.setTimeout(() => {
+            toast.classList.add("toast-out");
+            window.setTimeout(() => toast.remove(), 240);
+        }, duration);
+    }
+
+    function showUiDialog({
+        title = "Confirm",
+        message = "",
+        confirmText = "Confirm",
+        cancelText = "Cancel",
+        tone = "primary",
+        showInput = false,
+        inputPlaceholder = "",
+        inputValue = "",
+    } = {}) {
+        return new Promise(resolve => {
+            const dialog = getElement("uiDialog");
+            if (!dialog) {
+                resolve(false);
+                return;
+            }
+            const finish = value => {
+                dialog.hidden = true;
+                getElement("uiDialogInput").hidden = true;
+                uiDialogResolve = null;
+                resolve(value);
+            };
+            uiDialogResolve = finish;
+            getElement("uiDialogTitle").textContent = title;
+            getElement("uiDialogMessage").textContent = message;
+            const input = getElement("uiDialogInput");
+            input.hidden = !showInput;
+            input.value = inputValue;
+            input.placeholder = inputPlaceholder;
+            const confirm = getElement("uiDialogConfirm");
+            const cancel = getElement("uiDialogCancel");
+            confirm.textContent = confirmText;
+            confirm.className = tone === "danger" ? "danger-btn" : "primary-btn";
+            cancel.textContent = cancelText;
+            confirm.onclick = () => finish(true);
+            cancel.onclick = () => finish(false);
+            dialog.hidden = false;
+            if (showInput) input.focus();
+            else getElement("uiDialogCancel").focus();
+        });
+    }
+
+    function confirmDialog(options = {}) {
+        return showUiDialog({
+            title: options.title || "Confirm",
+            message: options.message || "",
+            confirmText: options.confirmText || "Confirm",
+            cancelText: options.cancelText || "Cancel",
+            tone: options.tone || "primary",
+        });
+    }
+
+    function promptDialog(options = {}) {
+        return showUiDialog({
+            title: options.title || "Enter a value",
+            message: options.message || "",
+            confirmText: options.confirmText || "Save",
+            cancelText: options.cancelText || "Cancel",
+            showInput: true,
+            inputPlaceholder: options.placeholder || "",
+            inputValue: options.value || "",
+        }).then(value => value ? getElement("uiDialogInput").value : null);
+    }
+
+    document.addEventListener("keydown", event => {
+        const dialog = getElement("uiDialog");
+        if (!dialog || dialog.hidden) return;
+        if (event.key === "Escape") {
+            event.preventDefault();
+            uiDialogResolve?.(false);
+        }
+        if (event.key === "Enter" && !getElement("uiDialogInput").hidden) {
+            event.preventDefault();
+            uiDialogResolve?.(true);
+        }
+    });
+
     function formatDate(value) {
         if (!value) return "—";
 
@@ -557,8 +655,9 @@ document.addEventListener("DOMContentLoaded", () => {
             currentUser = null;
             currentRole = null;
 
-            alert(
-                "Your session is not authenticated or your account role is unavailable. Please log in again."
+            showToast(
+                "Your session is not authenticated or your account role is unavailable. Please log in again.",
+                "error"
             );
 
             window.location.replace("/login.html");
@@ -818,18 +917,21 @@ document.addEventListener("DOMContentLoaded", () => {
     async function updateTenantApproval(requestId, action) {
 
         if (currentRole !== "super_admin") {
-            alert("Only Super Admin can approve tenant requests.");
+            showToast("Only Super Admin can approve tenant requests.", "error");
             return;
         }
 
         if (!requestId || !["approve", "reject"].includes(action)) {
-            alert("Invalid tenant approval request.");
+            showToast("Invalid tenant approval request.", "error");
             return;
         }
 
-        const confirmed = confirm(
-            `Are you sure you want to ${action} this tenant request?`
-        );
+        const confirmed = await confirmDialog({
+            title: action === "approve" ? "Approve tenant?" : "Reject tenant?",
+            message: `Are you sure you want to ${action} this tenant request?`,
+            confirmText: action === "approve" ? "Approve tenant" : "Reject tenant",
+            tone: action === "approve" ? "primary" : "danger",
+        });
 
         if (!confirmed) return;
 
@@ -1126,6 +1228,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 emailAccessCell.appendChild(emailAccess);
                 row.appendChild(emailAccessCell);
+
+                const accessCell = document.createElement("td");
+                const accessBadges = document.createElement("div");
+                accessBadges.className = "access-badges";
+                const addAccessBadge = (text, tone) => {
+                    const badge = document.createElement("span");
+                    badge.className = `access-badge ${tone}`;
+                    badge.textContent = text;
+                    accessBadges.appendChild(badge);
+                };
+                addAccessBadge(
+                    employee.can_publish ? "Publish allowed" : "No publish",
+                    employee.can_publish ? "access-green" : "access-red"
+                );
+                if (employee.require_approval) addAccessBadge("Approval required", "access-amber");
+                if (!employee.can_create_content) addAccessBadge("No create", "access-red");
+                const editAccess = document.createElement("button");
+                editAccess.type = "button";
+                editAccess.className = "secondary-btn small-btn";
+                editAccess.textContent = "Edit access";
+                editAccess.disabled = employee.status !== "active";
+                editAccess.title = employee.status !== "active"
+                    ? "Activate the employee before editing permissions."
+                    : "Edit content creation, publishing, approval, and platform permissions.";
+                editAccess.addEventListener("click", () => openEmployeePermissions(employee));
+                accessCell.append(accessBadges, editAccess);
+                row.appendChild(accessCell);
+
                 const actions = document.createElement("td");
                 const edit = document.createElement("button");
                 edit.type = "button";
@@ -1410,7 +1540,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 body: JSON.stringify({ status })
                             });
                             await loadTasks();
-                        } catch (error) { button.disabled = false; alert(error.message); }
+                        } catch (error) { button.disabled = false; showToast(error.message, "error"); }
                     });
                     card.appendChild(button);
                 });
@@ -1927,7 +2057,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         button.className = decision === "approved" ? "primary-btn" : "secondary-btn";
                         button.textContent = decision === "approved" ? "Approve" : "Reject";
                         button.addEventListener("click", async () => {
-                            const reason = window.prompt(decision === "rejected" ? "Enter rejection reason" : "Optional decision note");
+                            const reason = await promptDialog({
+                                title: decision === "rejected" ? "Reject leave request?" : "Decision note",
+                                message: decision === "rejected"
+                                    ? "Enter a reason for rejecting this request."
+                                    : "Add an optional note to the decision.",
+                                placeholder: decision === "rejected" ? "Reason required" : "Optional note",
+                                confirmText: decision === "rejected" ? "Reject request" : "Save decision",
+                            });
                             if (decision === "rejected" && !reason?.trim()) return;
                             try {
                                 await getJSON(`/api/leave/requests/${requestItem.id}/decision`, {
@@ -2567,7 +2704,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const callbackReason = params.get("reason");
         if (result && notice) {
             const providerKey = callbackProvider;
-            const provider = ({ gmail: "Gmail", google: "Gmail", meta: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", tiktok: "TikTok" })[providerKey] || "Meta";
+            const provider = ({ gmail: "Gmail", google: "Gmail", meta: "Facebook", instagram: "Instagram", tiktok: "TikTok" })[providerKey] || "Meta";
             const reason = callbackReason;
             const metaFailure = {
                 invalid_scope: "Meta rejected a Facebook permission. Check Facebook Login and the Page permissions enabled for this app.",
@@ -2609,18 +2746,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const pages = accounts.filter(item => item.provider === "meta");
             const instagram = accounts.filter(item => item.provider === "instagram");
             const google = accounts.filter(item => item.provider === "google");
-            const linkedin = accounts.filter(item => item.provider === "linkedin");
             const tiktok = accounts.filter(item => item.provider === "tiktok");
             const platformState = {
                 facebook: pages.length > 0,
                 instagram: instagram.length > 0,
                 gmail: gmailStatus.status === "connected",
-                linkedin: linkedin.length > 0,
                 tiktok: tiktok.length > 0
             };
             Object.entries(platformState).forEach(([platform, connected]) => {
                 const cards = document.querySelectorAll(`.social-card[data-platform="${platform}"], .integration-card[data-platform="${platform}"]`);
-                const providerAccounts = platform === "gmail" ? google : platform === "facebook" ? pages : platform === "instagram" ? instagram : platform === "linkedin" ? linkedin : platform === "tiktok" ? tiktok : [];
+                const providerAccounts = platform === "gmail" ? google : platform === "facebook" ? pages : platform === "instagram" ? instagram : platform === "tiktok" ? tiktok : [];
                 const pageConnectionError = platform === "facebook" && callbackProvider === "meta" && result === "error";
                 const instagramConnectionError = platform === "instagram" && callbackProvider === "instagram" && result === "error";
                 const failureLabel = pageConnectionError
@@ -2669,7 +2804,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         button.dataset.accountId = account.account_id;
                         button.textContent = `Disconnect ${account.account_name}`;
                         button.addEventListener("click", async () => {
-                            if (!window.confirm(`Disconnect ${account.account_name}?`)) return;
+                            if (!await confirmDialog({
+                                title: "Disconnect account?",
+                                message: `Disconnect ${account.account_name}? This will remove the company connection.`,
+                                confirmText: "Disconnect",
+                                tone: "danger",
+                            })) return;
                             try {
                                 await getJSON(`/api/integrations/${account.provider}/${encodeURIComponent(account.account_id)}`, { method: "DELETE" });
                                 await loadProviderConnections();
@@ -2683,14 +2823,19 @@ document.addEventListener("DOMContentLoaded", () => {
             if (gmailDisconnect) {
                 gmailDisconnect.hidden = google.length === 0;
                 gmailDisconnect.onclick = async () => {
-                    if (!google[0] || !window.confirm(`Disconnect ${google[0].account_name}?`)) return;
+                    if (!await confirmDialog({
+                        title: "Disconnect account?",
+                        message: `Disconnect ${google[0].account_name}? This will remove the company Gmail connection.`,
+                        confirmText: "Disconnect",
+                        tone: "danger",
+                    })) return;
                     try {
                         await getJSON(`/api/integrations/google/${encodeURIComponent(google[0].account_id)}`, { method: "DELETE" });
                         await loadProviderConnections();
                     } catch (error) { if (notice) notice.textContent = error.message; }
                 };
             }
-            const count = pages.length + instagram.length + (gmailStatus.status === "connected" ? 1 : 0) + linkedin.length + tiktok.length;
+            const count = pages.length + instagram.length + (gmailStatus.status === "connected" ? 1 : 0) + tiktok.length;
             setText("accountCount", `${count} Connected`);
         } catch (error) {
             if (notice && !notice.textContent) notice.textContent = `Could not load integrations: ${error.message}`;
@@ -2700,7 +2845,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-connect]").forEach(button => {
         button.addEventListener("click", () => {
             const requested = button.dataset.connect;
-            const provider = requested === "gmail" || requested === "google" ? "google" : ["facebook", "meta"].includes(requested) ? "meta" : ["instagram", "linkedin", "tiktok"].includes(requested) ? requested : null;
+            const provider = requested === "gmail" || requested === "google" ? "google" : ["facebook", "meta"].includes(requested) ? "meta" : ["instagram", "tiktok"].includes(requested) ? requested : null;
             if (!provider) {
                 setText("integrationNotice", `${requested} connection is not implemented yet.`);
                 return;
@@ -2773,7 +2918,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const confirmation = employeeIds.length
             ? `Send one email to ${recipientLabel}? The selected employees will not see each other's addresses.`
             : `Send this email to ${recipientLabel}? Review the recipient, subject, and content before confirming.`;
-        if (!window.confirm(confirmation)) return;
+        const confirmed = await confirmDialog({
+            title: "Confirm sending email?",
+            message: confirmation,
+            confirmText: "Send email",
+            tone: "primary",
+        });
+        if (!confirmed) return;
         button.disabled = true;
         setText("gmailComposeMessage", "Sending…");
         try {
@@ -3059,9 +3210,104 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-   
-// ==========================================
-// 9. AI ASSISTANT AND CHAT HISTORY
+    const permissionsPanel = getElement("employeePermissionsPanel");
+    const permissionsForm = getElement("employeePermissionsForm");
+    let permissionsEmployeeId = null;
+
+    function setEmployeePermissionsDialog(open, employee) {
+        if (!permissionsPanel || !employeePage) return;
+        permissionsPanel.hidden = !open;
+        if (open) {
+            permissionsEmployeeId = employee ? employee.id : null;
+            getElement("employeePermissionsEmployeeId").value = employee ? employee.id : "";
+            getElement("permCanCreate").checked = Boolean(employee.can_create_content);
+            getElement("permCanEdit").checked = Boolean(employee.can_edit_drafts);
+            getElement("permCanPublish").checked = Boolean(employee.can_publish);
+            getElement("permRequireApproval").checked = Boolean(employee.require_approval);
+            getElement("permCanApprove").checked = Boolean(employee.can_approve_content);
+            const assigned = (employee.assigned_social_accounts || []).map(item =>
+                typeof item === "string" ? item : item.platform
+            );
+            const platforms = new Set(assigned);
+            const restrictToAssigned = platforms.size > 0;
+            ["facebook", "instagram", "tiktok"].forEach(platform => {
+                const input = permissionsPanel.querySelector(`input[value="${platform}"]`);
+                if (input) input.checked = !restrictToAssigned || platforms.has(platform);
+            });
+            setText("employeePermissionsDescription",
+                employee ? `Editing permissions for ${employee.full_name}.` :
+                    "Control what this employee can create, edit, publish, and approve.");
+            getElement("employeePermissionsMessage").textContent = "";
+            permissionsPanel.scrollTop = 0;
+        } else {
+            permissionsForm?.reset();
+            permissionsEmployeeId = null;
+        }
+    }
+
+    function openEmployeePermissions(employee) {
+        setEmployeePermissionsDialog(true, employee);
+    }
+
+    getElement("closeEmployeePermissionsBtn")?.addEventListener("click", () => {
+        setEmployeePermissionsDialog(false);
+    });
+    employeePage?.addEventListener("click", event => {
+        if (event.target === permissionsPanel && permissionsPanel && !permissionsPanel.hidden) {
+            setEmployeePermissionsDialog(false);
+        }
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && permissionsPanel && !permissionsPanel.hidden) {
+            setEmployeePermissionsDialog(false);
+        }
+    });
+
+    permissionsForm?.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!permissionsEmployeeId) return;
+        const button = permissionsForm.querySelector('button[type="submit"]');
+        const message = getElement("employeePermissionsMessage");
+        const assigned = Array.from(
+            permissionsPanel.querySelectorAll("#permissionPlatforms input[type=checkbox]:checked")
+        ).map(input => input.value).filter(value =>
+            ["facebook", "instagram", "tiktok"].includes(value)
+        );
+        if (!assigned.length && getElement("permCanPublish").checked) {
+            message.textContent = "Select at least one social platform, or turn off publish permission.";
+            return;
+        }
+        button.disabled = true;
+        button.textContent = "Saving…";
+        message.textContent = "";
+        try {
+            const result = await getJSON(
+                `/api/employees/${permissionsEmployeeId}/permissions/content`,
+                {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        can_create_content: getElement("permCanCreate").checked,
+                        can_edit_drafts: getElement("permCanEdit").checked,
+                        can_publish: getElement("permCanPublish").checked,
+                        require_approval: getElement("permRequireApproval").checked,
+                        can_approve_content: getElement("permCanApprove").checked,
+                        assigned_social_accounts: assigned,
+                    })
+                }
+            );
+            message.textContent = "Content permissions saved.";
+            setEmployeePermissionsDialog(false);
+            await loadEmployees();
+            setText("employeeManagementMessage",
+                `Permissions updated for ${result.employee_id ? "the employee" : ""}.`);
+        } catch (error) {
+            message.textContent = error.message || "Could not save permissions.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save content permissions";
+        }
+    });
 // ==========================================
 
 const chatForm = getElement("chatForm");
@@ -3135,7 +3381,7 @@ function renderConversation(conversation) {
                     setValue("gmailSubject", draft.subject);
                     setValue("gmailBody", draft.body);
                     getElement("gmailComposeForm").dataset.emailId = draft.id;
-                } catch (error) { window.alert(error.message); }
+                } catch (error) { showToast(error.message, "error"); }
                 finally { review.disabled = false; }
             });
             row.appendChild(review);
@@ -3475,7 +3721,7 @@ deleteCurrentChatBtn?.addEventListener("click", async () => {
         currentChatId = null;
         startNewChat();
     } catch (error) {
-        window.alert(error.message || "Unable to delete this conversation.");
+        showToast(error.message || "Unable to delete this conversation.", "error");
     } finally {
         deleteCurrentChatBtn.disabled = false;
         renderChatHistory();
@@ -3848,7 +4094,9 @@ loadChatHistory();
             overlay_color: "#ffffff",
             overlay_x: 50,
             overlay_y: 92,
-            background_color: ""
+            background_color: "",
+            filter_preset: "none",
+            shapes: []
         };
     }
 
@@ -3859,6 +4107,15 @@ loadChatHistory();
             if (input) input.value = String(editorImageState[name]);
             setText(`editor${name[0].toUpperCase()}${name.slice(1)}Value`, `${editorImageState[name]}%`);
         });
+        const filterPreset = getElement("editorFilterPreset");
+        if (filterPreset) filterPreset.value = editorImageState.filter_preset || "none";
+        const shapesStatus = getElement("editorShapesStatus");
+        if (shapesStatus) {
+            const count = (editorImageState.shapes || []).length;
+            shapesStatus.textContent = count
+                ? `${count} shape(s) applied. Shapes are included in the exported image.`
+                : "No shapes.";
+        }
         setValue("editorOverlayText", editorImageState.overlay_text || "");
         setValue("editorCropX", editorImageState.crop_x);
         setValue("editorCropY", editorImageState.crop_y);
@@ -3879,6 +4136,15 @@ loadChatHistory();
         if (undo) undo.disabled = !editorImageUndo.length;
         if (redo) redo.disabled = !editorImageRedo.length;
     }
+
+    const IMAGE_FILTER_PRESETS = {
+        none: "",
+        grayscale: "grayscale(1)",
+        sepia: "sepia(1)",
+        vivid: "saturate(1.8) contrast(1.1)",
+        noir: "grayscale(1) contrast(1.45)",
+        blur: "blur(2px)",
+    };
 
     function renderEditorImage() {
         if (!editorSourceImage || !editorCanvas || !editorContext || !editorImageState) return;
@@ -3910,12 +4176,39 @@ loadChatHistory();
         editorContext.translate(editorCanvas.width / 2, editorCanvas.height / 2);
         editorContext.rotate(rotation * Math.PI / 180);
         editorContext.scale(editorImageState.flip_x ? -1 : 1, 1);
-        editorContext.filter = `brightness(${editorImageState.brightness}%) contrast(${editorImageState.contrast}%) saturate(${editorImageState.saturation}%)`;
+        editorContext.filter = [
+            IMAGE_FILTER_PRESETS[editorImageState.filter_preset] || "",
+            `brightness(${editorImageState.brightness}%)`,
+            `contrast(${editorImageState.contrast}%)`,
+            `saturate(${editorImageState.saturation}%)`,
+        ].filter(Boolean).join(" ");
         editorContext.drawImage(
             editorSourceImage, cropX, cropY, cropWidth, cropHeight,
             -cropWidth / 2, -cropHeight / 2, cropWidth, cropHeight
         );
         editorContext.restore();
+        for (const shape of editorImageState.shapes || []) {
+            const x = editorCanvas.width * (Number(shape.x) / 100);
+            const y = editorCanvas.height * (Number(shape.y) / 100);
+            const width = editorCanvas.width * (Number(shape.width) / 100);
+            const height = editorCanvas.height * (Number(shape.height) / 100);
+            editorContext.fillStyle = shape.color;
+            if (shape.type === "circle") {
+                editorContext.beginPath();
+                editorContext.ellipse(
+                    x + width / 2,
+                    y + height / 2,
+                    Math.abs(width) / 2,
+                    Math.abs(height) / 2,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+                editorContext.fill();
+            } else {
+                editorContext.fillRect(x, y, width, height);
+            }
+        }
         const overlayText = String(editorImageState.overlay_text || "").trim();
         if (overlayText) {
             const fontSize = Math.max(20, Math.round(editorCanvas.width * 0.045));
@@ -4143,6 +4436,25 @@ loadChatHistory();
         addListener(id, "input", event => changeEditorImageState({ [name]: Number(event.currentTarget.value) }, name));
         addListener(id, "change", () => { lastEditorImageField = null; });
     });
+    addListener("editorFilterPreset", "change", event => {
+        changeEditorImageState({ filter_preset: event.currentTarget.value }, "filter_preset");
+    });
+    addListener("addEditorShape", "click", () => {
+        if (!editorImageState) return;
+        const shape = {
+            type: getElement("editorShapeType").value,
+            color: getElement("editorShapeColor").value,
+            x: Number(getElement("editorShapeX").value),
+            y: Number(getElement("editorShapeY").value),
+            width: Number(getElement("editorShapeWidth").value),
+            height: Number(getElement("editorShapeHeight").value),
+        };
+        const shapes = [...(editorImageState.shapes || []), shape];
+        changeEditorImageState({ shapes }, "shapes");
+    });
+    addListener("clearEditorShapes", "click", () => {
+        if (editorImageState) changeEditorImageState({ shapes: [] }, "shapes");
+    });
     addListener("editorOverlayText", "input", event => {
         changeEditorImageState({ overlay_text: event.currentTarget.value.slice(0, 120) }, "overlay_text");
     });
@@ -4351,8 +4663,11 @@ loadChatHistory();
             return;
         }
         button.disabled = true;
-        let drafts = [];
-        let submitted = 0;
+        const drafts = [];
+        const published = [];
+        const scheduled = [];
+        const pendingApproval = [];
+        const failures = [];
         try {
             const result = await getJSON("/api/content/drafts", {
                 method: "POST",
@@ -4365,21 +4680,40 @@ loadChatHistory();
                     media_ids: [mediaId]
                 })
             });
-            drafts = result.drafts || [];
+            drafts.push(...(result.drafts || []));
             for (const draft of drafts) {
                 try {
-                    await getJSON(`/api/content/drafts/${draft.id}/submit`, { method: "POST" });
-                    submitted += 1;
+                    const submitted = await getJSON(`/api/content/drafts/${draft.id}/submit`, { method: "POST" });
+                    if (submitted.status === "pending_approval") {
+                        pendingApproval.push(draft.platform);
+                    } else if (submitted.status === "scheduled") {
+                        scheduled.push(draft.platform);
+                    } else {
+                        for (const job of submitted.publishing_jobs || []) {
+                            if (job.status === "PUBLISHED") published.push(job.platform);
+                            else failures.push(`${job.platform}: ${job.error || "publishing failed"}`);
+                        }
+                    }
                 } catch (error) {
-                    setText("editorDraftStatus", `${submitted} of ${drafts.length} drafts were published or scheduled. ${draft.platform} failed: ${error.message}`);
-                    return;
+                    failures.push(`${draft.platform}: ${error.message}`);
                 }
             }
-            setText("editorDraftStatus", `${submitted} platform draft(s) published or scheduled. Results are saved in Content Calendar.`);
+            const parts = [];
+            if (published.length) parts.push(`Published: ${published.join(", ")}`);
+            if (scheduled.length) parts.push(`Scheduled: ${scheduled.join(", ")}`);
+            if (pendingApproval.length) parts.push(`Awaiting approval: ${pendingApproval.join(", ")}`);
+            if (failures.length) parts.push(`Failed: ${failures.join("; ")}`);
+            const message = parts.length
+                ? parts.join(". ") + "."
+                : "No platform drafts were submitted.";
+            setText("editorDraftStatus", message);
+            showToast(message, failures.length ? "error" : "success");
         } catch (error) {
-            setText("editorDraftStatus", drafts.length
-                ? `Drafts were created, but approval submission did not finish: ${error.message}`
-                : `Could not create platform drafts: ${error.message}`);
+            const message = drafts.length
+                ? `Drafts were created, but submission did not finish: ${error.message}`
+                : `Could not create platform drafts: ${error.message}`;
+            setText("editorDraftStatus", message);
+            showToast(message, "error");
         } finally {
             button.disabled = !editorSourceMediaId;
         }
@@ -4404,6 +4738,9 @@ loadChatHistory();
         }
         button.disabled = true;
         button.textContent = "Publishing…";
+        const results = [];
+        const pendingApproval = [];
+        const failures = [];
         (async () => {
             try {
                 for (const item of items) {
@@ -4412,11 +4749,32 @@ loadChatHistory();
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ content: item.content })
                     });
-                    await getJSON(`/api/content/drafts/${item.id}/submit`, { method: "POST" });
+                    const submitted = await getJSON(`/api/content/drafts/${item.id}/submit`, { method: "POST" });
+                    if (submitted.status === "pending_approval") {
+                        pendingApproval.push(item.id);
+                        continue;
+                    }
+                    if (submitted.status === "scheduled") {
+                        results.push(`draft ${item.id}: scheduled`);
+                        continue;
+                    }
+                    for (const job of submitted.publishing_jobs || []) {
+                        if (job.status === "PUBLISHED") results.push(`${job.platform}: published`);
+                        else failures.push(`${job.platform}: ${job.error || "publishing failed"}`);
+                    }
                 }
-                setText("publishStatus", "Drafts published or scheduled directly. No CEO approval is required.");
+                const parts = [];
+                if (results.length) parts.push(`Published: ${results.join(", ")}`);
+                if (pendingApproval.length) parts.push(`Awaiting approval: ${pendingApproval.join(", ")}`);
+                if (failures.length) parts.push(`Failed: ${failures.join("; ")}`);
+                const message = parts.length
+                    ? parts.join(". ") + "."
+                    : "No drafts were submitted.";
+                setText("publishStatus", message);
+                showToast(message, failures.length ? "error" : "success");
             } catch (error) {
                 setText("publishStatus", error.message || "Unable to publish or schedule drafts.");
+                showToast(error.message || "Unable to publish or schedule drafts.", "error");
             } finally {
                 button.disabled = false;
                 button.textContent = "Publish / Schedule";
@@ -4473,7 +4831,7 @@ loadChatHistory();
                 calendarForm.reset();
             } catch (error) {
                 console.error("Unable to save scheduled post:", error);
-                alert(error.message);
+                showToast(error.message, "error");
             }
         });
     }
@@ -4515,7 +4873,7 @@ loadChatHistory();
                             await getJSON(`/api/calendar/posts/${post.id}/publish`, { method: "POST" });
                             await loadCalendarPosts();
                         } catch (error) {
-                            alert(error.message);
+                            showToast(error.message, "error");
                             publish.disabled = false;
                         }
                     });
@@ -4531,7 +4889,7 @@ loadChatHistory();
                             await getJSON(`/api/calendar/posts/${post.id}`, { method: "DELETE" });
                             await loadCalendarPosts();
                         } catch (error) {
-                            alert(error.message);
+                            showToast(error.message, "error");
                             remove.disabled = false;
                         }
                     });
@@ -4608,9 +4966,12 @@ loadChatHistory();
 
     addListener("logoutBtn", "click", async () => {
 
-        const confirmed = confirm(
-            "Are you sure you want to log out?"
-        );
+        const confirmed = await confirmDialog({
+            title: "Log out?",
+            message: "Are you sure you want to log out?",
+            confirmText: "Log out",
+            tone: "primary",
+        });
 
         if (!confirmed) return;
 
@@ -4625,13 +4986,13 @@ loadChatHistory();
                 return;
             }
 
-            alert(data.message || "Unable to log out. Please try again.");
+            showToast(data.message || "Unable to log out. Please try again.", "error");
 
         } catch (error) {
 
             console.error("Logout error:", error);
 
-            alert(error.message || "Could not contact the server.");
+            showToast(error.message || "Could not contact the server.", "error");
         }
     });
 
