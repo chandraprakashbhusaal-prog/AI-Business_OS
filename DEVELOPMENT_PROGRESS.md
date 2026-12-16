@@ -82,3 +82,10 @@
 - External APIs: live Facebook/Instagram/TikTok/Google OAuth and publishing were not tested because credentials and a public HTTPS tunnel were unavailable. Do not claim those integration tests passed.
 - Backup: a new non-destructive custom-format PostgreSQL dump was created at `backups/pre_phase5_20261216_<timestamp>.dump` (189,384 bytes) before the additive schema change. The earlier pre-audit and pre-migration 005 dumps remain.
 - Runtime: the Flask app is running on `127.0.0.1:5000` with the updated code; `/healthz` returns OK.
+
+## Phase 12: Navigation and LinkedIn Dataset Cleanup
+
+- Added searchable navigation with `/` keyboard focus, expandable/collapsible navigation groups, persistent expanded-state preferences, pinned/favorite modules, and compact-mode tooltips.
+- Added a dedicated navigation search control and pinned-navigation styling to the existing enterprise sidebar.
+- Removed LinkedIn-labelled rows from raw and processed ML datasets and removed the LinkedIn notebook token. Active backend/frontend and ML dataset searches now return no LinkedIn references; the migration remains as an intentional database purge.
+- Restarted the Flask app with the scheduler disabled for smoke testing and confirmed `/healthz`, `/`, and `/login` return HTTP 200.

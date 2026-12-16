@@ -68,6 +68,118 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch {}
     }
 
+    const navigationSearch = getElement("navigationSearch");
+    const pinnedNavigation = new Set();
+    try {
+        JSON.parse(localStorage.getItem("aibsm-pinned-navigation") || "[]")
+            .forEach(page => pinnedNavigation.add(String(page)));
+    } catch {}
+
+    document.querySelectorAll(".nav-link[data-page]").forEach(link => {
+        const label = link.textContent.trim();
+        link.title = label;
+
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "nav-pin";
+        pin.setAttribute("aria-label", `${pinnedNavigation.has(link.dataset.page) ? "Unpin" : "Pin"} ${label}`);
+        pin.title = pin.getAttribute("aria-label");
+        pin.textContent = pinnedNavigation.has(link.dataset.page) ? "★" : "☆";
+        link.appendChild(pin);
+
+        if (pinnedNavigation.has(link.dataset.page)) {
+            link.classList.add("nav-pinned");
+        }
+
+        pin.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            const isPinned = pinnedNavigation.has(link.dataset.page);
+            if (isPinned) {
+                pinnedNavigation.delete(link.dataset.page);
+            } else {
+                pinnedNavigation.add(link.dataset.page);
+            }
+            const pinned = pinnedNavigation.has(link.dataset.page);
+            link.classList.toggle("nav-pinned", pinned);
+            pin.textContent = pinned ? "★" : "☆";
+            pin.setAttribute("aria-label", `${pinned ? "Unpin" : "Pin"} ${label}`);
+            pin.title = pin.getAttribute("aria-label");
+            try {
+                localStorage.setItem(
+                    "aibsm-pinned-navigation",
+                    JSON.stringify([...pinnedNavigation])
+                );
+            } catch {}
+        });
+    });
+
+    const filterNavigation = query => {
+        const normalized = query.trim().toLowerCase();
+        document.querySelectorAll(".nav-section").forEach(section => {
+            let visibleLinks = 0;
+            section.querySelectorAll(".nav-link[data-page]").forEach(link => {
+                const matches = !normalized || link.textContent.toLowerCase().includes(normalized);
+                link.classList.toggle("nav-search-hidden", !matches);
+                if (matches) visibleLinks += 1;
+            });
+            section.querySelectorAll(".nav-group-toggle").forEach(button => {
+                let sibling = button.nextElementSibling;
+                let hasVisibleMatch = false;
+                while (sibling && !sibling.classList.contains("nav-group-toggle") && !sibling.classList.contains("nav-section")) {
+                    if (sibling.classList.contains("nav-link") &&
+                        !sibling.classList.contains("nav-search-hidden")) {
+                        hasVisibleMatch = true;
+                    }
+                    sibling = sibling.nextElementSibling;
+                }
+                button.hidden = Boolean(normalized) && !hasVisibleMatch;
+            });
+            section.hidden = Boolean(normalized) && visibleLinks === 0;
+        });
+    };
+
+    navigationSearch?.addEventListener("input", event => {
+        filterNavigation(event.target.value);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "/" &&
+            !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+            event.preventDefault();
+            navigationSearch?.focus();
+        }
+    });
+
+    document.querySelectorAll(".nav-group-toggle").forEach(button => {
+        const key = `aibsm-nav-group-${button.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+        let expanded = true;
+        try {
+            expanded = localStorage.getItem(key) !== "0";
+        } catch {}
+        button.setAttribute("aria-expanded", String(expanded));
+
+        const applyExpandedState = isExpanded => {
+            button.setAttribute("aria-expanded", String(isExpanded));
+            let sibling = button.nextElementSibling;
+            while (sibling && !sibling.classList.contains("nav-group-toggle")) {
+                if (sibling.classList.contains("nav-link")) {
+                    sibling.classList.toggle("nav-group-hidden", !isExpanded);
+                }
+                sibling = sibling.nextElementSibling;
+            }
+        };
+
+        applyExpandedState(expanded);
+        button.addEventListener("click", () => {
+            const isExpanded = button.getAttribute("aria-expanded") !== "true";
+            applyExpandedState(isExpanded);
+            try {
+                localStorage.setItem(key, isExpanded ? "1" : "0");
+            } catch {}
+        });
+    });
+
     async function getJSON(url, options = {}) {
         const response = await fetch(url, {
             credentials: "same-origin",

@@ -249,16 +249,6 @@ Write a Facebook post introducing our new product.,CREATE_CONTENT
 Write a Facebook post introducing a seasonal discount.,CREATE_CONTENT
 Write a Facebook post introducing customer success stories.,CREATE_CONTENT
 Write a Facebook post introducing our company values.,CREATE_CONTENT
-Prepare LinkedIn content about a new service.,CREATE_CONTENT
-Prepare LinkedIn content about a limited-time offer.,CREATE_CONTENT
-Prepare LinkedIn content about an upcoming event.,CREATE_CONTENT
-Prepare LinkedIn content about a customer testimonial.,CREATE_CONTENT
-Prepare LinkedIn content about our latest promotion.,CREATE_CONTENT
-Prepare LinkedIn content about our new product.,CREATE_CONTENT
-Prepare LinkedIn content about a seasonal discount.,CREATE_CONTENT
-Prepare LinkedIn content about customer success stories.,CREATE_CONTENT
-Prepare LinkedIn content about our company values.,CREATE_CONTENT
-Prepare LinkedIn content about a product launch.,CREATE_CONTENT
 Give me a creative post idea for a limited-time offer.,CREATE_CONTENT
 Give me a creative post idea for an upcoming event.,CREATE_CONTENT
 Give me a creative post idea for a customer testimonial.,CREATE_CONTENT
@@ -409,12 +399,10 @@ Publish the approved post about the holiday campaign.,PUBLISH_CONTENT
 Publish the approved post about the latest promotion.,PUBLISH_CONTENT
 Publish the approved post about the company news.,PUBLISH_CONTENT
 Publish the approved post about the sale announcement.,PUBLISH_CONTENT
-Post the prepared content about the weekend offer on LinkedIn.,PUBLISH_CONTENT
 Post the prepared content about the event announcement on our business page.,PUBLISH_CONTENT
 Post the prepared content about the new service on the company account.,PUBLISH_CONTENT
 Post the prepared content about the hiring update on Facebook.,PUBLISH_CONTENT
 Post the prepared content about the customer story on Instagram.,PUBLISH_CONTENT
-Post the prepared content about the holiday campaign on LinkedIn.,PUBLISH_CONTENT
 Post the prepared content about the latest promotion on our business page.,PUBLISH_CONTENT
 Post the prepared content about the company news on the company account.,PUBLISH_CONTENT
 Post the prepared content about the sale announcement on Facebook.,PUBLISH_CONTENT
@@ -430,12 +418,10 @@ Schedule the approved the sale announcement post for next Monday.,PUBLISH_CONTEN
 Schedule the approved the product launch post for tonight.,PUBLISH_CONTENT
 Schedule the approved the weekend offer post for tomorrow morning.,PUBLISH_CONTENT
 Share the existing the new service update on Instagram.,PUBLISH_CONTENT
-Share the existing the hiring update update on LinkedIn.,PUBLISH_CONTENT
 Share the existing the customer story update on our business page.,PUBLISH_CONTENT
 Share the existing the holiday campaign update on the company account.,PUBLISH_CONTENT
 Share the existing the latest promotion update on Facebook.,PUBLISH_CONTENT
 Share the existing the company news update on Instagram.,PUBLISH_CONTENT
-Share the existing the sale announcement update on LinkedIn.,PUBLISH_CONTENT
 Share the existing the product launch update on our business page.,PUBLISH_CONTENT
 Share the existing the weekend offer update on the company account.,PUBLISH_CONTENT
 Share the existing the event announcement update on Facebook.,PUBLISH_CONTENT
@@ -443,12 +429,10 @@ Publish this draft about the hiring update to our business page.,PUBLISH_CONTENT
 Publish this draft about the customer story to the company account.,PUBLISH_CONTENT
 Publish this draft about the holiday campaign to Facebook.,PUBLISH_CONTENT
 Publish this draft about the latest promotion to Instagram.,PUBLISH_CONTENT
-Publish this draft about the company news to LinkedIn.,PUBLISH_CONTENT
 Publish this draft about the sale announcement to our business page.,PUBLISH_CONTENT
 Publish this draft about the product launch to the company account.,PUBLISH_CONTENT
 Publish this draft about the weekend offer to Facebook.,PUBLISH_CONTENT
 Publish this draft about the event announcement to Instagram.,PUBLISH_CONTENT
-Publish this draft about the new service to LinkedIn.,PUBLISH_CONTENT
 Post our ready-made the customer story announcement.,PUBLISH_CONTENT
 Post our ready-made the holiday campaign announcement.,PUBLISH_CONTENT
 Post our ready-made the latest promotion announcement.,PUBLISH_CONTENT
@@ -472,12 +456,10 @@ Schedule the prepared post about the customer story for Friday at 10 AM.,PUBLISH
 Put the approved the latest promotion content live on the company account.,PUBLISH_CONTENT
 Put the approved the company news content live on Facebook.,PUBLISH_CONTENT
 Put the approved the sale announcement content live on Instagram.,PUBLISH_CONTENT
-Put the approved the product launch content live on LinkedIn.,PUBLISH_CONTENT
 Put the approved the weekend offer content live on our business page.,PUBLISH_CONTENT
 Put the approved the event announcement content live on the company account.,PUBLISH_CONTENT
 Put the approved the new service content live on Facebook.,PUBLISH_CONTENT
 Put the approved the hiring update content live on Instagram.,PUBLISH_CONTENT
-Put the approved the customer story content live on LinkedIn.,PUBLISH_CONTENT
 Put the approved the holiday campaign content live on our business page.,PUBLISH_CONTENT
 Share the finalized the company news caption with our audience.,PUBLISH_CONTENT
 Share the finalized the sale announcement caption with our audience.,PUBLISH_CONTENT
@@ -501,20 +483,16 @@ Publish the saved the latest promotion campaign post.,PUBLISH_CONTENT
 Publish the saved the company news campaign post.,PUBLISH_CONTENT
 Upload and publish the approved the product launch post on Facebook.,PUBLISH_CONTENT
 Upload and publish the approved the weekend offer post on Instagram.,PUBLISH_CONTENT
-Upload and publish the approved the event announcement post on LinkedIn.,PUBLISH_CONTENT
 Upload and publish the approved the new service post on our business page.,PUBLISH_CONTENT
 Upload and publish the approved the hiring update post on the company account.,PUBLISH_CONTENT
 Upload and publish the approved the customer story post on Facebook.,PUBLISH_CONTENT
 Upload and publish the approved the holiday campaign post on Instagram.,PUBLISH_CONTENT
-Upload and publish the approved the latest promotion post on LinkedIn.,PUBLISH_CONTENT
 Upload and publish the approved the company news post on our business page.,PUBLISH_CONTENT
 Upload and publish the approved the sale announcement post on the company account.,PUBLISH_CONTENT
-Send the prepared the weekend offer post to our LinkedIn page.,PUBLISH_CONTENT
 Send the prepared the event announcement post to our our business page page.,PUBLISH_CONTENT
 Send the prepared the new service post to our the company account page.,PUBLISH_CONTENT
 Send the prepared the hiring update post to our Facebook page.,PUBLISH_CONTENT
 Send the prepared the customer story post to our Instagram page.,PUBLISH_CONTENT
-Send the prepared the holiday campaign post to our LinkedIn page.,PUBLISH_CONTENT
 Send the prepared the latest promotion post to our our business page page.,PUBLISH_CONTENT
 Send the prepared the company news post to our the company account page.,PUBLISH_CONTENT
 Send the prepared the sale announcement post to our Facebook page.,PUBLISH_CONTENT
@@ -543,12 +521,10 @@ Schedule our finalized the hiring update announcement on our business page.,PUBL
 Schedule our finalized the customer story announcement on the company account.,PUBLISH_CONTENT
 Schedule our finalized the holiday campaign announcement on Facebook.,PUBLISH_CONTENT
 Schedule our finalized the latest promotion announcement on Instagram.,PUBLISH_CONTENT
-Schedule our finalized the company news announcement on LinkedIn.,PUBLISH_CONTENT
 Schedule our finalized the sale announcement announcement on our business page.,PUBLISH_CONTENT
 Schedule our finalized the product launch announcement on the company account.,PUBLISH_CONTENT
 Schedule our finalized the weekend offer announcement on Facebook.,PUBLISH_CONTENT
 Schedule our finalized the event announcement announcement on Instagram.,PUBLISH_CONTENT
-Schedule our finalized the new service announcement on LinkedIn.,PUBLISH_CONTENT
 Post the approved campaign update about the customer story.,PUBLISH_CONTENT
 Post the approved campaign update about the holiday campaign.,PUBLISH_CONTENT
 Post the approved campaign update about the latest promotion.,PUBLISH_CONTENT
@@ -559,12 +535,10 @@ Post the approved campaign update about the weekend offer.,PUBLISH_CONTENT
 Post the approved campaign update about the event announcement.,PUBLISH_CONTENT
 Post the approved campaign update about the new service.,PUBLISH_CONTENT
 Post the approved campaign update about the hiring update.,PUBLISH_CONTENT
-Release the saved the holiday campaign post on LinkedIn.,PUBLISH_CONTENT
 Release the saved the latest promotion post on our business page.,PUBLISH_CONTENT
 Release the saved the company news post on the company account.,PUBLISH_CONTENT
 Release the saved the sale announcement post on Facebook.,PUBLISH_CONTENT
 Release the saved the product launch post on Instagram.,PUBLISH_CONTENT
-Release the saved the weekend offer post on LinkedIn.,PUBLISH_CONTENT
 Release the saved the event announcement post on our business page.,PUBLISH_CONTENT
 Release the saved the new service post on the company account.,PUBLISH_CONTENT
 Release the saved the hiring update post on Facebook.,PUBLISH_CONTENT
@@ -1669,16 +1643,6 @@ Generate a job listing for a cybersecurity analyst.,CREATE_JOB
 Generate a job listing for a sales associate.,CREATE_JOB
 Generate a job listing for a UI designer.,CREATE_JOB
 Generate a job listing for a data analyst.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a customer support officer.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a network technician.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a content creator.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a Python developer.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a marketing executive.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a cybersecurity analyst.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a sales associate.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a UI designer.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a data analyst.,CREATE_JOB
-Prepare a LinkedIn vacancy post for a HR assistant.,CREATE_JOB
 Draft an employment advertisement for a network technician.,CREATE_JOB
 Draft an employment advertisement for a content creator.,CREATE_JOB
 Draft an employment advertisement for a Python developer.,CREATE_JOB

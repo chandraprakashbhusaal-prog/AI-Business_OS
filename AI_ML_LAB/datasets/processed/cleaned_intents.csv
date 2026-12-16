@@ -92,7 +92,6 @@ compare these applicants against the job requirements,SCREEN_CV
 schedule this announcement for tomorrow,PUBLISH_CONTENT
 review this login alert for suspicious activity,SECURITY_CHECK
 respond to the question under our instagram post,REPLY_COMMENT
-publish the hiring announcement on linkedin,PUBLISH_CONTENT
 draft a facebook post promoting our discount,CREATE_CONTENT
 tell me a story about a dragon,UNKNOWN
 review this request before granting access,SECURITY_CHECK
@@ -107,7 +106,6 @@ reply to the message under our latest post,REPLY_COMMENT
 look for suspicious activity in the account logs,SECURITY_CHECK
 make a short video script for our product,CREATE_CONTENT
 extract the experience details from this resume,SCREEN_CV
-reply to this users question on linkedin,REPLY_COMMENT
 review the security alert from our social account,SECURITY_CHECK
 analyze the results of our latest campaign,ANALYTICS
 create a promotional video for our new laptop,CREATE_CONTENT
@@ -119,12 +117,10 @@ check whether this applicant meets the required skills,SCREEN_CV
 create a vacancy notice for a graphic designer,CREATE_JOB
 show which products sold the most,ANALYTICS
 share this promotion on our social accounts,PUBLISH_CONTENT
-create a linkedin vacancy post for a manager,CREATE_JOB
 answer this question about product availability,REPLY_COMMENT
 review this notification for security risks,SECURITY_CHECK
 identify suspicious messages sent to our page,SECURITY_CHECK
 upload this video to our company page,PUBLISH_CONTENT
-share the approved graphic on linkedin,PUBLISH_CONTENT
 what is the distance to the moon,UNKNOWN
 identify possible unauthorized login attempts,SECURITY_CHECK
 email the customer with the requested information,SEND_EMAIL
@@ -145,7 +141,6 @@ teach me the rules of chess,UNKNOWN
 write a hiring post for a customer support agent,CREATE_JOB
 send an email to the supplier about the delayed order,SEND_EMAIL
 share this event poster on our page,PUBLISH_CONTENT
-write a linkedin post introducing our company,CREATE_CONTENT
 respond to the customer asking about warranty,REPLY_COMMENT
 email the team about tomorrows schedule,SEND_EMAIL
 draft and send an email about our new offer,SEND_EMAIL

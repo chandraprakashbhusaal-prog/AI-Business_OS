@@ -92,7 +92,6 @@ Compare these applicants against the job requirements,SCREEN_CV
 Schedule this announcement for tomorrow,PUBLISH_CONTENT
 Review this login alert for suspicious activity,SECURITY_CHECK
 Respond to the question under our Instagram post,REPLY_COMMENT
-Publish the hiring announcement on LinkedIn,PUBLISH_CONTENT
 Draft a Facebook post promoting our discount,CREATE_CONTENT
 Tell me a story about a dragon,UNKNOWN
 Review this request before granting access,SECURITY_CHECK
@@ -107,7 +106,6 @@ Reply to the message under our latest post,REPLY_COMMENT
 Look for suspicious activity in the account logs,SECURITY_CHECK
 Make a short video script for our product,CREATE_CONTENT
 Extract the experience details from this resume,SCREEN_CV
-Reply to this user's question on LinkedIn,REPLY_COMMENT
 Review the security alert from our social account,SECURITY_CHECK
 Analyze the results of our latest campaign,ANALYTICS
 Create a promotional video for our new laptop,CREATE_CONTENT
@@ -119,12 +117,10 @@ Check whether this applicant meets the required skills,SCREEN_CV
 Create a vacancy notice for a graphic designer,CREATE_JOB
 Show which products sold the most,ANALYTICS
 Share this promotion on our social accounts,PUBLISH_CONTENT
-Create a LinkedIn vacancy post for a manager,CREATE_JOB
 Answer this question about product availability,REPLY_COMMENT
 Review this notification for security risks,SECURITY_CHECK
 Identify suspicious messages sent to our page,SECURITY_CHECK
 Upload this video to our company page,PUBLISH_CONTENT
-Share the approved graphic on LinkedIn,PUBLISH_CONTENT
 What is the distance to the moon,UNKNOWN
 Identify possible unauthorized login attempts,SECURITY_CHECK
 Email the customer with the requested information,SEND_EMAIL
@@ -145,7 +141,6 @@ Teach me the rules of chess,UNKNOWN
 Write a hiring post for a customer support agent,CREATE_JOB
 Send an email to the supplier about the delayed order,SEND_EMAIL
 Share this event poster on our page,PUBLISH_CONTENT
-Write a LinkedIn post introducing our company,CREATE_CONTENT
 Respond to the customer asking about warranty,REPLY_COMMENT
 Email the team about tomorrow's schedule,SEND_EMAIL
 Draft and send an email about our new offer,SEND_EMAIL
