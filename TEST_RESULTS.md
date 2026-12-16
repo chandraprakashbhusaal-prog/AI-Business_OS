@@ -67,3 +67,11 @@ Updated: 2026-12-15.
 - 77/77 full-suite tests passed after implementation.
 - JavaScript syntax and basic HTML parsing passed.
 - Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.
+
+## Content Studio redesign — 2026-12-16
+
+- `frontend/index.html` and `frontend/css/dashboard.css` received a scoped Content Studio-only redesign.
+- Existing content form, platform selection, media upload, review, approval, and draft bindings were unchanged.
+- 77/77 full-suite tests passed.
+- JavaScript syntax and HTML parsing passed.
+- `/healthz`, `/`, `/login`, and browser login rendering returned HTTP 200/success.
