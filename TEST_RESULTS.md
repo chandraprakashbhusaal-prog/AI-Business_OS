@@ -51,3 +51,11 @@ Updated: 2026-12-15.
 - JavaScript syntax check passed.
 - Basic HTML parser check passed.
 - Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.
+
+## Accounting redesign — 2026-12-16
+
+- `frontend/index.html` and `frontend/css/dashboard.css` received a scoped Accounting-only redesign.
+- Existing Accounting forms, ledger bindings, reports, CSV/PDF actions, and AI controls were unchanged.
+- 77/77 full-suite tests passed after implementation.
+- JavaScript syntax and basic HTML parsing passed.
+- Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.

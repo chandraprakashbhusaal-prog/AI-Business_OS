@@ -180,3 +180,33 @@
 
 ### Next incremental task
 - Choose exactly one subsequent page, starting with **Accounting** or **Media Studio**, only after the current Overview checkpoint is committed.
+
+## Phase 15: Accounting Page Redesign
+
+### Completed task
+- Redesigned the Accounting page with a scoped `accounting-page` class.
+- Improved two-column ledger/forms layout, journal-entry controls, report-toolbar layout, chart sizing, AI analysis panel, and mobile stacking.
+- Preserved all existing Accounting IDs, forms, API calls, CSV/PDF links, and journal-entry behavior.
+
+### Files modified
+- `frontend/index.html`
+- `frontend/css/dashboard.css`
+- `DEVELOPMENT_PROGRESS.md`
+
+### Tests passed
+- 77/77 Python tests passed after the redesign.
+- `node --check frontend/js/dashboard.js` passed.
+- Basic HTML parsing passed.
+- Runtime `/healthz` returned HTTP 200 with database `ok` and intent model `loaded`.
+- Runtime `/` returned HTTP 200.
+
+### Tests failed
+- None.
+
+### Current stopping point
+- Accounting page redesign is complete and regression-tested.
+- The temporary runtime smoke-test server was stopped after verification.
+- PostgreSQL remains accepting connections.
+
+### Next incremental task
+- Redesign exactly one remaining page after this Accounting checkpoint is committed. No retraining or full-project rescan will be performed.
