@@ -48,10 +48,6 @@ img, video { max-width: 100%; }
 .sidebar-workspace div { display: grid; min-width: 0; }
 .sidebar-workspace strong { color: #edf3fb; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidebar-workspace small { color: #91a0b6; font-size: 9px; }
-.nav-search-wrap { margin: 0 2px 8px; }
-.nav-search { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 8px; color: #91a0b6; }
-.nav-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; }
-.nav-search kbd { color: #9ba8bb; }
 .sidebar-nav { flex: 1; }
 .nav-section { margin: 4px 0 8px; }
 .nav-label { width: 100%; height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px; border: 0; background: transparent; color: #7f8da3; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; }
@@ -254,4 +250,354 @@ label { color: var(--ink-2); font-size: 11px; font-weight: 750; }
   .office-chat-thread { height: 620px; }
   .editor-share-panel { grid-template-columns: 1fr; }
   .editor-share-panel h3, .editor-share-panel > p, #createEditorDrafts, #editorDraftStatus { grid-column: 1; }
+}
+
+.poster-generator-panel {
+  margin-bottom: 18px;
+}
+.poster-generator-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.poster-generator-form label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.poster-generator-form label:nth-child(2) {
+  grid-column: span 2;
+}
+.poster-generator-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.poster-background-choices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.poster-background-choice {
+  display: grid;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 10px;
+  text-align: left;
+}
+.poster-background-choice.selected {
+  border-color: #3159d8;
+  box-shadow: 0 0 0 3px rgba(49,89,216,.10);
+}
+.poster-background-choice img {
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.poster-workbench {
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(260px, 1.1fr);
+  align-items: start;
+  gap: 16px;
+}
+.poster-preview-wrap {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(45deg, #edf1f6 25%, transparent 25%, transparent 75%, #edf1f6 75%),
+    linear-gradient(45deg, #edf1f6 25%, #f8fafc 25%, #f8fafc 75%, #edf1f6 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.poster-preview-wrap img {
+  max-height: 620px;
+  object-fit: contain;
+  box-shadow: 0 16px 36px rgba(23,32,51,.16);
+}
+.poster-text-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+.poster-text-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.poster-text-editor label:nth-child(3) {
+  grid-column: 1 / -1;
+}
+.poster-text-editor button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.poster-download-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+@media (max-width: 980px) {
+  .poster-generator-form { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .poster-background-choices { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .poster-workbench { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .poster-generator-form,
+  .poster-text-editor { grid-template-columns: 1fr; }
+  .poster-generator-form label:nth-child(2),
+  .poster-text-editor label:nth-child(3),
+  .poster-text-editor button { grid-column: 1; }
+  .poster-generator-actions { justify-content: stretch; }
+  .poster-generator-actions button { flex: 1; }
+  .poster-background-choices { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+.editor-bgm-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.employee-activity-directory-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.employee-activity-row {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.employee-activity-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf2fb;
+  color: #3159d8;
+  font-weight: 850;
+}
+.employee-activity-row div {
+  display: grid;
+  min-width: 0;
+}
+.employee-activity-row strong,
+.employee-activity-row small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.employee-activity-row small {
+  color: var(--muted);
+}
+.employee-presence {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.employee-presence.active {
+  color: #14704f;
+  background: #e8f5ef;
+}
+.employee-presence.inactive {
+  color: #7a8391;
+  background: #f0f2f5;
+}
+.gmail-compose-form,
+.company-settings-form,
+.security-grid {
+  max-width: 980px;
+}
+.gmail-compose-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+.gmail-compose-form label,
+.gmail-compose-form fieldset {
+  min-width: 0;
+}
+.gmail-compose-form textarea,
+.gmail-compose-form #gmailEmployeeRecipientPicker,
+.gmail-compose-form #gmailBody,
+.gmail-compose-actions,
+.gmail-compose-message,
+.gmail-compose-form > small {
+  grid-column: 1 / -1;
+}
+.gmail-compose-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.gmail-inbox-list,
+.gmail-history-list {
+  display: grid;
+  gap: 10px;
+}
+.gmail-inbox-message,
+.gmail-history-row {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.gmail-inbox-message {
+  padding: 12px;
+}
+.gmail-inbox-message header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.security-event {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.security-event strong {
+  color: var(--ink);
+}
+
+.chat-history {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-right: 4px;
+}
+.chat-history button {
+  width: 100%;
+  min-height: 42px;
+  overflow: hidden;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-history button.active,
+.chat-history button:hover {
+  border-color: var(--line);
+  background: #fff;
+}
+.message-row {
+  display: flex;
+  margin: 10px 0;
+}
+.assistant-row {
+  justify-content: flex-start;
+}
+.user-row {
+  justify-content: flex-end;
+}
+.message-bubble {
+  max-width: min(720px, 82%);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.user-row .message-bubble {
+  background: #edf3ff;
+  border-color: #d4def9;
+}
+
+.chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+.chat-welcome h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(24px,3vw,34px);
+  letter-spacing: -.8px;
+}
+.chat-welcome p {
+  max-width: 520px;
+  color: var(--muted);
+}
+.prompt-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+}
+.prompt-card {
+  min-height: 72px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink-2);
+  text-align: left;
+  box-shadow: 0 5px 18px rgba(23,32,51,.04);
+}
+.prompt-card:hover {
+  border-color: #b9c8e6;
+  background: #f8faff;
+}
+
+@media (max-width: 640px) {
+  .prompt-suggestions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .employee-activity-directory-list,
+  .gmail-compose-form {
+    grid-template-columns: 1fr;
+  }
+  .employee-activity-row {
+    grid-template-columns: 38px minmax(0,1fr);
+  }
+  .employee-presence {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .gmail-compose-actions {
+    flex-direction: column;
+  }
+  .gmail-compose-actions button {
+    width: 100%;
+  }
 }

@@ -38,13 +38,6 @@
                 </div>
             </div>
 
-            <div class="nav-search-wrap">
-                <label class="nav-search" for="navigationSearch">
-                    <span aria-hidden="true">⌕</span>
-                    <input id="navigationSearch" type="search" placeholder="Search navigation" autocomplete="off">
-                    <kbd aria-hidden="true">/</kbd>
-                </label>
-            </div>
 
             <nav class="sidebar-nav" aria-label="Main navigation">
 
@@ -1273,6 +1266,17 @@
                         </div>
                     </div>
 
+                    <div class="employee-activity-summary stats-grid">
+                        <article class="stat-card"><p>Active now</p><h2 id="employeeActiveNow">0</h2><small>Logged-in accounts</small></article>
+                        <article class="stat-card"><p>Inactive</p><h2 id="employeeInactiveCount">0</h2><small>Never active or disabled</small></article>
+                        <article class="stat-card"><p>Total employees</p><h2 id="employeeMonitorTotal">0</h2><small>Company directory</small></article>
+                        <article class="stat-card"><p>Recent actions</p><h2 id="employeeRecentActions">0</h2><small>Latest audit events</small></article>
+                    </div>
+                    <section class="panel employee-activity-directory">
+                        <div class="panel-header"><div><h3>Employee login status</h3><p>Live account status from PostgreSQL.</p></div></div>
+                        <div id="employeeActivityDirectory" class="employee-activity-directory-list">Loading employee status…</div>
+                    </section>
+
                     <section class="panel">
 
                         <div class="panel-header">
@@ -1472,6 +1476,96 @@
 
                     </div>
 
+                    <section class="panel poster-generator-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">LOCAL POSTER CREATOR</span>
+                                <h3>Generate a professional advertising poster</h3>
+                                <p>Use the local Qwen model for copy, then compose a finished image locally with Pillow.</p>
+                            </div>
+                        </div>
+                        <form id="posterGeneratorForm" class="poster-generator-form">
+                            <label>Poster category
+                                <select id="posterCategory">
+                                    <option value="hiring">Hiring poster</option>
+                                    <option value="grand_opening">Grand opening</option>
+                                    <option value="business_advertisement">Business advertisement</option>
+                                    <option value="product_advertisement">Product advertisement</option>
+                                    <option value="service_advertisement">Service advertisement</option>
+                                    <option value="event_announcement">Event announcement</option>
+                                    <option value="special_offer">Special offer</option>
+                                    <option value="company_announcement">Company announcement</option>
+                                    <option value="education">Educational advertisement</option>
+                                </select>
+                            </label>
+                            <label>Business description
+                                <textarea id="posterDescription" rows="4" maxlength="2000" required placeholder="Describe the offer, job, event or announcement"></textarea>
+                            </label>
+                            <label>Company name
+                                <input id="posterCompanyName" maxlength="160" placeholder="Optional">
+                            </label>
+                            <label>Location
+                                <input id="posterLocation" maxlength="160" placeholder="Optional">
+                            </label>
+                            <label>Contact
+                                <input id="posterContact" maxlength="160" placeholder="Optional phone, email or website">
+                            </label>
+                            <label>Layout
+                                <select id="posterLayout">
+                                    <option value="corporate_split">Corporate split</option>
+                                    <option value="full_background">Full background</option>
+                                    <option value="modern_hiring">Modern hiring</option>
+                                    <option value="grand_opening">Grand opening</option>
+                                    <option value="product_promotion">Product promotion</option>
+                                </select>
+                            </label>
+                            <label>Poster size
+                                <select id="posterSize">
+                                    <option value="square">Square 1080×1080</option>
+                                    <option value="portrait">Portrait 1080×1350</option>
+                                    <option value="story">Story 1080×1920</option>
+                                    <option value="landscape">Landscape 1200×628</option>
+                                </select>
+                            </label>
+                            <label>Export format
+                                <select id="posterFormat">
+                                    <option value="png">PNG</option>
+                                    <option value="jpg">JPG</option>
+                                </select>
+                            </label>
+                            <label>Logo
+                                <input id="posterLogoFile" type="file" accept="image/png,image/jpeg,image/webp">
+                            </label>
+                            <label>Background
+                                <input id="posterBackgroundFile" type="file" accept="image/jpeg,image/png,image/webp">
+                            </label>
+                            <div class="poster-generator-actions">
+                                <button class="primary-btn" id="generatePosterBtn" type="submit">Generate poster</button>
+                                <button class="secondary-btn" id="refreshPosterBackgrounds" type="button">Load backgrounds</button>
+                            </div>
+                        </form>
+                        <p id="posterGeneratorStatus" class="form-feedback" aria-live="polite"></p>
+                        <div id="posterBackgroundChoices" class="poster-background-choices"></div>
+                        <div class="poster-workbench">
+                            <div class="poster-preview-wrap">
+                                <img id="posterPreview" alt="Generated poster preview" hidden>
+                                <p id="posterPreviewEmpty" class="empty-message">Generate a poster to preview it here.</p>
+                            </div>
+                            <form id="posterTextEditor" class="poster-text-editor">
+                                <label>Headline<input id="posterHeadline" maxlength="500"></label>
+                                <label>Subtitle<input id="posterSubtitle" maxlength="500"></label>
+                                <label>Description<textarea id="posterDescriptionText" rows="5" maxlength="1200"></textarea></label>
+                                <label>Call to action<input id="posterCTA" maxlength="180"></label>
+                                <label>Company name<input id="posterCompanyNameText" maxlength="160"></label>
+                                <label>Location<input id="posterLocationText" maxlength="160"></label>
+                                <label>Contact<input id="posterContactText" maxlength="160"></label>
+                                <button class="primary-btn" id="renderPosterBtn" type="submit" disabled>Render edited poster</button>
+                            </form>
+                        </div>
+                        <div class="poster-download-actions" id="posterDownloadActions" hidden>
+                            <a class="secondary-btn" id="downloadPosterLink" href="#" download>Download PNG/JPG</a>
+                        </div>
+                    </section>
 
                     <div class="studio-workspace">
 
@@ -1864,6 +1958,24 @@
                                     <button class="primary-btn" id="processEditorVideo" type="button" disabled>Apply & export video</button>
                                     <button class="secondary-btn" id="arrangeEditorVideo" type="button" disabled>Export arranged timeline</button>
                                 </div>
+                                <details class="editor-crop-controls" open>
+                                    <summary>AI background music suggestions</summary>
+                                    <label>Mood
+                                        <select id="editorBGMMood">
+                                            <option value="corporate">Corporate</option>
+                                            <option value="energetic">Energetic</option>
+                                            <option value="calm">Calm</option>
+                                            <option value="cinematic">Cinematic</option>
+                                            <option value="product">Product showcase</option>
+                                        </select>
+                                    </label>
+                                    <div id="editorBGMSuggestions" class="editor-bgm-suggestions"></div>
+                                    <label>Upload royalty-free/local BGM
+                                        <input id="editorBGMFile" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/aac">
+                                    </label>
+                                    <button class="secondary-btn" id="addEditorBGM" type="button" disabled>Add uploaded BGM to video</button>
+                                    <p id="editorBGMStatus" class="form-feedback">Choose an uploaded or suggested track. Suggested tracks open a YouTube search because no external music API is configured.</p>
+                                </details>
                                 <div id="editorVideoClips" class="editor-video-clips" aria-live="polite"></div>
                             </div>
                         </div>
@@ -2814,52 +2926,15 @@
                         <div>
                             <span class="eyebrow">FINANCE</span>
                             <h1>Accounting</h1>
-                            <p>Record balanced journal entries and review profit and loss from your ledger.</p>
+                            <p>Track income, expenses, balances, and profit from simple business transactions.</p>
                         </div>
                     </div>
 
-                    <div class="dashboard-grid">
-                        <section class="panel">
-                            <h3>Chart of Accounts</h3>
-                            <p class="section-description">A starter chart is created for this workspace. Add accounts to match your bookkeeping needs.</p>
-                            <form id="accountingAccountForm" class="app-form">
-                                <label for="accountingAccountCode">Account code</label>
-                                <input id="accountingAccountCode" maxlength="20" required>
-                                <label for="accountingAccountName">Account name</label>
-                                <input id="accountingAccountName" maxlength="120" required>
-                                <label for="accountingAccountType">Account type</label>
-                                <select id="accountingAccountType" required>
-                                    <option value="asset">Asset</option>
-                                    <option value="liability">Liability</option>
-                                    <option value="equity">Equity</option>
-                                    <option value="revenue">Revenue</option>
-                                    <option value="expense">Expense</option>
-                                </select>
-                                <button class="primary-btn" type="submit">Add account</button>
-                            </form>
-                            <p id="accountingAccountMessage" class="form-feedback" aria-live="polite"></p>
-                            <div class="table-wrap">
-                                <table class="admin-table">
-                                    <thead><tr><th>Code</th><th>Account</th><th>Type</th><th>Status</th></tr></thead>
-                                    <tbody id="accountingAccountsTable"><tr><td colspan="4">Loading accounts…</td></tr></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section class="panel">
-                            <h3>Record Journal Entry</h3>
-                            <p class="section-description">Every entry must balance. Posted entries are retained in the ledger.</p>
-                            <form id="accountingEntryForm" class="app-form">
-                                <label for="accountingEntryDate">Entry date</label>
-                                <input id="accountingEntryDate" type="date" required>
-                                <label for="accountingEntryDescription">Description</label>
-                                <input id="accountingEntryDescription" maxlength="500" required>
-                                <div id="accountingEntryLines"></div>
-                                <button id="accountingAddLine" class="secondary-btn" type="button">Add line</button>
-                                <button class="primary-btn" type="submit">Save journal entry</button>
-                            </form>
-                            <p id="accountingEntryMessage" class="form-feedback" aria-live="polite"></p>
-                        </section>
+                    <div class="stats-grid accounting-summary-grid">
+                        <article class="stat-card"><p>Cash balance</p><h2 id="accountingCashBalance">0.00</h2><small>Available cash</small></article>
+                        <article class="stat-card"><p>Total income</p><h2 id="accountingTotalIncome">0.00</h2><small>Selected period</small></article>
+                        <article class="stat-card"><p>Total expenses</p><h2 id="accountingTotalExpenses">0.00</h2><small>Selected period</small></article>
+                        <article class="stat-card"><p>Net profit</p><h2 id="accountingNetProfit">0.00</h2><small>Income minus expenses</small></article>
                     </div>
 
                     <section class="panel simple-transaction-panel">

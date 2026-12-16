@@ -1,6 +1,7 @@
 
 import os
 import re
+import sys
 import logging
 import hmac
 import hashlib
@@ -71,11 +72,14 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads"))).resolve()
+sys.path.insert(0, str(PROJECT_DIR / "AI_ML_LAB"))
 ALLOWED_MEDIA_TYPES = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
     ".webp": "image/webp", ".gif": "image/gif", ".heic": "image/heic",
     ".heif": "image/heif", ".mp4": "video/mp4",
     ".mov": "video/quicktime", ".webm": "video/webm",
+    ".mp3": "audio/mpeg", ".m4a": "audio/mp4",
+    ".wav": "audio/wav", ".aac": "audio/aac",
 }
 
 load_dotenv(BASE_DIR / ".env")
@@ -92,6 +96,7 @@ from local_ai_engine import (
     generate_email_draft,
     generate_comment_reply,
 )
+from poster_generator import generate_poster_content, PosterRenderer
 from social_publishing import (
     IntegrationError,
     ensure_instagram_connection_valid,
@@ -696,6 +701,7 @@ IMPORTANT RULES:
 14. Do not return internal reasoning.
 15. Return a useful response, not just an intent label.
 16. Do not invent facts to make an answer look complete.
+17. Give substantial answers when the request benefits from explanation.
 """
 
     user_prompt = f"""
@@ -727,7 +733,7 @@ Respond to the user's request.
             }
         ],
         "temperature": 0.7,
-        "max_tokens": 400
+        "max_tokens": 1200
     }
 
     request_data = json.dumps(payload).encode("utf-8")
@@ -3005,9 +3011,12 @@ def list_employees():
                        COALESCE(p.can_publish, TRUE) AS can_publish,
                        COALESCE(p.require_approval, FALSE) AS require_approval,
                        COALESCE(p.can_approve_content, FALSE) AS can_approve_content,
-                       COALESCE(p.assigned_social_accounts, '[]'::jsonb) AS assigned_social_accounts
+                       COALESCE(p.assigned_social_accounts, '[]'::jsonb) AS assigned_social_accounts,
+                       u.last_login_at,
+                       u.account_status
                 FROM employees e
                 LEFT JOIN employee_content_permissions p ON p.employee_id = e.id
+                LEFT JOIN users u ON u.id=e.user_id
                 WHERE e.tenant_id = %s
                 ORDER BY CASE WHEN e.status = 'active' THEN 0 ELSE 1 END, e.full_name
             """, (user[5],))
@@ -3024,6 +3033,8 @@ def list_employees():
         "can_publish": row[15], "require_approval": row[16],
         "can_approve_content": row[17],
         "assigned_social_accounts": row[18] or [],
+        "last_login_at": row[19].isoformat() if row[19] else None,
+        "login_account_status": row[20] or "inactive",
     } for row in rows]
     return jsonify({
         "success": True,
@@ -4219,7 +4230,7 @@ def process_video_asset(asset_id):
         return error
     data = request.get_json(silent=True) or {}
     operation = str(data.get("operation") or "").strip().lower()
-    if operation not in {"split", "transform", "arrange"}:
+    if operation not in {"split", "transform", "arrange", "bgm"}:
         return jsonify({"success": False, "message": "Choose a supported video operation."}), 400
     with get_connection() as connection:
         with connection.cursor() as cursor:
@@ -4250,6 +4261,66 @@ def process_video_asset(asset_id):
         duration = float(probe.stdout.strip())
     except (subprocess.SubprocessError, ValueError, OSError):
         return jsonify({"success": False, "message": "The video duration could not be read."}), 422
+    if operation == "bgm":
+        raw_audio_id = data.get("audio_media_id")
+        try:
+            audio_id = uuid.UUID(str(raw_audio_id))
+        except (ValueError, AttributeError):
+            return jsonify({"success": False, "message": "Upload or select a valid audio file."}), 400
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    SELECT storage_name, mime_type FROM media_assets
+                    WHERE id=%s AND tenant_id=%s
+                """, (audio_id, user[5]))
+                audio = cursor.fetchone()
+        if not audio or not str(audio[1] or "").startswith("audio/"):
+            return jsonify({"success": False, "message": "The selected background audio is unavailable."}), 404
+        audio_name = str(audio[0] or "")
+        if Path(audio_name).name != audio_name:
+            return jsonify({"success": False, "message": "The background audio reference is invalid."}), 500
+        audio_path = UPLOAD_DIR / audio_name
+        if not audio_path.is_file():
+            return jsonify({"success": False, "message": "The background audio file is missing."}), 404
+        volume = data.get("volume", 35)
+        try:
+            volume = max(0.0, min(1.0, float(volume) / 100.0))
+        except (TypeError, ValueError):
+            volume = 0.35
+        output_id = uuid.uuid4()
+        output_name = f"{output_id.hex}.mp4"
+        output_path = UPLOAD_DIR / output_name
+        try:
+            subprocess.run([
+                ffmpeg_path, "-hide_banner", "-loglevel", "error", "-y",
+                "-i", str(source_path), "-stream_loop", "-1", "-i", str(audio_path),
+                "-filter_complex",
+                f"[1:a]volume={volume:.2f}[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[a]",
+                "-map", "0:v:0", "-map", "[a]", "-t", f"{duration:.3f}",
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+                "-movflags", "+faststart", str(output_path),
+            ], capture_output=True, text=True, timeout=180, check=True)
+            file_size = output_path.stat().st_size
+            if file_size <= 0:
+                output_path.unlink(missing_ok=True)
+                return jsonify({"success": False, "message": "FFmpeg created an empty video."}), 422
+            original_name = f"{Path(secure_filename(source[1])).stem}-bgm.mp4"[:255]
+            with get_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute("""
+                        INSERT INTO media_assets
+                            (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                        VALUES (%s, %s, %s, %s, %s, 'video/mp4', %s)
+                    """, (output_id, user[5], user[0], output_name, original_name, file_size))
+            return jsonify({"success": True, "media": {
+                "id": str(output_id), "name": original_name, "url": f"/api/media/{output_id}"
+            }})
+        except subprocess.TimeoutExpired:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "Adding background music exceeded the time limit."}), 504
+        except subprocess.CalledProcessError:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "FFmpeg could not merge the selected background audio."}), 422
     if operation == "arrange":
         media_ids = data.get("media_ids")
         if not isinstance(media_ids, list) or not 1 <= len(media_ids) <= 20:
@@ -4849,6 +4920,145 @@ def media_editor_project(project_id):
 # ==================================================
 # 12. AI CONTENT STUDIO API
 # ==================================================
+
+@app.route("/api/posters/generate", methods=["POST"])
+def generate_poster_api():
+    user = get_authenticated_user()
+    if not user or user[4] != "active":
+        return jsonify({"success": False, "message": "Please log in with an active account."}), 401
+    data = get_request_data()
+    if not isinstance(data, dict):
+        return jsonify({"success": False, "message": "A JSON object is required."}), 400
+    try:
+        content = generate_poster_content(
+            category=str(data.get("category") or ""),
+            description=str(data.get("description") or ""),
+            company_name=str(data.get("company_name") or ""),
+            location=str(data.get("location") or ""),
+            contact=str(data.get("contact") or ""),
+        )
+    except ValueError as exc:
+        return jsonify({"success": False, "message": str(exc)}), 400
+    except Exception as exc:
+        app.logger.warning("Poster brief generation failed: %s", exc)
+        return jsonify({"success": False, "message": "The local poster content service is unavailable."}), 503
+    return jsonify({"success": True, "poster": content})
+
+
+def _resolve_poster_media(asset_id, tenant_id):
+    if not asset_id:
+        return None
+    try:
+        media_uuid = uuid.UUID(str(asset_id))
+    except (ValueError, AttributeError):
+        return None
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT storage_name, mime_type FROM media_assets
+                WHERE id=%s AND tenant_id=%s
+            """, (media_uuid, tenant_id))
+            row = cursor.fetchone()
+    if not row or not str(row[0] or "").strip():
+        return None
+    return UPLOAD_DIR / str(row[0])
+
+
+@app.route("/api/posters/render", methods=["POST"])
+def render_poster_api():
+    user = get_authenticated_user()
+    if not user or user[4] != "active":
+        return jsonify({"success": False, "message": "Please log in with an active account."}), 401
+    data = get_request_data()
+    if not isinstance(data, dict):
+        return jsonify({"success": False, "message": "A JSON object is required."}), 400
+    poster = data.get("poster")
+    if not isinstance(poster, dict):
+        return jsonify({"success": False, "message": "Provide editable poster text."}), 400
+    size = str(data.get("size") or "square").lower()
+    layout = str(data.get("layout") or poster.get("layout_type") or "corporate_split").lower()
+    export_format = str(data.get("format") or "png").lower()
+    if size not in {"square", "portrait", "story", "landscape"}:
+        return jsonify({"success": False, "message": "Unsupported poster size."}), 400
+    if export_format not in {"png", "jpg"}:
+        return jsonify({"success": False, "message": "Export format must be PNG or JPG."}), 400
+
+    valid_layouts = {
+        "corporate_split", "full_background", "modern_hiring",
+        "grand_opening", "product_promotion",
+    }
+    if layout not in valid_layouts:
+        layout = "corporate_split"
+
+    background_path = _resolve_poster_media(data.get("background_media_id"), user[5])
+    if not background_path:
+        background_name = str(data.get("background_name") or "").strip()
+        candidate = (PROJECT_DIR / "AI_ML_LAB" / "poster_generator" / "assets" / f"{background_name}.png")
+        if candidate.is_file():
+            background_path = candidate
+    logo_path = _resolve_poster_media(data.get("logo_media_id"), user[5])
+    output_id = uuid.uuid4()
+    extension = "jpg" if export_format == "jpg" else "png"
+    output_name = f"{output_id.hex}.{extension}"
+    output_path = UPLOAD_DIR / output_name
+    try:
+        renderer = PosterRenderer(PROJECT_DIR / "AI_ML_LAB" / "poster_generator" / "assets")
+        renderer.render(
+            output_path,
+            poster,
+            layout=layout,
+            aspect=size,
+            background_path=background_path,
+            logo_path=logo_path,
+            export_format=export_format,
+        )
+        file_size = output_path.stat().st_size
+        mime_type = "image/jpeg" if export_format == "jpg" else "image/png"
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO media_assets
+                        (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                """, (
+                    output_id, user[5], user[0], output_name,
+                    f"poster-{size}.{extension}", mime_type, file_size,
+                ))
+    except Exception as exc:
+        output_path.unlink(missing_ok=True)
+        app.logger.exception("Poster rendering failed")
+        return jsonify({"success": False, "message": f"Poster rendering failed: {exc}"}), 500
+    return jsonify({
+        "success": True,
+        "media": {
+            "id": str(output_id),
+            "name": f"poster-{size}.{extension}",
+            "url": f"/api/media/{output_id}",
+        },
+    })
+
+
+@app.route("/api/posters/backgrounds", methods=["GET"])
+def list_poster_backgrounds():
+    user = get_authenticated_user()
+    if not user or user[4] != "active":
+        return jsonify({"success": False, "message": "Please log in first."}), 401
+    renderer = PosterRenderer(PROJECT_DIR / "AI_ML_LAB" / "poster_generator" / "assets")
+    backgrounds = []
+    for path in sorted(renderer.assets_dir.glob("*.png")):
+        backgrounds.append({
+            "name": path.stem.replace("_", " ").title(),
+            "key": path.stem,
+            "url": f"/poster-assets/{path.name}",
+        })
+    return jsonify({"success": True, "backgrounds": backgrounds})
+
+
+@app.route("/poster-assets/<path:name>")
+def serve_poster_asset(name):
+    assets_dir = PROJECT_DIR / "AI_ML_LAB" / "poster_generator" / "assets"
+    return send_from_directory(assets_dir, name)
+
 
 @app.route("/api/ai/generate-content", methods=["POST"])
 def generate_content_api():
@@ -8579,15 +8789,13 @@ def accounting_ai_analysis():
         "practical follow-up actions. Do not invent transactions or provide tax advice."
     )
     try:
-        generated = generate_ai_content(
+        analysis = generate_with_qwen(
             command=prompt,
             intent="ANALYZE_DATA",
             platform="accounting",
             business_name=user[7] or user[6] or "",
             extra_details="Use the exact ledger totals supplied. Format topics as short bold headings.",
-            content_type="financial analysis",
         )
-        analysis = str(generated.get("body") or "").strip()
         if not analysis:
             raise RuntimeError("The local AI model returned no analysis.")
     except Exception as exc:

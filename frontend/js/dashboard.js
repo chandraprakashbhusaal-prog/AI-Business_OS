@@ -68,89 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch {}
     }
 
-    const navigationSearch = getElement("navigationSearch");
-    const pinnedNavigation = new Set();
-    try {
-        JSON.parse(localStorage.getItem("aibsm-pinned-navigation") || "[]")
-            .forEach(page => pinnedNavigation.add(String(page)));
-    } catch {}
-
-    document.querySelectorAll(".nav-link[data-page]").forEach(link => {
-        const label = link.textContent.trim();
-        link.title = label;
-
-        const pin = document.createElement("button");
-        pin.type = "button";
-        pin.className = "nav-pin";
-        pin.setAttribute("aria-label", `${pinnedNavigation.has(link.dataset.page) ? "Unpin" : "Pin"} ${label}`);
-        pin.title = pin.getAttribute("aria-label");
-        pin.textContent = pinnedNavigation.has(link.dataset.page) ? "★" : "☆";
-        link.appendChild(pin);
-
-        if (pinnedNavigation.has(link.dataset.page)) {
-            link.classList.add("nav-pinned");
-        }
-
-        pin.addEventListener("click", event => {
-            event.preventDefault();
-            event.stopPropagation();
-            const isPinned = pinnedNavigation.has(link.dataset.page);
-            if (isPinned) {
-                pinnedNavigation.delete(link.dataset.page);
-            } else {
-                pinnedNavigation.add(link.dataset.page);
-            }
-            const pinned = pinnedNavigation.has(link.dataset.page);
-            link.classList.toggle("nav-pinned", pinned);
-            pin.textContent = pinned ? "★" : "☆";
-            pin.setAttribute("aria-label", `${pinned ? "Unpin" : "Pin"} ${label}`);
-            pin.title = pin.getAttribute("aria-label");
-            try {
-                localStorage.setItem(
-                    "aibsm-pinned-navigation",
-                    JSON.stringify([...pinnedNavigation])
-                );
-            } catch {}
-        });
-    });
-
-    const filterNavigation = query => {
-        const normalized = query.trim().toLowerCase();
-        document.querySelectorAll(".nav-section").forEach(section => {
-            let visibleLinks = 0;
-            section.querySelectorAll(".nav-link[data-page]").forEach(link => {
-                const matches = !normalized || link.textContent.toLowerCase().includes(normalized);
-                link.classList.toggle("nav-search-hidden", !matches);
-                if (matches) visibleLinks += 1;
-            });
-            section.querySelectorAll(".nav-group-toggle").forEach(button => {
-                let sibling = button.nextElementSibling;
-                let hasVisibleMatch = false;
-                while (sibling && !sibling.classList.contains("nav-group-toggle") && !sibling.classList.contains("nav-section")) {
-                    if (sibling.classList.contains("nav-link") &&
-                        !sibling.classList.contains("nav-search-hidden")) {
-                        hasVisibleMatch = true;
-                    }
-                    sibling = sibling.nextElementSibling;
-                }
-                button.hidden = Boolean(normalized) && !hasVisibleMatch;
-            });
-            section.hidden = Boolean(normalized) && visibleLinks === 0;
-        });
-    };
-
-    navigationSearch?.addEventListener("input", event => {
-        filterNavigation(event.target.value);
-    });
-
-    document.addEventListener("keydown", event => {
-        if (event.key === "/" &&
-            !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
-            event.preventDefault();
-            navigationSearch?.focus();
-        }
-    });
-
     document.querySelectorAll(".nav-group-toggle").forEach(button => {
         const key = `aibsm-nav-group-${button.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
         let expanded = true;
@@ -443,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         accounting: [
             "Accounting",
-            "Manage your chart of accounts, journal entries, and financial reports"
+            "Track income, expenses, balances, and business profit"
         ],
         growth: [
             "AI Growth Advisor",
@@ -1506,6 +1423,44 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await getJSON("/api/audit-logs?limit=100");
             container.replaceChildren();
             const logs = data.logs || [];
+            setText("employeeRecentActions", logs.length);
+            if (!platformWide) {
+                try {
+                    const employeeData = await getJSON("/api/employees");
+                    const employees = employeeData.employees || [];
+                    const directory = getElement("employeeActivityDirectory");
+                    if (directory) {
+                        directory.replaceChildren();
+                        employees.forEach(employee => {
+                            const card = document.createElement("article");
+                            card.className = "employee-activity-row";
+                            const avatar = document.createElement("span");
+                            avatar.className = "employee-activity-avatar";
+                            avatar.textContent = (employee.full_name || "?").slice(0, 2).toUpperCase();
+                            const details = document.createElement("div");
+                            const title = document.createElement("strong");
+                            title.textContent = employee.full_name;
+                            const meta = document.createElement("small");
+                            meta.textContent = `${employee.position || "Employee"} · ${employee.department || "No department"}`;
+                            const status = document.createElement("span");
+                            const active = Boolean(employee.last_login_at) && employee.login_account_status === "active";
+                            status.className = `employee-presence ${active ? "active" : "inactive"}`;
+                            status.textContent = active ? "Active" : "Inactive";
+                            details.append(title, meta);
+                            card.append(avatar, details, status);
+                            directory.appendChild(card);
+                        });
+                    }
+                    setText("employeeMonitorTotal", employees.length);
+                    const activeCount = employees.filter(employee =>
+                        Boolean(employee.last_login_at) && employee.login_account_status === "active"
+                    ).length;
+                    setText("employeeActiveNow", activeCount);
+                    setText("employeeInactiveCount", employees.length - activeCount);
+                } catch (error) {
+                    setText("employeeActivityDirectory", error.message);
+                }
+            }
             if (!logs.length) {
                 container.textContent = "No audit events are recorded yet.";
                 return;
@@ -2474,6 +2429,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 report.net_profit
             );
             setText("accountingReportMessage", `Report period: ${report.from_date} to ${report.to_date}`);
+            setText("accountingTotalIncome", Number(report.total_revenue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+            setText("accountingTotalExpenses", Number(report.total_expenses).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+            setText("accountingNetProfit", Number(report.net_profit).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
             getElement("accountingCsvDownload").href = accountingReportUrl(".csv");
             getElement("accountingPdfDownload").href = accountingReportUrl(".pdf");
         } catch (error) {
@@ -2547,10 +2505,14 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadAccounting() {
         const today = localDateInputValue();
         const startDate = `${today.slice(0, 4)}-01-01`;
-        if (!getElement("accountingEntryDate").value) setValue("accountingEntryDate", today);
-        if (!getElement("accountingReportFrom").value) setValue("accountingReportFrom", startDate);
-        if (!getElement("accountingReportTo").value) setValue("accountingReportTo", today);
-        if (!getElement("accountingTransactionDate").value) setValue("accountingTransactionDate", today);
+        const entryDate = getElement("accountingEntryDate");
+        if (entryDate && !entryDate.value) setValue("accountingEntryDate", today);
+        const reportFrom = getElement("accountingReportFrom");
+        if (reportFrom && !reportFrom.value) setValue("accountingReportFrom", startDate);
+        const reportTo = getElement("accountingReportTo");
+        if (reportTo && !reportTo.value) setValue("accountingReportTo", today);
+        const transactionDate = getElement("accountingTransactionDate");
+        if (transactionDate && !transactionDate.value) setValue("accountingTransactionDate", today);
 
         try {
             await loadAccountingAccounts();
@@ -2865,8 +2827,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const toInput = getElement("gmailTo");
         const recipientName = getElement("gmailRecipientName");
         if (toInput) {
-            toInput.disabled = bulkMode;
+            toInput.disabled = false;
+            toInput.readOnly = bulkMode;
             toInput.required = !bulkMode;
+            if (bulkMode) {
+                const emails = gmailEmployeeRecipients
+                    .filter(employee => selectedIds.includes(Number(employee.id)))
+                    .map(employee => employee.email)
+                    .filter(Boolean);
+                toInput.value = emails.join(", ");
+            } else if (toInput.readOnly) {
+                toInput.value = "";
+            }
         }
         if (recipientName) recipientName.disabled = bulkMode;
 
@@ -4356,6 +4328,142 @@ loadChatHistory();
         });
     }
 
+    let posterBrief = null;
+    let posterBackgroundMediaId = null;
+    let posterLogoMediaId = null;
+    let posterBackgroundName = null;
+
+    function fillPosterTextEditor(poster) {
+        posterBrief = poster;
+        setValue("posterHeadline", poster.headline || "");
+        setValue("posterSubtitle", poster.subtitle || "");
+        setValue("posterDescriptionText", poster.description || "");
+        setValue("posterCTA", poster.call_to_action || "");
+        setValue("posterCompanyNameText", poster.company_name || "");
+        setValue("posterLocationText", poster.location || "");
+        setValue("posterContactText", poster.contact || "");
+        getElement("renderPosterBtn").disabled = false;
+    }
+
+    function collectPosterBrief() {
+        if (!posterBrief) posterBrief = {};
+        return {
+            ...posterBrief,
+            headline: getElement("posterHeadline").value,
+            subtitle: getElement("posterSubtitle").value,
+            description: getElement("posterDescriptionText").value,
+            call_to_action: getElement("posterCTA").value,
+            company_name: getElement("posterCompanyNameText").value,
+            location: getElement("posterLocationText").value,
+            contact: getElement("posterContactText").value,
+        };
+    }
+
+    async function uploadPosterAsset(file) {
+        if (!file) return null;
+        const formData = new FormData();
+        formData.append("file", file);
+        const result = await getJSON("/api/media/upload", { method: "POST", body: formData });
+        return result.media?.id || null;
+    }
+
+    async function loadPosterBackgrounds() {
+        const container = getElement("posterBackgroundChoices");
+        if (!container) return;
+        try {
+            const result = await getJSON("/api/posters/backgrounds");
+            container.replaceChildren();
+            (result.backgrounds || []).forEach(background => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "poster-background-choice";
+                const image = document.createElement("img");
+                image.src = background.url;
+                image.alt = background.name;
+                const label = document.createElement("span");
+                label.textContent = background.name;
+                button.append(image, label);
+                button.addEventListener("click", () => {
+                    posterBackgroundMediaId = null;
+                    posterBackgroundName = background.key;
+                    container.querySelectorAll(".selected").forEach(item => item.classList.remove("selected"));
+                    button.classList.add("selected");
+                    setText("posterGeneratorStatus", `Built-in background selected: ${background.name}`);
+                });
+                container.appendChild(button);
+            });
+        } catch (error) {
+            setText("posterGeneratorStatus", error.message);
+        }
+    }
+
+    addListener("refreshPosterBackgrounds", "click", loadPosterBackgrounds);
+
+    getElement("posterGeneratorForm")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = getElement("generatePosterBtn");
+        button.disabled = true;
+        setText("posterGeneratorStatus", "Writing poster copy with local Qwen…");
+        try {
+            posterLogoMediaId = await uploadPosterAsset(getElement("posterLogoFile").files?.[0]);
+            posterBackgroundMediaId = await uploadPosterAsset(getElement("posterBackgroundFile").files?.[0]);
+            const result = await getJSON("/api/posters/generate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    category: getElement("posterCategory").value,
+                    description: getElement("posterDescription").value,
+                    company_name: getElement("posterCompanyName").value,
+                    location: getElement("posterLocation").value,
+                    contact: getElement("posterContact").value,
+                }),
+            });
+            fillPosterTextEditor(result.poster);
+            setText("posterGeneratorStatus", "Poster copy ready. Review and edit the text, then render.");
+            await loadPosterBackgrounds();
+        } catch (error) {
+            setText("posterGeneratorStatus", error.message);
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    getElement("posterTextEditor")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = getElement("renderPosterBtn");
+        button.disabled = true;
+        setText("posterGeneratorStatus", "Rendering finished poster locally…");
+        try {
+            const result = await getJSON("/api/posters/render", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    poster: collectPosterBrief(),
+                    layout: getElement("posterLayout").value,
+                    size: getElement("posterSize").value,
+                    format: getElement("posterFormat").value,
+                    background_media_id: posterBackgroundMediaId,
+                    background_name: posterBackgroundName,
+                    logo_media_id: posterLogoMediaId,
+                }),
+            });
+            const preview = getElement("posterPreview");
+            preview.src = result.media.url;
+            preview.hidden = false;
+            getElement("posterPreviewEmpty").hidden = true;
+            const download = getElement("downloadPosterLink");
+            download.href = result.media.url;
+            download.download = result.media.name;
+            download.textContent = `Download ${getElement("posterFormat").value.toUpperCase()}`;
+            getElement("posterDownloadActions").hidden = false;
+            setText("posterGeneratorStatus", "Poster rendered and saved to the media library.");
+        } catch (error) {
+            setText("posterGeneratorStatus", error.message);
+        } finally {
+            button.disabled = !posterBrief;
+        }
+    });
+
     const editorCanvas = getElement("editorImageCanvas");
     const editorContext = editorCanvas?.getContext("2d");
     const editorVideo = getElement("editorVideoPreview");
@@ -4369,6 +4477,7 @@ loadChatHistory();
     let editorImageRedo = [];
     let lastEditorImageField = null;
     let editorVideoClips = [];
+    let editorBGMAudioId = null;
 
     function defaultEditorImageState(image = editorSourceImage) {
         return {
@@ -5151,6 +5260,72 @@ loadChatHistory();
             setEditorVideoStatus(`Video processing failed: ${error.message}`);
         } finally {
             button.disabled = !editorSourceMediaId;
+        }
+    });
+
+    function renderEditorBGMSuggestions() {
+        const container = getElement("editorBGMSuggestions");
+        if (!container) return;
+        const mood = getElement("editorBGMMood")?.value || "corporate";
+        const queries = {
+            corporate: "royalty free corporate background music",
+            energetic: "royalty free energetic upbeat background music",
+            calm: "royalty free calm ambient background music",
+            cinematic: "royalty free cinematic background music",
+            product: "royalty free product showcase background music",
+        };
+        container.replaceChildren();
+        const link = document.createElement("a");
+        link.className = "secondary-btn";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(queries[mood])}`;
+        link.textContent = "Open AI-recommended BGM search";
+        container.appendChild(link);
+    }
+
+    addListener("editorBGMMood", "change", renderEditorBGMSuggestions);
+    renderEditorBGMSuggestions();
+
+    addListener("editorBGMFile", "change", async event => {
+        const file = event.currentTarget.files?.[0];
+        if (!file) return;
+        try {
+            setText("editorBGMStatus", "Uploading BGM to the private media library…");
+            const upload = await uploadEditorMedia(file);
+            editorBGMAudioId = upload.media.id;
+            getElement("addEditorBGM").disabled = false;
+            setText("editorBGMStatus", "BGM uploaded. Add it to the current video.");
+        } catch (error) {
+            setText("editorBGMStatus", error.message);
+        }
+    });
+
+    addListener("addEditorBGM", "click", async event => {
+        const button = event.currentTarget;
+        if (!editorSourceMediaId || !editorBGMAudioId) return;
+        button.disabled = true;
+        setText("editorBGMStatus", "Merging uploaded BGM with the video…");
+        try {
+            const result = await getJSON(`/api/media/${encodeURIComponent(editorSourceMediaId)}/process`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    operation: "bgm",
+                    audio_media_id: editorBGMAudioId,
+                    volume: 35,
+                }),
+            });
+            editorOutputMediaId = result.media.id;
+            editorSourceMediaId = result.media.id;
+            editorVideo.src = result.media.url;
+            await saveMediaEditorProject();
+            setEditorVideoStatus("Background music added and exported as a private MP4.", result.media.id);
+            setText("editorBGMStatus", "BGM successfully merged into the video.");
+        } catch (error) {
+            setText("editorBGMStatus", `BGM merge failed: ${error.message}`);
+        } finally {
+            button.disabled = !editorBGMAudioId;
         }
     });
 

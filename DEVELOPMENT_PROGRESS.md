@@ -370,3 +370,49 @@
 
 ### Current stopping point
 - Content Studio redesign is complete and the temporary server is running only for the active browser smoke test.
+
+## Phase 21: Local Professional Poster Generator
+
+### Completed tasks
+- Added reusable poster generation modules under `AI_ML_LAB/poster_generator/`.
+- Added validated local-Qwen JSON poster briefs without inventing missing company/contact information.
+- Added Pillow composition for five layouts and four aspect ratios.
+- Added built-in optimized gradient backgrounds and logo/uploaded background support.
+- Integrated the poster generator into Content Studio/Image Creator.
+- Added editable poster text, live preview, PNG/JPG download, and private media-library saving.
+- Removed sidebar search navigation and favorite/star controls.
+- Simplified Accounting to simple transactions, real P&L, and AI analysis; removed chart-of-accounts and manual journal-entry UI.
+- Added PostgreSQL-backed Employee Activity status cards and employee presence rows.
+- Improved Gmail selected-employee recipient display and exact inbox scope error handling.
+- Added local BGM suggestion links and uploaded-audio BGM merging controls to Video Editor.
+- Improved AI Assistant bubble/history, employee activity, security, company settings, and Gmail CSS surfaces.
+
+### Dependencies
+- Pillow was already installed (`Pillow 13.0.0`); no packages were installed.
+
+### Backend routes added
+- `POST /api/posters/generate`
+- `POST /api/posters/render`
+- `GET /api/posters/backgrounds`
+- `GET /poster-assets/<name>`
+
+### Files created
+- `AI_ML_LAB/poster_generator/__init__.py`
+- `AI_ML_LAB/poster_generator/generator.py`
+- `AI_ML_LAB/poster_generator/renderer.py`
+- `AI_ML_LAB/poster_generator/layouts.py`
+- `AI_ML_LAB/poster_generator/typography.py`
+- `tests/test_poster_generator.py`
+
+### Tests passed
+- Full suite: 82/82 tests passed.
+- Poster tests rendered all five layouts at square, portrait, story, and landscape sizes.
+- Browser verified a 1080×1080 rendered poster preview and PNG download.
+- Browser verified Qwen poster copy generation.
+- Browser verified Employee Activity PostgreSQL status cards.
+- Browser verified Accounting chart/journal forms are absent and simple transactions remain.
+
+### External blockers
+- Gmail inbox requires the connected Google account to grant Gmail readonly scope. Existing connections need reconnect/consent.
+- Local AI image generation remains separately blocked until `LOCAL_IMAGE_API_URL` points to a compatible local API.
+- YouTube BGM links open external search; uploaded local/royalty-free audio can be merged by FFmpeg.

@@ -108,3 +108,15 @@ Updated: 2026-12-15.
 - Browser verified AI Assistant and Office Chat independent scroll containers.
 - Browser verified page navigation resets window scroll to the top.
 - Full suite remained 80/80 green after the implementation.
+
+## Local poster generator — 2026-12-16
+
+- Pillow `13.0.0` was already installed; no dependency installation was needed.
+- 82/82 full-suite tests passed.
+- Poster tests covered all five layouts and four supported aspect ratios.
+- Browser generated validated poster copy using the local Qwen service.
+- Browser rendered a real 1080×1080 PNG and saved it to PostgreSQL-backed media storage.
+- Browser verified PNG download and editable text fields.
+- Browser verified Accounting chart-of-accounts and journal-entry forms are removed.
+- Browser verified Employee Activity status cards and a live employee directory.
+- Gmail inbox remains externally blocked for an existing connection missing readonly scope; reconnect/consent is required.
