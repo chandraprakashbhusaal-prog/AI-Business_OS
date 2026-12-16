@@ -1394,6 +1394,155 @@
 .email-status-sending { background: #fff6df; color: #8a6112; }
 .email-status-draft { background: #edf1ff; color: #3553ad; }
 .media-editor-panel { margin-top: 20px; }
+.media-editor-page {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+.media-editor-page .media-editor-panel {
+    margin-top: 0;
+    padding: 18px;
+    border-radius: 10px;
+}
+.media-editor-page .panel-header {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e7edf4;
+}
+.media-editor-page .panel-header h2 {
+    margin: 3px 0 4px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: -.8px;
+}
+.media-editor-page .editor-project-toolbar {
+    grid-template-columns: minmax(220px, 1fr) auto minmax(180px, .7fr) auto;
+    align-items: end;
+    padding: 12px;
+    border: 1px solid #edf1f6;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+.media-editor-page .editor-mode-tabs {
+    margin: 14px 0 12px;
+    padding: 4px;
+    width: fit-content;
+    border: 1px solid #e7edf4;
+    border-radius: 9px;
+    background: #f7f9fc;
+}
+.media-editor-page .editor-mode-tabs button {
+    border: 0;
+    background: transparent;
+}
+.media-editor-page .editor-mode-tabs button.active {
+    border: 1px solid #ccd7f2;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(18,35,58,.06);
+}
+.media-editor-page .media-editor-workspace {
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr);
+    align-items: start;
+}
+.media-editor-page .media-editor-canvas-wrap {
+    min-height: 340px;
+    border: 1px solid #dde5ef;
+    border-radius: 9px;
+    background:
+        linear-gradient(45deg, #edf1f6 25%, transparent 25%, transparent 75%, #edf1f6 75%),
+        linear-gradient(45deg, #edf1f6 25%, #f8fafc 25%, #f8fafc 75%, #edf1f6 75%);
+    background-position: 0 0, 8px 8px;
+    background-size: 16px 16px;
+}
+.media-editor-page .media-editor-canvas-wrap canvas {
+    border: 1px solid #dfe6ef;
+    border-radius: 4px;
+}
+.media-editor-page .media-editor-controls {
+    padding: 12px;
+    border: 1px solid #e7edf4;
+    border-radius: 9px;
+    background: #fff;
+}
+.media-editor-page .editor-control-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.media-editor-page .editor-control-actions {
+    padding-top: 2px;
+}
+.media-editor-page .editor-crop-controls {
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+.media-editor-page .editor-share-panel {
+    grid-template-columns: minmax(200px, .55fr) minmax(0, 1.45fr);
+    align-items: end;
+    margin-top: 14px;
+    border-radius: 9px;
+}
+.media-editor-page .editor-share-panel h3,
+.media-editor-page .editor-share-panel > p {
+    grid-column: 1 / -1;
+}
+.media-editor-page .editor-share-panel textarea {
+    min-height: 92px;
+}
+.media-editor-page .editor-platform-options {
+    padding: 11px 12px;
+    border: 1px solid #e7edf4;
+    border-radius: 8px;
+    background: #fff;
+}
+.media-editor-page #createEditorDrafts,
+.media-editor-page #editorDraftStatus {
+    grid-column: 1 / -1;
+}
+.media-editor-page #createEditorDrafts {
+    justify-self: start;
+}
+
+@media (max-width: 980px) {
+    .media-editor-page .editor-project-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .media-editor-page .media-editor-workspace {
+        grid-template-columns: 1fr;
+    }
+    .media-editor-page .editor-share-panel {
+        grid-template-columns: 1fr;
+    }
+    .media-editor-page .editor-share-panel h3,
+    .media-editor-page .editor-share-panel > p,
+    .media-editor-page #createEditorDrafts,
+    .media-editor-page #editorDraftStatus {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .media-editor-page .media-editor-panel {
+        padding: 12px;
+    }
+    .media-editor-page .editor-project-toolbar,
+    .media-editor-page .editor-control-grid {
+        grid-template-columns: 1fr;
+    }
+    .media-editor-page .editor-mode-tabs,
+    .media-editor-page .editor-mode-tabs button {
+        width: 100%;
+    }
+    .media-editor-page .editor-mode-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .media-editor-page .media-editor-canvas-wrap {
+        min-height: 220px;
+    }
+    .media-editor-page .editor-control-actions button {
+        flex: 1 1 140px;
+    }
+    .media-editor-page #createEditorDrafts {
+        width: 100%;
+    }
+}
 .editor-project-toolbar { display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr) auto; align-items: end; gap: 10px; margin-bottom: 14px; }
 .editor-project-toolbar label, .media-editor-controls > label, .media-editor-canvas-column > label { display: grid; gap: 6px; color: var(--ink, #172338); font-weight: 650; }
 .editor-project-toolbar input, .editor-project-toolbar select, .media-editor-controls input:not([type="range"]), .media-editor-controls select, .media-editor-canvas-column input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line, #e5eaf1); border-radius: 8px; background: #fff; color: var(--ink, #172338); font: inherit; }

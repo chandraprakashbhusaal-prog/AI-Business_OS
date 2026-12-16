@@ -59,3 +59,11 @@ Updated: 2026-12-15.
 - 77/77 full-suite tests passed after implementation.
 - JavaScript syntax and basic HTML parsing passed.
 - Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.
+
+## Media Studio redesign — 2026-12-16
+
+- `frontend/index.html` and `frontend/css/dashboard.css` received a scoped Media Studio-only redesign.
+- Existing project saving, image/video controls, export actions, and social-draft bindings were unchanged.
+- 77/77 full-suite tests passed after implementation.
+- JavaScript syntax and basic HTML parsing passed.
+- Runtime `/healthz` and `/` returned HTTP 200; `/healthz` reported database `ok` and intent model `loaded`.
