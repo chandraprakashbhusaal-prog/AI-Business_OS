@@ -92,6 +92,108 @@ img, svg {
     min-height: 100vh;
 }
 
+/* Enterprise workspace page system */
+.page-view.active {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.page-view.active > .page-heading {
+    align-items: flex-end;
+    margin-bottom: 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #e7edf4;
+}
+
+.page-view.active > .page-heading h1 {
+    margin: 3px 0 4px;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+}
+
+.page-view.active > .page-heading p {
+    max-width: 720px;
+}
+
+.page-view.active .panel {
+    border-radius: 10px;
+}
+
+.page-view.active .panel-header {
+    margin-bottom: 14px;
+}
+
+.page-view.active .table-wrap,
+.page-view.active .calendar-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #edf1f6;
+    border-radius: 8px;
+}
+
+.page-view.active .admin-table th,
+.page-view.active .calendar-table th {
+    background: #f8fafc;
+}
+
+.page-view.active .admin-table th:first-child,
+.page-view.active .admin-table td:first-child,
+.page-view.active .calendar-table th:first-child,
+.page-view.active .calendar-table td:first-child {
+    padding-left: 16px;
+}
+
+.page-view.active .admin-table th:last-child,
+.page-view.active .admin-table td:last-child,
+.page-view.active .calendar-table th:last-child,
+.page-view.active .calendar-table td:last-child {
+    padding-right: 16px;
+}
+
+.page-view.active .app-form input,
+.page-view.active .app-form select,
+.page-view.active .app-form textarea,
+.page-view.active .form-grid input,
+.page-view.active .form-grid select,
+.page-view.active .form-grid textarea {
+    background: #fff;
+}
+
+.page-view.active .empty-state-content {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+    .page-view.active > .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .page-view.active > .page-heading .heading-actions,
+    .page-view.active > .page-heading > button {
+        width: 100%;
+    }
+
+    .page-view.active > .page-heading .heading-actions button,
+    .page-view.active > .page-heading > button {
+        flex: 1;
+    }
+
+    .page-view.active .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-view.active .panel-header > button,
+    .page-view.active .panel-header > a {
+        width: 100%;
+    }
+}
+
 /* Sidebar */
 
 .sidebar {
