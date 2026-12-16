@@ -3929,6 +3929,85 @@ def predict_intent_api():
 # PRIVATE TENANT MEDIA LIBRARY
 # ==================================================
 
+@app.route("/api/media/ai-image", methods=["POST"])
+def generate_local_ai_image():
+    user, error = require_active_workspace()
+    if error:
+        return error
+    data = request.get_json(silent=True) or {}
+    prompt = str(data.get("prompt") or "").strip()
+    if not 3 <= len(prompt) <= 1000:
+        return jsonify({"success": False, "message": "Enter an image prompt of 3 to 1000 characters."}), 400
+    base_url = os.getenv("LOCAL_IMAGE_API_URL", "").strip().rstrip("/")
+    if not base_url:
+        return jsonify({
+            "success": False,
+            "error_code": "IMAGE_MODEL_NOT_CONFIGURED",
+            "message": "Local image generation is not configured. Set LOCAL_IMAGE_API_URL to a compatible AUTOMATIC1111-compatible image API.",
+        }), 503
+    if urlparse(base_url).hostname not in {"127.0.0.1", "localhost", "::1"}:
+        return jsonify({
+            "success": False,
+            "error_code": "IMAGE_API_NOT_LOCAL",
+            "message": "The configured image API host is not a local address.",
+        }), 503
+    try:
+        probe = urllib.request.Request(f"{base_url}/sdapi/v1/options", method="GET")
+        with urllib.request.urlopen(probe, timeout=5) as response:
+            if response.status != 200:
+                raise urllib.error.URLError("Image API is not reachable")
+        payload = json.dumps({
+            "prompt": prompt,
+            "negative_prompt": "text, watermark, logo, deformed, blurry",
+            "width": 1024,
+            "height": 1024,
+            "steps": 20,
+            "cfg_scale": 7,
+            "sampler_name": "Euler a",
+            "batch_size": 1,
+            "n_iter": 1,
+        }).encode("utf-8")
+        generate_request = urllib.request.Request(
+            f"{base_url}/sdapi/v1/txt2img",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(generate_request, timeout=180) as response:
+            generated = json.loads(response.read().decode("utf-8"))
+        images = generated.get("images") or []
+        if not images:
+            return jsonify({"success": False, "message": "The local image API returned no image."}), 502
+        image_bytes = base64.b64decode(images[0].split(",", 1)[-1])
+        if len(image_bytes) > 50 * 1024 * 1024:
+            return jsonify({"success": False, "message": "Generated image exceeds the 50 MB media limit."}), 413
+        image_id = uuid.uuid4()
+        storage_name = f"{image_id.hex}.png"
+        (UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
+        (UPLOAD_DIR / storage_name).write_bytes(image_bytes)
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO media_assets
+                        (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                    VALUES (%s, %s, %s, %s, %s, 'image/png', %s)
+                """, (
+                    image_id, user[5], user[0], storage_name,
+                    "ai-generated-image.png", len(image_bytes),
+                ))
+        return jsonify({"success": True, "media": {
+            "id": str(image_id),
+            "name": "ai-generated-image.png",
+            "url": f"/api/media/{image_id}",
+        }})
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+        return jsonify({
+            "success": False,
+            "error_code": "LOCAL_IMAGE_API_UNAVAILABLE",
+            "message": "No reachable compatible local image generator was found at LOCAL_IMAGE_API_URL.",
+        }), 503
+
+
 @app.route("/api/media/upload", methods=["POST"])
 def upload_media_asset():
     user, error = require_active_workspace()
@@ -4133,6 +4212,211 @@ def serve_signed_instagram_media(asset_id):
         return jsonify({"success": False}), 403
 
 
+@app.route("/api/media/<uuid:asset_id>/process", methods=["POST"])
+def process_video_asset(asset_id):
+    user, error = require_active_workspace()
+    if error:
+        return error
+    data = request.get_json(silent=True) or {}
+    operation = str(data.get("operation") or "").strip().lower()
+    if operation not in {"split", "transform", "arrange"}:
+        return jsonify({"success": False, "message": "Choose a supported video operation."}), 400
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT storage_name, original_name, mime_type
+                FROM media_assets WHERE id=%s AND tenant_id=%s
+            """, (asset_id, user[5]))
+            source = cursor.fetchone()
+    if not source or not str(source[2] or "").startswith("video/"):
+        return jsonify({"success": False, "message": "The video is not available in this company workspace."}), 404
+    storage_name = str(source[0] or "")
+    if Path(storage_name).name != storage_name:
+        return jsonify({"success": False, "message": "The stored video reference is invalid."}), 500
+    source_path = UPLOAD_DIR / storage_name
+    if not source_path.is_file():
+        return jsonify({"success": False, "message": "The source video file is unavailable."}), 404
+    ffmpeg_path = shutil.which("ffmpeg")
+    ffprobe_path = shutil.which("ffprobe")
+    if not ffmpeg_path or not ffprobe_path:
+        return jsonify({"success": False, "message": "Video processing requires FFmpeg and ffprobe on the server."}), 503
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        probe = subprocess.run(
+            [ffprobe_path, "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(source_path)],
+            capture_output=True, text=True, timeout=20, check=True,
+        )
+        duration = float(probe.stdout.strip())
+    except (subprocess.SubprocessError, ValueError, OSError):
+        return jsonify({"success": False, "message": "The video duration could not be read."}), 422
+    if operation == "arrange":
+        media_ids = data.get("media_ids")
+        if not isinstance(media_ids, list) or not 1 <= len(media_ids) <= 20:
+            return jsonify({"success": False, "message": "Provide between 1 and 20 ordered clips."}), 400
+        clip_paths = []
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                for raw_id in media_ids:
+                    try:
+                        clip_id = uuid.UUID(str(raw_id))
+                    except (ValueError, AttributeError):
+                        return jsonify({"success": False, "message": "One or more clip IDs are invalid."}), 400
+                    cursor.execute("""
+                        SELECT storage_name, mime_type FROM media_assets
+                        WHERE id=%s AND tenant_id=%s
+                    """, (clip_id, user[5]))
+                    clip = cursor.fetchone()
+                    if not clip or not str(clip[1] or "").startswith("video/"):
+                        return jsonify({"success": False, "message": "One or more clips are unavailable in this workspace."}), 404
+                    clip_name = str(clip[0] or "")
+                    if Path(clip_name).name != clip_name:
+                        return jsonify({"success": False, "message": "A clip has an invalid stored reference."}), 500
+                    clip_path = UPLOAD_DIR / clip_name
+                    if not clip_path.is_file():
+                        return jsonify({"success": False, "message": "A clip file is missing."}), 404
+                    clip_paths.append(clip_path)
+        output_id = uuid.uuid4()
+        output_name = f"{output_id.hex}.mp4"
+        output_path = UPLOAD_DIR / output_name
+        try:
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as concat_file:
+                for clip_path in clip_paths:
+                    escaped_path = str(clip_path).replace("'", "'\\''")
+                    concat_file.write(f"file '{escaped_path}'\n")
+                concat_name = concat_file.name
+            subprocess.run(
+                [ffmpeg_path, "-hide_banner", "-loglevel", "error", "-y",
+                 "-f", "concat", "-safe", "0", "-i", concat_name,
+                 "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                 "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(output_path)],
+                capture_output=True, text=True, timeout=300, check=True,
+            )
+            Path(concat_name).unlink(missing_ok=True)
+            file_size = output_path.stat().st_size
+            if file_size <= 0:
+                output_path.unlink(missing_ok=True)
+                return jsonify({"success": False, "message": "FFmpeg created an empty arranged video."}), 422
+            original_name = f"arranged-{output_id.hex[:8]}.mp4"
+            with get_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute("""
+                        INSERT INTO media_assets
+                            (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                        VALUES (%s, %s, %s, %s, %s, 'video/mp4', %s)
+                    """, (output_id, user[5], user[0], output_name, original_name, file_size))
+            return jsonify({"success": True, "media": {
+                "id": str(output_id), "name": original_name, "url": f"/api/media/{output_id}"
+            }})
+        except subprocess.TimeoutExpired:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "Clip arrangement exceeded the processing time limit."}), 504
+        except subprocess.CalledProcessError:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "FFmpeg could not arrange these clips."}), 422
+    if operation == "split":
+        split_at = data.get("split_at")
+        try:
+            split_at = float(split_at)
+        except (TypeError, ValueError):
+            return jsonify({"success": False, "message": "Enter a valid split time."}), 400
+        if not math.isfinite(split_at) or not 0.1 <= split_at < duration:
+            return jsonify({"success": False, "message": "The split time must be inside the video."}), 400
+        created = []
+        stems = (
+            ("part-1", 0.0, split_at),
+            ("part-2", split_at, duration - split_at),
+        )
+        try:
+            for stem, start, length in stems:
+                output_id = uuid.uuid4()
+                output_name = f"{output_id.hex}.mp4"
+                output_path = UPLOAD_DIR / output_name
+                subprocess.run(
+                    [ffmpeg_path, "-hide_banner", "-loglevel", "error", "-y",
+                     "-ss", f"{start:.3f}", "-i", str(source_path),
+                     "-t", f"{length:.3f}", "-map", "0:v:0", "-map", "0:a?",
+                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                     str(output_path)],
+                    capture_output=True, text=True, timeout=180, check=True,
+                )
+                file_size = output_path.stat().st_size
+                if file_size <= 0:
+                    output_path.unlink(missing_ok=True)
+                    return jsonify({"success": False, "message": "FFmpeg created an empty clip."}), 422
+                original_name = f"{Path(secure_filename(source[1])).stem}-{stem}.mp4"[:255]
+                with get_connection() as connection:
+                    with connection.cursor() as cursor:
+                        cursor.execute("""
+                            INSERT INTO media_assets
+                                (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                            VALUES (%s, %s, %s, %s, %s, 'video/mp4', %s)
+                        """, (output_id, user[5], user[0], output_name, original_name, file_size))
+                created.append({"id": str(output_id), "name": original_name})
+            return jsonify({"success": True, "clips": created})
+        except subprocess.TimeoutExpired:
+            return jsonify({"success": False, "message": "Split processing exceeded the time limit."}), 504
+        except subprocess.CalledProcessError:
+            return jsonify({"success": False, "message": "FFmpeg could not split this video."}), 422
+
+    volume = data.get("volume", 100)
+    try:
+        volume = max(0.0, min(2.0, float(volume) / 100.0))
+    except (TypeError, ValueError):
+        volume = 1.0
+    aspect = str(data.get("aspect") or "original")
+    filters = []
+    ratios = {"1:1": (1, 1), "4:5": (4, 5), "16:9": (16, 9), "9:16": (9, 16)}
+    if aspect in ratios:
+        rw, rh = ratios[aspect]
+        filters.append(f"scale={rw * 360}:{rh * 360}:force_original_aspect_ratio=decrease")
+        filters.append(f"pad={rw * 360}:{rh * 360}:(ow-iw)/2:(oh-ih)/2")
+    subtitle = str(data.get("subtitle") or "").strip()[:300]
+    if subtitle:
+        escaped = subtitle.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+        filters.append(
+            f"drawtext=text='{escaped}':x=(w-text_w)/2:y=h-64:"
+            "fontsize=30:fontcolor=white:borderw=3:bordercolor=black"
+        )
+    vf = ",".join(filters) if filters else None
+    af = f"volume={volume:.2f}" if volume != 1.0 else None
+    output_id = uuid.uuid4()
+    output_name = f"{output_id.hex}.mp4"
+    output_path = UPLOAD_DIR / output_name
+    command = [ffmpeg_path, "-hide_banner", "-loglevel", "error", "-y", "-i", str(source_path)]
+    if vf:
+        command += ["-vf", vf]
+    if af:
+        command += ["-af", af]
+    command += ["-map", "0:v:0", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast",
+                "-crf", "22", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(output_path)]
+    try:
+        subprocess.run(command, capture_output=True, text=True, timeout=180, check=True)
+        file_size = output_path.stat().st_size
+        if file_size <= 0:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "FFmpeg created an empty video."}), 422
+        original_name = f"{Path(secure_filename(source[1])).stem}-edited.mp4"[:255]
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO media_assets
+                        (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                    VALUES (%s, %s, %s, %s, %s, 'video/mp4', %s)
+                """, (output_id, user[5], user[0], output_name, original_name, file_size))
+        return jsonify({"success": True, "media": {
+            "id": str(output_id), "name": original_name, "url": f"/api/media/{output_id}"
+        }})
+    except subprocess.TimeoutExpired:
+        output_path.unlink(missing_ok=True)
+        return jsonify({"success": False, "message": "Video processing exceeded the time limit."}), 504
+    except subprocess.CalledProcessError:
+        output_path.unlink(missing_ok=True)
+        return jsonify({"success": False, "message": "FFmpeg could not apply the selected video changes."}), 422
+
+
 @app.route("/api/media/<uuid:asset_id>", methods=["GET", "DELETE"])
 def serve_private_media(asset_id):
     user = get_authenticated_user()
@@ -4315,6 +4599,7 @@ def validate_editor_state(value):
         "crop_x", "crop_y", "crop_width", "crop_height", "overlay_text",
         "start_seconds", "end_seconds", "overlay_color", "overlay_x", "overlay_y",
         "background_color", "filter_preset", "shapes",
+        "aspect_preset", "resize_width", "resize_height", "watermark_text",
     }
     if set(value) - allowed_fields:
         raise ValueError("Editor state contains unsupported properties.")
@@ -4342,6 +4627,20 @@ def validate_editor_state(value):
         not isinstance(value["overlay_text"], str) or len(value["overlay_text"]) > 120
     ):
         raise ValueError("Overlay text must be 120 characters or fewer.")
+    if "watermark_text" in value and (
+        not isinstance(value["watermark_text"], str) or len(value["watermark_text"]) > 120
+    ):
+        raise ValueError("Watermark text must be 120 characters or fewer.")
+    if "aspect_preset" in value and value["aspect_preset"] not in {
+        "original", "1:1", "4:5", "16:9", "9:16"
+    }:
+        raise ValueError("Unsupported aspect ratio preset.")
+    for field in ("resize_width", "resize_height"):
+        if field in value and (
+            isinstance(value[field], bool) or not isinstance(value[field], int)
+            or not 0 <= value[field] <= 16384
+        ):
+            raise ValueError("Resize dimensions must be whole pixel values from 1 to 16384.")
     for field in ("overlay_color", "background_color"):
         if field in value and value[field] not in ("", None) and (
             not isinstance(value[field], str)

@@ -93,3 +93,18 @@ Updated: 2026-12-15.
 - Changed direct employee publishing to the default for publish-authorized employees.
 - 80/80 tests passed.
 - Python, JavaScript, HTML, PostgreSQL, and live `/healthz` checks passed.
+
+## Unified Media Studio and layout repair — 2026-12-16
+
+- Replaced active dashboard styles with `frontend/css/app.css`.
+- Removed separate Image Editor and Video Editor navigation entries.
+- Browser verified a single Media Studio landing with two cards in the same desktop row.
+- Browser verified sidebar hidden width `0px`, `display:none`, and main content width expansion.
+- Browser verified sidebar reopened at `248px`.
+- Browser uploaded a PNG and verified a real canvas, resize, watermark, and export/save to the media library.
+- Browser uploaded a 2-second MP4 and verified FFmpeg preview and 1-second trim export.
+- Browser split a 2-second MP4 into two real MP4 clips.
+- Browser applied square aspect, subtitle text, and saved private MP4 output.
+- Browser verified AI Assistant and Office Chat independent scroll containers.
+- Browser verified page navigation resets window scroll to the top.
+- Full suite remained 80/80 green after the implementation.

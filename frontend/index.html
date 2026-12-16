@@ -9,8 +9,7 @@
 
     <title>AI Business OS | Business Workspace</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
 </head>
 
 <body>
@@ -124,14 +123,9 @@
                         Content Studio
                     </a>
 
-                    <a href="#" class="nav-link" data-page="media-editor" data-media-mode="image">
+                    <a href="#" class="nav-link" data-page="media-editor">
                         <span class="nav-icon">▧</span>
-                        Image Editor
-                    </a>
-
-                    <a href="#" class="nav-link" data-page="media-editor" data-media-mode="video">
-                        <span class="nav-icon">▶</span>
-                        Video Editor
+                        Media Studio
                     </a>
 
                     <a href="#" class="nav-link" data-page="calendar">
@@ -1679,8 +1673,6 @@
 
                     </div>
 
-                    </section>
-
                 </section>
 
                 <!-- =========================================
@@ -1691,10 +1683,36 @@
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">MEDIA WORKSPACE</span>
-                                <h2>Image and Video Editor</h2>
+                                <h2>Media Studio</h2>
                                 <p>Edit media privately, save projects to this workspace, and keep exported versions in the media library.</p>
                             </div>
                         </div>
+                        <div id="mediaStudioLanding" class="media-studio-landing">
+                            <article class="media-studio-choice">
+                                <div class="media-studio-choice-preview image-preview" aria-hidden="true">
+                                    <span>IMG</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow">IMAGE WORKSPACE</span>
+                                    <h3>Image Editor</h3>
+                                    <p>Crop, resize, filter, add text and shapes, then export a finished image.</p>
+                                    <button class="primary-btn" id="openImageEditor" type="button">Open Image Editor</button>
+                                </div>
+                            </article>
+                            <article class="media-studio-choice">
+                                <div class="media-studio-choice-preview video-preview" aria-hidden="true">
+                                    <span>▶</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow">VIDEO WORKSPACE</span>
+                                    <h3>Video Editor</h3>
+                                    <p>Trim, split, arrange, add subtitles and audio, then export a real MP4.</p>
+                                    <button class="primary-btn" id="openVideoEditor" type="button">Open Video Editor</button>
+                                </div>
+                            </article>
+                        </div>
+                        <div id="mediaEditorWorkspace" hidden>
+                        <button class="secondary-btn" id="backToMediaStudio" type="button">← Back to Media Studio</button>
                         <div class="editor-project-toolbar">
                             <label>Project name<input id="editorProjectTitle" maxlength="200" value="Untitled media project"></label>
                             <button class="secondary-btn" id="refreshEditorProjects" type="button">Refresh projects</button>
@@ -1732,7 +1750,27 @@
                                             <option value="blur">Blur</option>
                                         </select>
                                     </label>
+                                    <label>Aspect ratio
+                                        <select id="editorAspectPreset">
+                                            <option value="original">Original</option>
+                                            <option value="1:1">Square 1:1</option>
+                                            <option value="4:5">Portrait 4:5</option>
+                                            <option value="16:9">Landscape 16:9</option>
+                                            <option value="9:16">Story 9:16</option>
+                                        </select>
+                                    </label>
+                                    <label>Resize width (px)<input id="editorResizeWidth" type="number" min="1" max="16384"></label>
+                                    <label>Resize height (px)<input id="editorResizeHeight" type="number" min="1" max="16384"></label>
+                                    <label>Watermark text<input id="editorWatermarkText" maxlength="120" placeholder="Optional watermark"></label>
                                 </div>
+                                <details class="editor-crop-controls">
+                                    <summary>Generate image with local AI</summary>
+                                    <label>Image prompt
+                                        <textarea id="editorAIPrompt" rows="3" maxlength="1000" placeholder="Describe the image to generate"></textarea>
+                                    </label>
+                                    <button class="secondary-btn" id="generateEditorImage" type="button">Check local image generator</button>
+                                    <p id="editorAIStatus" class="form-feedback" aria-live="polite">No compatible local image model is assumed. The system checks only configured local services.</p>
+                                </details>
                                 <div class="editor-control-actions">
                                     <button class="secondary-btn" id="rotateEditorImage" type="button">Rotate 90°</button>
                                     <button class="secondary-btn" id="flipEditorImage" type="button">Flip horizontal</button>
@@ -1806,9 +1844,30 @@
                                 </div>
                                 <button class="primary-btn" id="trimEditorVideo" type="button" disabled>Trim and save MP4</button>
                                 <button class="secondary-btn" id="saveVideoProject" type="button" disabled>Save video project</button>
+                                <div class="editor-control-grid editor-crop-grid">
+                                    <label>Split at (seconds)<input id="editorVideoSplitAt" type="number" min="0.1" step="0.1"></label>
+                                    <label>Aspect
+                                        <select id="editorVideoAspect">
+                                            <option value="original">Original</option>
+                                            <option value="1:1">Square 1:1</option>
+                                            <option value="4:5">Portrait 4:5</option>
+                                            <option value="16:9">Landscape 16:9</option>
+                                            <option value="9:16">Story 9:16</option>
+                                        </select>
+                                    </label>
+                                    <label>Volume <input id="editorVideoVolume" type="range" min="0" max="200" value="100"></label>
+                                    <label>Subtitle/text <input id="editorVideoSubtitle" maxlength="300" placeholder="Text burned into the video"></label>
+                                </div>
+                                <div class="editor-control-actions">
+                                    <button class="secondary-btn" id="splitEditorVideo" type="button" disabled>Split at time</button>
+                                    <button class="secondary-btn" id="removeEditorVideo" type="button" disabled>Remove current clip</button>
+                                    <button class="primary-btn" id="processEditorVideo" type="button" disabled>Apply & export video</button>
+                                    <button class="secondary-btn" id="arrangeEditorVideo" type="button" disabled>Export arranged timeline</button>
+                                </div>
+                                <div id="editorVideoClips" class="editor-video-clips" aria-live="polite"></div>
                             </div>
                         </div>
-                        <div class="editor-share-panel">
+                        <div class="editor-share-panel" id="mediaEditorSharePanel" hidden>
                             <h3>Prepare social drafts</h3>
                             <p>Choose platforms and publish or schedule the edited media to connected accounts. No CEO approval step is required.</p>
                             <label>Post caption<textarea id="editorSocialCaption" rows="4" maxlength="20000" placeholder="Write the caption to attach to the edited media."></textarea></label>
@@ -1819,6 +1878,7 @@
                             </div>
                             <button class="primary-btn" id="createEditorDrafts" type="button" disabled>Publish / Schedule</button>
                             <p id="editorDraftStatus" class="form-feedback" aria-live="polite"></p>
+                        </div>
                         </div>
                     </section>
 

@@ -1324,6 +1324,34 @@ body.sidebar-collapsed .main-content {
     }
 }
 
+@media (min-width: 761px) {
+    body.sidebar-hidden {
+        --sidebar-width: 0px;
+    }
+    body.sidebar-hidden .sidebar {
+        display: none;
+        width: 0;
+        min-width: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+    }
+    body.sidebar-hidden .sidebar > * {
+        display: none;
+        visibility: hidden;
+    }
+    body.sidebar-hidden .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    body.sidebar-hidden .sidebar {
+        display: flex;
+    }
+}
+
 /* Toast notifications and confirmation dialogs */
 
 .toast-container {

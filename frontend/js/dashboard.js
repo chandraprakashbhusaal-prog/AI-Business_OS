@@ -51,18 +51,18 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     });
     addListener("sidebarToggle", "click", () => {
-        const collapsed = document.body.classList.toggle("sidebar-collapsed");
+        const hidden = document.body.classList.toggle("sidebar-hidden");
         const button = getElement("sidebarToggle");
-        button?.setAttribute("aria-expanded", String(!collapsed));
-        button?.setAttribute("aria-label", collapsed ? "Open sidebar" : "Collapse sidebar");
+        button?.setAttribute("aria-expanded", String(!hidden));
+        button?.setAttribute("aria-label", hidden ? "Open sidebar" : "Hide sidebar");
         try {
-            localStorage.setItem("aibsm-sidebar-collapsed", collapsed ? "1" : "0");
+            localStorage.setItem("aibsm-sidebar-hidden", hidden ? "1" : "0");
         } catch {}
     });
     if (window.matchMedia("(min-width: 761px)").matches) {
         try {
-            if (localStorage.getItem("aibsm-sidebar-collapsed") === "1") {
-                document.body.classList.add("sidebar-collapsed");
+            if (localStorage.getItem("aibsm-sidebar-hidden") === "1") {
+                document.body.classList.add("sidebar-hidden");
                 getElement("sidebarToggle")?.setAttribute("aria-expanded", "false");
             }
         } catch {}
@@ -410,8 +410,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "Create and prepare business content"
         ],
         "media-editor": [
-            "Media Editor",
-            "Edit images and videos in the separate media workspace"
+            "Media Studio",
+            "Edit and export images and videos in one workspace"
         ],
         "office-chat": [
             "Office Chat",
@@ -560,6 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
             section.classList.toggle("active", active);
             section.hidden = !active;
         });
+        window.scrollTo({ top: 0, behavior: "auto" });
 
         // Update sidebar navigation.
         document.querySelectorAll(".nav-link[data-page]").forEach(link => {
@@ -601,6 +602,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (page === "calendar") {
             loadCalendarPosts();
+        }
+        if (page === "media-editor") {
+            getElement("mediaStudioLanding").hidden = false;
+            getElement("mediaEditorWorkspace").hidden = true;
+            getElement("mediaEditorSharePanel").hidden = true;
+            loadMediaEditorProjects();
         }
         if (page === "studio") {
             loadMediaEditorProjects();
@@ -1814,6 +1821,8 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const data = await getJSON(`/api/office/conversations/${officeConversationId}/messages`);
             const list = getElement("officeMessageList");
+            const wasNearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+            const previousScrollTop = list.scrollTop;
             list.replaceChildren();
             (data.messages || []).forEach(message => {
                 const card = document.createElement("article");
@@ -1827,7 +1836,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.append(sender, time, body);
                 list.appendChild(card);
             });
-            list.scrollTop = list.scrollHeight;
+            if (wasNearBottom || previousScrollTop === 0) {
+                list.scrollTop = list.scrollHeight;
+            } else {
+                list.scrollTop = previousScrollTop;
+            }
         } catch (error) {
             setText("officeChatStatus", error.message);
         }
@@ -2055,6 +2068,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function initializeOfficeSocket() {
         if (officeSocket || typeof io !== "function") return;
         officeSocket = io({ transports: ["websocket", "polling"] });
+        officeSocket.on("office_message", data => {
+            if (!officeConversationId || data.conversation_id !== officeConversationId) return;
+            loadOfficeMessages(officeConversationId);
+        });
+        officeSocket.on("office_message_deleted", data => {
+            if (!officeConversationId || data.conversation_id !== officeConversationId) return;
+            loadOfficeMessages(officeConversationId);
+        });
         officeSocket.on("office_call_ringing", data => {
             if (data.initiator_id === currentUser?.id) return;
             officeConversationId = data.conversation_id;
@@ -3617,6 +3638,8 @@ function renderConversation(conversation) {
 
     if (!chatMessages || !chatWelcome) return;
 
+    const wasNearBottom = chatMessages.scrollHeight - chatMessages.scrollTop - chatMessages.clientHeight < 80;
+    const previousScrollTop = chatMessages.scrollTop;
     chatMessages.replaceChildren();
 
     if (!conversation || conversation.messages.length === 0) {
@@ -3652,7 +3675,11 @@ function renderConversation(conversation) {
         chatMessages.appendChild(row);
     });
 
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (wasNearBottom || previousScrollTop === 0) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    } else {
+        chatMessages.scrollTop = previousScrollTop;
+    }
 }
 
 
@@ -4341,6 +4368,7 @@ loadChatHistory();
     let editorImageUndo = [];
     let editorImageRedo = [];
     let lastEditorImageField = null;
+    let editorVideoClips = [];
 
     function defaultEditorImageState(image = editorSourceImage) {
         return {
@@ -4359,6 +4387,10 @@ loadChatHistory();
             overlay_y: 92,
             background_color: "",
             filter_preset: "none",
+            aspect_preset: "original",
+            resize_width: 0,
+            resize_height: 0,
+            watermark_text: "",
             shapes: []
         };
     }
@@ -4372,6 +4404,11 @@ loadChatHistory();
         });
         const filterPreset = getElement("editorFilterPreset");
         if (filterPreset) filterPreset.value = editorImageState.filter_preset || "none";
+        const aspectPreset = getElement("editorAspectPreset");
+        if (aspectPreset) aspectPreset.value = editorImageState.aspect_preset || "original";
+        setValue("editorResizeWidth", editorImageState.resize_width || "");
+        setValue("editorResizeHeight", editorImageState.resize_height || "");
+        setValue("editorWatermarkText", editorImageState.watermark_text || "");
         const shapesStatus = getElement("editorShapesStatus");
         if (shapesStatus) {
             const count = (editorImageState.shapes || []).length;
@@ -4428,8 +4465,25 @@ loadChatHistory();
         }
         const rotation = ((Number(editorImageState.rotation) % 360) + 360) % 360;
         const swapped = rotation === 90 || rotation === 270;
-        editorCanvas.width = swapped ? cropHeight : cropWidth;
-        editorCanvas.height = swapped ? cropWidth : cropHeight;
+        let outputWidth = swapped ? cropHeight : cropWidth;
+        let outputHeight = swapped ? cropWidth : cropHeight;
+        const resizeWidth = Number(editorImageState.resize_width || 0);
+        const resizeHeight = Number(editorImageState.resize_height || 0);
+        if (resizeWidth > 0) outputWidth = Math.min(16384, resizeWidth);
+        if (resizeHeight > 0) outputHeight = Math.min(16384, resizeHeight);
+        const aspect = editorImageState.aspect_preset || "original";
+        if (aspect !== "original" && !resizeWidth && !resizeHeight) {
+            const ratios = { "1:1": 1, "4:5": 4 / 5, "16:9": 16 / 9, "9:16": 9 / 16 };
+            if (ratios[aspect]) {
+                if (outputWidth / outputHeight > ratios[aspect]) {
+                    outputWidth = Math.round(outputHeight * ratios[aspect]);
+                } else {
+                    outputHeight = Math.round(outputWidth / ratios[aspect]);
+                }
+            }
+        }
+        editorCanvas.width = Math.max(1, outputWidth);
+        editorCanvas.height = Math.max(1, outputHeight);
         editorContext.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
         if (editorImageState.background_color) {
             editorContext.fillStyle = editorImageState.background_color;
@@ -4445,9 +4499,11 @@ loadChatHistory();
             `contrast(${editorImageState.contrast}%)`,
             `saturate(${editorImageState.saturation}%)`,
         ].filter(Boolean).join(" ");
+        const drawWidth = editorCanvas.width;
+        const drawHeight = editorCanvas.height;
         editorContext.drawImage(
             editorSourceImage, cropX, cropY, cropWidth, cropHeight,
-            -cropWidth / 2, -cropHeight / 2, cropWidth, cropHeight
+            -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight
         );
         editorContext.restore();
         for (const shape of editorImageState.shapes || []) {
@@ -4485,6 +4541,22 @@ loadChatHistory();
             const textY = editorCanvas.height * (editorImageState.overlay_y ?? 92) / 100;
             editorContext.strokeText(overlayText, textX, textY, editorCanvas.width * 0.9);
             editorContext.fillText(overlayText, textX, textY, editorCanvas.width * 0.9);
+        }
+        const watermark = String(editorImageState.watermark_text || "").trim();
+        if (watermark) {
+            const watermarkSize = Math.max(14, Math.round(editorCanvas.width * 0.025));
+            editorContext.save();
+            editorContext.font = `700 ${watermarkSize}px system-ui, sans-serif`;
+            editorContext.textAlign = "right";
+            editorContext.textBaseline = "bottom";
+            editorContext.fillStyle = "rgba(255,255,255,.72)";
+            editorContext.strokeStyle = "rgba(0,0,0,.35)";
+            editorContext.lineWidth = Math.max(2, watermarkSize * .08);
+            const x = editorCanvas.width - watermarkSize;
+            const y = editorCanvas.height - watermarkSize;
+            editorContext.strokeText(watermark, x, y, editorCanvas.width * .5);
+            editorContext.fillText(watermark, x, y, editorCanvas.width * .5);
+            editorContext.restore();
         }
         editorCanvas.hidden = false;
         getElement("editorImageEmpty").hidden = true;
@@ -4607,8 +4679,64 @@ loadChatHistory();
         }
     }
 
+    function renderEditorVideoClips() {
+        const container = getElement("editorVideoClips");
+        if (!container) return;
+        container.replaceChildren();
+        if (!editorVideoClips.length) {
+            container.textContent = "No split clips in the current timeline.";
+            return;
+        }
+        editorVideoClips.forEach((clip, index) => {
+            const row = document.createElement("div");
+            row.className = "editor-video-clip";
+            const label = document.createElement("button");
+            label.type = "button";
+            label.className = "secondary-btn";
+            label.textContent = `Clip ${index + 1}: ${clip.name}`;
+            label.addEventListener("click", () => {
+                editorSourceMediaId = clip.id;
+                editorVideo.src = clip.url;
+                editorVideo.hidden = false;
+                setEditorVideoStatus(`Selected clip ${index + 1}.`);
+            });
+            row.appendChild(label);
+            if (index > 0) {
+                const left = document.createElement("button");
+                left.type = "button";
+                left.className = "secondary-btn";
+                left.textContent = "Move left";
+                left.addEventListener("click", () => {
+                    [editorVideoClips[index - 1], editorVideoClips[index]] =
+                        [editorVideoClips[index], editorVideoClips[index - 1]];
+                    renderEditorVideoClips();
+                });
+                row.appendChild(left);
+            }
+            if (index < editorVideoClips.length - 1) {
+                const right = document.createElement("button");
+                right.type = "button";
+                right.className = "secondary-btn";
+                right.textContent = "Move right";
+                right.addEventListener("click", () => {
+                    [editorVideoClips[index], editorVideoClips[index + 1]] =
+                        [editorVideoClips[index + 1], editorVideoClips[index]];
+                    renderEditorVideoClips();
+                });
+                row.appendChild(right);
+            }
+            container.appendChild(row);
+        });
+    }
+
     function setEditorMode(mode) {
         const imageMode = mode === "image";
+        const landing = getElement("mediaStudioLanding");
+        const workspace = getElement("mediaEditorWorkspace");
+        const share = getElement("mediaEditorSharePanel");
+        if (landing) landing.hidden = true;
+        if (workspace) workspace.hidden = false;
+        if (share) share.hidden = false;
         getElement("imageEditorPanel").hidden = !imageMode;
         getElement("videoEditorPanel").hidden = imageMode;
         getElement("showImageEditor").classList.toggle("active", imageMode);
@@ -4624,6 +4752,13 @@ loadChatHistory();
 
     addListener("showImageEditor", "click", () => setEditorMode("image"));
     addListener("showVideoEditor", "click", () => setEditorMode("video"));
+    addListener("openImageEditor", "click", () => setEditorMode("image"));
+    addListener("openVideoEditor", "click", () => setEditorMode("video"));
+    addListener("backToMediaStudio", "click", () => {
+        getElement("mediaStudioLanding").hidden = false;
+        getElement("mediaEditorWorkspace").hidden = true;
+        getElement("mediaEditorSharePanel").hidden = true;
+    });
     addListener("refreshEditorProjects", "click", loadMediaEditorProjects);
     addListener("saveEditorProject", "click", async event => {
         const button = event.currentTarget;
@@ -4661,6 +4796,36 @@ loadChatHistory();
                 editorVideo.hidden = false;
                 getElement("trimEditorVideo").disabled = false;
                 getElement("saveVideoProject").disabled = false;
+                getElement("splitEditorVideo").disabled = false;
+                getElement("processEditorVideo").disabled = false;
+                getElement("removeEditorVideo").disabled = false;
+                getElement("arrangeEditorVideo").disabled = false;
+                editorVideoClips = [{
+                    id: project.source_media_id,
+                    name: project.title || "Saved clip",
+                    url: `/api/media/${encodeURIComponent(project.source_media_id)}`,
+                }];
+                renderEditorVideoClips();
+                getElement("splitEditorVideo").disabled = false;
+                getElement("processEditorVideo").disabled = false;
+                getElement("removeEditorVideo").disabled = false;
+                getElement("arrangeEditorVideo").disabled = false;
+                editorVideoClips = [{
+                    id: upload.media.id,
+                    name: file.name,
+                    url: upload.media.url,
+                }];
+                renderEditorVideoClips();
+                getElement("splitEditorVideo").disabled = false;
+                getElement("processEditorVideo").disabled = false;
+                getElement("removeEditorVideo").disabled = false;
+                getElement("arrangeEditorVideo").disabled = false;
+                editorVideoClips = [{
+                    id: project.source_media_id,
+                    name: project.title || "Saved clip",
+                    url: `/api/media/${encodeURIComponent(project.source_media_id)}`,
+                }];
+                renderEditorVideoClips();
                 setValue("editorVideoStart", project.edit_state.start_seconds ?? 0);
                 setValue("editorVideoEnd", project.edit_state.end_seconds ?? "");
                 setEditorVideoStatus(project.output_media_id
@@ -4701,6 +4866,37 @@ loadChatHistory();
     });
     addListener("editorFilterPreset", "change", event => {
         changeEditorImageState({ filter_preset: event.currentTarget.value }, "filter_preset");
+    });
+    addListener("editorAspectPreset", "change", event => {
+        changeEditorImageState({ aspect_preset: event.currentTarget.value }, "aspect_preset");
+    });
+    addListener("editorResizeWidth", "change", event => {
+        changeEditorImageState({ resize_width: Number(event.currentTarget.value || 0) }, "resize_width");
+    });
+    addListener("editorResizeHeight", "change", event => {
+        changeEditorImageState({ resize_height: Number(event.currentTarget.value || 0) }, "resize_height");
+    });
+    addListener("editorWatermarkText", "input", event => {
+        changeEditorImageState({ watermark_text: event.currentTarget.value.slice(0, 120) }, "watermark_text");
+    });
+    addListener("generateEditorImage", "click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        setText("editorAIStatus", "Checking the configured local image API…");
+        try {
+            const result = await getJSON("/api/media/ai-image", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ prompt: getElement("editorAIPrompt").value }),
+            });
+            await loadEditorImage(result.media.id, {}, "AI generated image");
+            setEditorMode("image");
+            setText("editorAIStatus", "Image generated by the local image service and opened in the editor.");
+        } catch (error) {
+            setText("editorAIStatus", error.message);
+        } finally {
+            button.disabled = false;
+        }
     });
     addListener("addEditorShape", "click", () => {
         if (!editorImageState) return;
@@ -4878,6 +5074,16 @@ loadChatHistory();
             editorVideo.hidden = false;
             getElement("trimEditorVideo").disabled = false;
             getElement("saveVideoProject").disabled = false;
+            getElement("splitEditorVideo").disabled = false;
+            getElement("processEditorVideo").disabled = false;
+            getElement("removeEditorVideo").disabled = false;
+            getElement("arrangeEditorVideo").disabled = false;
+            editorVideoClips = [{
+                id: upload.media.id,
+                name: file.name,
+                url: upload.media.url,
+            }];
+            renderEditorVideoClips();
             setText("editorVideoStatus", "Video uploaded. Preview it and choose a trim range.");
             setEditorMode("video");
             await loadMediaEditorProjects();
@@ -4885,6 +5091,113 @@ loadChatHistory();
             setText("editorVideoStatus", error.message);
         }
     });
+    addListener("splitEditorVideo", "click", async event => {
+        const button = event.currentTarget;
+        if (!editorSourceMediaId) return;
+        const splitAt = Number(getElement("editorVideoSplitAt").value);
+        if (!Number.isFinite(splitAt) || splitAt <= 0) {
+            setEditorVideoStatus("Enter a split time inside the video.");
+            return;
+        }
+        button.disabled = true;
+        setEditorVideoStatus("Splitting the video with FFmpeg…");
+        try {
+            const result = await getJSON(`/api/media/${encodeURIComponent(editorSourceMediaId)}/process`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ operation: "split", split_at: splitAt }),
+            });
+            editorVideoClips = (result.clips || []).map(clip => ({
+                id: clip.id,
+                name: clip.name,
+                url: `/api/media/${encodeURIComponent(clip.id)}`,
+            }));
+            renderEditorVideoClips();
+            if (editorVideoClips.length) {
+                editorSourceMediaId = editorVideoClips[0].id;
+                editorVideo.src = editorVideoClips[0].url;
+                editorVideo.hidden = false;
+            }
+            setEditorVideoStatus("Video split into two real MP4 clips.");
+        } catch (error) {
+            setEditorVideoStatus(`Video split failed: ${error.message}`);
+        } finally {
+            button.disabled = !editorSourceMediaId;
+        }
+    });
+
+    addListener("processEditorVideo", "click", async event => {
+        const button = event.currentTarget;
+        if (!editorSourceMediaId) return;
+        button.disabled = true;
+        setEditorVideoStatus("Applying aspect, subtitle, and audio changes with FFmpeg…");
+        try {
+            const result = await getJSON(`/api/media/${encodeURIComponent(editorSourceMediaId)}/process`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    operation: "transform",
+                    aspect: getElement("editorVideoAspect").value,
+                    volume: Number(getElement("editorVideoVolume").value),
+                    subtitle: getElement("editorVideoSubtitle").value,
+                }),
+            });
+            editorOutputMediaId = result.media.id;
+            editorVideo.src = result.media.url;
+            editorVideo.hidden = false;
+            await saveMediaEditorProject();
+            setEditorVideoStatus("Video processed and saved as a private MP4.", result.media.id);
+        } catch (error) {
+            setEditorVideoStatus(`Video processing failed: ${error.message}`);
+        } finally {
+            button.disabled = !editorSourceMediaId;
+        }
+    });
+
+    addListener("arrangeEditorVideo", "click", async event => {
+        const button = event.currentTarget;
+        if (editorVideoClips.length < 1) return;
+        button.disabled = true;
+        setEditorVideoStatus("Arranging clips and exporting with FFmpeg…");
+        try {
+            const result = await getJSON(`/api/media/${encodeURIComponent(editorVideoClips[0].id)}/process`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    operation: "arrange",
+                    media_ids: editorVideoClips.map(clip => clip.id),
+                }),
+            });
+            editorOutputMediaId = result.media.id;
+            editorVideo.src = result.media.url;
+            await saveMediaEditorProject();
+            setEditorVideoStatus("Arranged MP4 exported and saved.", result.media.id);
+        } catch (error) {
+            setEditorVideoStatus(`Clip arrangement failed: ${error.message}`);
+        } finally {
+            button.disabled = editorVideoClips.length < 1;
+        }
+    });
+
+    addListener("removeEditorVideo", "click", () => {
+        const currentIndex = editorVideoClips.findIndex(clip => clip.id === editorSourceMediaId);
+        if (currentIndex < 0) {
+            setEditorVideoStatus("Upload or split a clip before removing it.");
+            return;
+        }
+        editorVideoClips.splice(currentIndex, 1);
+        renderEditorVideoClips();
+        if (editorVideoClips.length) {
+            editorSourceMediaId = editorVideoClips[0].id;
+            editorVideo.src = editorVideoClips[0].url;
+            setEditorVideoStatus("Removed one clip. Remaining clips stay in the timeline.");
+        } else {
+            editorSourceMediaId = null;
+            editorVideo.hidden = true;
+            setEditorVideoStatus("All split clips were removed.");
+        }
+    });
+
     addListener("trimEditorVideo", "click", async event => {
         const button = event.currentTarget;
         if (!editorSourceMediaId) return;
@@ -4901,6 +5214,17 @@ loadChatHistory();
             editorOutputMediaId = result.media.id;
             await saveMediaEditorProject();
             setEditorVideoStatus("Trimmed MP4 exported and saved as a private media version.", editorOutputMediaId);
+            editorSourceMediaId = result.media.id;
+            editorVideoClips = [{
+                id: result.media.id,
+                name: "Trimmed MP4",
+                url: result.media.url,
+            }];
+            renderEditorVideoClips();
+            getElement("splitEditorVideo").disabled = false;
+            getElement("processEditorVideo").disabled = false;
+            getElement("removeEditorVideo").disabled = false;
+            getElement("arrangeEditorVideo").disabled = false;
         } catch (error) {
             setText("editorVideoStatus", `Video trimming failed: ${error.message}`);
         } finally {

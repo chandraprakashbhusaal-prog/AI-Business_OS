@@ -21,3 +21,4 @@ Tracks active bugs, limitations, and environment constraints discovered during a
 
 15. **Accounting browser workflow:** Simple transaction APIs and migration `008` are implemented and unit-tested. Authenticated browser entry/submission was not completed in this pass because no live employee/CEO password was available.
 16. **Live provider verification:** Facebook, Instagram, TikTok, and Gmail remain externally blocked without live credentials, approval, testers, redirect configuration, and real account permissions.
+17. **Local image generation:** No compatible local image-generation API is configured. `LOCAL_IMAGE_API_URL` can point to a local AUTOMATIC1111-compatible API; without it, the Media Studio reports an exact configuration blocker and does not fake image generation.

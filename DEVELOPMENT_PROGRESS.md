@@ -316,6 +316,35 @@
 - Live Instagram, Facebook, TikTok, and Gmail publishing/OAuth remain dependent on provider credentials and external app configuration.
 - Instagram must be verified against the real connected account, redirect URI, publish scope, media accessibility, and container status.
 
+## Phase 20: Unified Media Studio and Shared Layout Repair
+
+### Completed tasks
+- Added a single Media Studio sidebar/navigation item and removed separate Image Editor and Video Editor navigation entries.
+- Added a Media Studio landing with side-by-side Image Editor and Video Editor cards.
+- Added in-page return-to-landing behavior without navigating to another application.
+- Replaced active dashboard styling with `frontend/css/app.css`.
+- Fixed the desktop three-line sidebar button to use a true hidden state with zero-width sidebar and full-width main content.
+- Fixed the HTML nesting bug that placed later dashboard pages outside `dashboard-content`.
+- Added independent AI Assistant and Office Chat message/history scroll containers.
+- Added image resize, aspect ratio, and watermark controls.
+- Added real FFmpeg video split, transform, subtitle, audio, aspect, remove, arrange, and export controls.
+- Added an AI image-generation entry that checks only a compatible local AUTOMATIC1111-style API and reports exact configuration/blocker states.
+
+### Browser verification
+- Desktop sidebar hidden width: `0px`, display `none`, main content width expanded.
+- Sidebar reopened to `248px`.
+- Media Studio cards rendered horizontally at desktop width.
+- Image upload opened a real canvas and export saved a private media version.
+- 2-second MP4 upload opened and trimmed to a real exported MP4.
+- FFmpeg split produced two real MP4 clip entries.
+- Subtitle/aspect/audio processing produced and saved a private transformed MP4.
+- Office Chat and AI Assistant scroll containers were independently constrained.
+- Page navigation reset window scroll to the top.
+
+### Remaining external blockers
+- Local AI image generation is configured as opt-in and no image model/API was configured in this environment.
+- Live Meta/TikTok/Gmail/social-provider operations remain blocked by external credentials and app-review configuration.
+
 ## Phase 17: Content Studio and Shared UI Continuation
 
 ### Completed task
