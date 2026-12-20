@@ -1542,6 +1542,7 @@
                             <div class="poster-generator-actions">
                                 <button class="primary-btn" id="generatePosterBtn" type="submit">Generate poster</button>
                                 <button class="secondary-btn" id="refreshPosterBackgrounds" type="button">Load backgrounds</button>
+                                <button class="secondary-btn" id="useGeneratedImageAsPosterBackground" type="button" hidden>Use AI-generated image</button>
                             </div>
                         </form>
                         <p id="posterGeneratorStatus" class="form-feedback" aria-live="polite"></p>
@@ -1864,6 +1865,7 @@
                                     </label>
                                     <button class="secondary-btn" id="generateEditorImage" type="button">Check local image generator</button>
                                     <p id="editorAIStatus" class="form-feedback" aria-live="polite">No compatible local image model is assumed. The system checks only configured local services.</p>
+                                    <button class="secondary-btn" id="useGeneratedImageInPoster" type="button" hidden>Use this image in Content Studio poster</button>
                                 </details>
                                 <div class="editor-control-actions">
                                     <button class="secondary-btn" id="rotateEditorImage" type="button">Rotate 90°</button>
@@ -1973,6 +1975,10 @@
                                     <label>Upload royalty-free/local BGM
                                         <input id="editorBGMFile" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/aac">
                                     </label>
+                                    <label>BGM link
+                                        <input id="editorBGMLink" type="url" placeholder="YouTube or direct MP3/audio URL">
+                                    </label>
+                                    <button class="secondary-btn" id="fetchEditorBGMLink" type="button">Import BGM link</button>
                                     <button class="secondary-btn" id="addEditorBGM" type="button" disabled>Add uploaded BGM to video</button>
                                     <p id="editorBGMStatus" class="form-feedback">Choose an uploaded or suggested track. Suggested tracks open a YouTube search because no external music API is configured.</p>
                                 </details>

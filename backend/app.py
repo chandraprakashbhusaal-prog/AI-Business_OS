@@ -4223,6 +4223,81 @@ def serve_signed_instagram_media(asset_id):
         return jsonify({"success": False}), 403
 
 
+@app.route("/api/media/bgm/import", methods=["POST"])
+def import_bgm_link():
+    user, error = require_active_workspace()
+    if error:
+        return error
+    data = get_request_data()
+    if not isinstance(data, dict):
+        return jsonify({"success": False, "message": "Provide a valid BGM URL."}), 400
+    raw_url = str(data.get("url") or "").strip()
+    parsed = urllib.parse.urlparse(raw_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return jsonify({"success": False, "message": "Enter a valid HTTP or HTTPS audio or YouTube URL."}), 400
+
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    is_youtube = parsed.hostname and (
+        parsed.hostname.endswith("youtube.com") or parsed.hostname.endswith("youtu.be")
+    )
+    audio_id = uuid.uuid4()
+    audio_name = f"{audio_id.hex}.mp3"
+    output_path = UPLOAD_DIR / audio_name
+    try:
+        if is_youtube:
+            yt_dlp = shutil.which("yt-dlp")
+            if not yt_dlp:
+                return jsonify({
+                    "success": False,
+                    "error_code": "YTDLP_NOT_INSTALLED",
+                    "message": "YouTube import requires yt-dlp and FFmpeg on this server.",
+                }), 503
+            subprocess.run([
+                yt_dlp, "-x", "--audio-format", "mp3",
+                "--postprocessor-args", "-b:a 128k",
+                "-o", str(output_path), raw_url,
+            ], capture_output=True, text=True, timeout=300, check=True)
+        else:
+            req = urllib.request.Request(raw_url, headers={"User-Agent": "AI-Business-OS/1.0"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                content_type = response.headers.get("Content-Type", "").lower()
+                if "audio/" not in content_type and not raw_url.lower().endswith(
+                    (".mp3", ".wav", ".m4a", ".aac", ".ogg")
+                ):
+                    return jsonify({
+                        "success": False,
+                        "message": "The URL does not appear to provide an audio file.",
+                    }), 415
+                with open(output_path, "wb") as target:
+                    shutil.copyfileobj(response, target, length=1024 * 1024)
+        if not output_path.is_file() or output_path.stat().st_size <= 0:
+            output_path.unlink(missing_ok=True)
+            return jsonify({"success": False, "message": "The BGM link returned no usable audio."}), 422
+        file_size = output_path.stat().st_size
+        original_name = "imported-bgm.mp3"
+        with get_connection() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO media_assets
+                        (id, tenant_id, uploaded_by, storage_name, original_name, mime_type, file_size)
+                    VALUES (%s, %s, %s, %s, %s, 'audio/mpeg', %s)
+                """, (audio_id, user[5], user[0], audio_name, original_name, file_size))
+        return jsonify({"success": True, "media": {
+            "id": str(audio_id),
+            "name": original_name,
+            "url": f"/api/media/{audio_id}",
+        }})
+    except subprocess.TimeoutExpired:
+        output_path.unlink(missing_ok=True)
+        return jsonify({"success": False, "message": "BGM import exceeded the processing time limit."}), 504
+    except subprocess.CalledProcessError:
+        output_path.unlink(missing_ok=True)
+        return jsonify({"success": False, "message": "The BGM link could not be converted to MP3."}), 422
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError):
+        output_path.unlink(missing_ok=True)
+        return jsonify({"success": False, "message": "The BGM URL could not be reached."}), 502
+
+
 @app.route("/api/media/<uuid:asset_id>/process", methods=["POST"])
 def process_video_asset(asset_id):
     user, error = require_active_workspace()
